@@ -297,6 +297,8 @@ export default function App() {
 
   const toggleTheme = () => setTheme(t => t === "light" ? "dark" : "light");
 
+  const brandName = locale === "th" ? "ดัชนีเมืองอัจฉริยะไทย" : locale === "zh" ? "泰国智慧城市指数" : "Smart City Thailand Index";
+
   return (
     <div className={`page-shell ${isDashboardRoute ? "page-shell-dashboard" : ""} ${isCanvasRoute ? "page-shell-canvas" : ""}`}>
       {isDashboardRoute && (
@@ -366,10 +368,9 @@ export default function App() {
             </div>
           </div>
           <span className="topbar-rule" aria-hidden="true" />
-          <button type="button" className="brand-lockup" onClick={() => navigate("/")}>
-            <span className="brand-name">
-              {locale === "th" ? "ดัชนีเมืองอัจฉริยะไทย" : locale === "zh" ? "泰国智慧城市指数" : "Smart City Thailand Index"}
-            </span>
+          <button type="button" className="brand-lockup" aria-label={brandName} onClick={() => navigate("/")}>
+            <span className="brand-name">{brandName}</span>
+            <span className="brand-short" aria-hidden="true">SCITI</span>
           </button>
         </div>
         <div className="topbar-actions">
