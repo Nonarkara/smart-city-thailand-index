@@ -46,10 +46,16 @@ export async function trackVisitor(page = "/") {
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
   if (nav.doNotTrack === "1" || nav.globalPrivacyControl === true) return;
   if (!TRACKING_URL) return;
-  if (sessionStorage.getItem("sciti_tracked")) return;
+  // Reserve the session before awaiting the lookup so concurrent mounts
+  // cannot send the same visit twice. Storage restrictions skip analytics.
+  try {
+    if (sessionStorage.getItem("sciti_tracked")) return;
+    sessionStorage.setItem("sciti_tracked", "true");
+  } catch {
+    return;
+  }
 
   const geo = await fetchGeo();
-  sessionStorage.setItem("sciti_tracked", "true");
 
   // Use GET with query params — more reliable than POST for Apps Script
   const params = new URLSearchParams({
