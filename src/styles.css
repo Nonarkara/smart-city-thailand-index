@@ -455,6 +455,7 @@ details:not([open]) > :not(summary) { display: none !important; }
    still met: each control paints a compact box and carries a transparent
    ::after that extends the real hit area to 44px. */
 .topbar {
+  container: sciti-topbar / inline-size;
   position: sticky; top: 0; z-index: 100;
   display: flex; align-items: center; justify-content: space-between;
   padding: .5rem var(--gutter);
@@ -485,6 +486,19 @@ details:not([open]) > :not(summary) { display: none !important; }
 .brand-logo { width: auto; height: 28px; border-radius: 0; aspect-ratio: 1; }
 .brand-mark { display: none; }
 .brand-name { font-weight: 650; font-size: var(--text-body); line-height: 1.45; color: var(--ink); letter-spacing: -.02em; opacity: .8; }
+.brand-short { display: none; }
+@container sciti-topbar (max-width: 18em) {
+  .topbar-brand .brand-name { display: none; }
+  .brand-short {
+    display: block;
+    color: var(--ink);
+    font-size: var(--text-body);
+    font-weight: 650;
+    line-height: 1.25;
+  }
+  [data-theme="dark"] .brand-short { color: var(--depa-blue); }
+}
+
 .nav-links { display: flex; align-items: center; gap: 0; }
 .nav-link {
   padding: .35rem .55rem; font-size: var(--text-micro); font-weight: 450; color: var(--3);
