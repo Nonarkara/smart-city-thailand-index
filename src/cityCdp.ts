@@ -1,5 +1,5 @@
 import { filterCitySummaries } from "./cityListQuery.ts";
-import { cdpSources, getAirQualityUrl, getBOIInvestmentUrl, getCityDataUrl, getOpenDataSearchUrl } from "./cdpData.ts";
+import { getAirQualityUrl, getBOIInvestmentUrl, getCityDataUrl, getOpenDataSearchUrl } from "./cdpData.ts";
 import { cityContexts, type CityContext } from "./cityContext.ts";
 import { allCities } from "./cityData.ts";
 import { CITY_NAME_ZH } from "./cityNamesZh.ts";
@@ -14,7 +14,6 @@ import type {
   CityTier,
   DataConfidence,
   CityScores,
-  Locale,
   ScoringPillar,
   SmartCity,
 } from "./types.ts";
@@ -1121,7 +1120,9 @@ function buildSupportFromEvidence(city: SmartCity, evidence: EvidenceItem): City
     supportType: "evidence",
     sourceId: evidence.source.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "field",
     sourceUrl: evidence.url ?? "",
-    observedAt: evidence.date.length === 4 ? `${evidence.date}-01-01T00:00:00.000Z` : DEFAULT_OBSERVED_AT,
+    observedAt: /^\d{4}-\d{2}-\d{2}$/.test(evidence.date)
+      ? `${evidence.date}T00:00:00.000Z`
+      : evidence.date.length === 4 ? `${evidence.date}-01-01T00:00:00.000Z` : DEFAULT_OBSERVED_AT,
     confidence: evidence.type === "field" ? 0.92 : evidence.type === "government" ? 0.88 : 0.8,
     summary: evidence.titleEn,
   };
@@ -1186,7 +1187,7 @@ function scoreInstruments(
         if (finance.privateInterest === "strong") score += 16;
         if (touristPattern || industrialPattern) score += 12;
         if (city.reality === "planned") score -= 18;
-        if (gpp) drivers.push(buildSupportFromMetric(city, gpp, "High economic output supports contractable demand."));
+        if (gpp) drivers.push(buildSupportFromMetric(city, gpp, "Economic output is contextual. Check project-level demand and willingness to pay."));
         if (topEvidence) drivers.push(buildSupportFromEvidence(city, topEvidence));
       } else if (instrument.id === "municipal-revenue-bond") {
         score += finance.readinessScore * 0.32;
@@ -1194,15 +1195,15 @@ function scoreInstruments(
         if (touristPattern) score += 14;
         if (population && (population.metricValueNum ?? 0) >= 300) score += 8;
         if (city.reality !== "operational") score -= 12;
-        if (gpp) drivers.push(buildSupportFromMetric(city, gpp, "Economic base indicates fee-backed borrowing capacity."));
-        if (population) drivers.push(buildSupportFromMetric(city, population, "Scale supports recurring municipal revenue."));
+        if (gpp) drivers.push(buildSupportFromMetric(city, gpp, "Economic output is contextual. Check municipal accounts and debt-service capacity."));
+        if (population) drivers.push(buildSupportFromMetric(city, population, "Population gives a sense of scale. Check municipal accounts for recurring revenue."));
       } else if (instrument.id === "land-value-capture") {
         score += finance.readinessScore * 0.24;
         if (corridorPattern) score += 24;
         if (finance.segment === "alpha") score += 10;
         if (touristPattern || industrialPattern) score += 8;
         if (city.reality === "planned") score -= 8;
-        if (gpp) drivers.push(buildSupportFromMetric(city, gpp, "Strong urban demand makes value capture plausible."));
+        if (gpp) drivers.push(buildSupportFromMetric(city, gpp, "Economic output is contextual. Check land ownership, local prices and statutory authority."));
         if (topEvidence) drivers.push(buildSupportFromEvidence(city, topEvidence));
       } else if (instrument.id === "green-climate-bond") {
         score += finance.readinessScore * 0.18;
@@ -1291,8 +1292,8 @@ function scoreInstruments(
                 `${city.nameTh} ต้องนิยามโครงการและเตรียมการจัดซื้อให้คมกว่านี้ก่อนรับเงินก้อนใหญ่`,
               )
               : localized(
-                `${instrument.name} fits ${city.nameEn} because its metrics and operating context create a credible use case.`,
-                `${instrument.nameTh} เหมาะกับ ${city.nameTh} เพราะตัวชี้วัดและบริบทการเดินระบบทำให้กรณีใช้งานมีน้ำหนักพอ`,
+                `${instrument.name} is a SCITI research lead for ${city.nameEn}. Assess local project evidence before choosing a funding route.`,
+                `${instrument.nameTh} เป็นแนวทางศึกษาต่อของ SCITI สำหรับ${city.nameTh} ควรตรวจหลักฐานโครงการในพื้นที่ก่อนเลือกแหล่งเงินทุน`,
               ),
         drivers: drivers.slice(0, 3),
         whyNow:
@@ -1308,8 +1309,9 @@ function scoreInstruments(
             )
             : instrument.id === "ppp-concession"
               ? localized(
-                "Because the city already has the demand spine to anchor long-term contracts.",
-                "เพราะเมืองมีแกนความต้องการมากพอจะรองรับสัญญาระยะยาว",
+                "Before considering a long-term contract, verify project demand, costs and how risks would be shared.",
+                "ก่อนพิจารณาสัญญาระยะยาว ให้ตรวจอุปสงค์ของโครงการ ต้นทุน และการแบ่งความเสี่ยง",
+                "考虑长期合同前，请核实项目需求、成本和风险分担方式。",
               )
               : instrument.id === "technical-assistance-grant"
                 ? localized(
@@ -1373,9 +1375,9 @@ function recommendationCopy(
       `${reason.zh} ${instrument.whyItFits.zh}`,
     ),
     whyNow: localized(
-      `${whyNow.en} Readiness score: ${finance.readinessScore}/100.`,
-      `${whyNow.th} คะแนนความพร้อม: ${finance.readinessScore}/100`,
-      `${whyNow.zh} 就绪度评分：${finance.readinessScore}/100。`,
+      `${whyNow.en} SCITI finance screening estimate: ${finance.readinessScore}/100. Local project feasibility is unverified.`,
+      `${whyNow.th} คะแนนคัดกรองเพื่อวิจัยของ SCITI: ${finance.readinessScore}/100 ยังไม่ได้ยืนยันความเป็นไปได้ของโครงการในพื้นที่`,
+      `${whyNow.zh} SCITI 融资研究筛选分数：${finance.readinessScore}/100。当地项目的可行性尚未核实。`,
     ),
     nextStep: localized(
       nextStep.en,
@@ -1617,7 +1619,7 @@ function buildExportRows(
       province: city.province,
       fact_type: "recommendation" as const,
       metric_key_or_recommendation_key: recommendation.instrumentId,
-      value: `${recommendation.instrumentName}: ${support.summary}`,
+      value: `${recommendation.instrumentName} (SCITI research screen; local project feasibility unverified): ${support.summary}`,
       unit: "",
       source_id: support.sourceId,
       source_url: support.sourceUrl,
@@ -1847,22 +1849,6 @@ export function getCitiesApiPayload(options?: {
   sort?: "composite" | ScoringPillar;
 }): PublicCity<CitySummaryDTO>[] {
   return filterCitySummaries(getCitySummaries().map(toPublicCity), options);
-}
-
-export function getCityContextSummaryPrompt(limit = 20): string {
-  return getCitySummaries()
-    .slice(0, limit)
-    .map(city =>
-      `${city.nameEn}: Tier ${city.tier}, score ${city.compositeScore.toFixed(1)}, finance ${city.financeSignal.leadInstrumentName}. ${city.shortTailoredNote.en}`,
-    )
-    .join("\n");
-}
-
-export function getCityDataRailReferenceText(locale: Locale): string {
-  return cdpSources
-    .slice(0, 6)
-    .map(source => (locale === "th" ? `${source.nameTh}: ${source.descTh}` : `${source.nameEn}: ${source.descEn}`))
-    .join("\n");
 }
 
 export function getCityExternalResearchLinks(city: SmartCity): Array<{ label: string; url: string }> {

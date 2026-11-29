@@ -1,6 +1,6 @@
 import { parse } from "csv-parse/sync";
 import { allCities } from "./cityData";
-import { escapeCsvField, getCityDetail, getCitySummaries, getCityFactsCsv, getCityFactsRows, getCitySummariesCsv } from "./cityCdp";
+import { escapeCsvField, getCityDetail, getCitySummaries, getCityFactsCsv, getCityFactsRows, getCitySummariesCsv, getPublicCityDetail } from "./cityCdp";
 
 describe("cityCdp derivation", () => {
   it("builds a profile, finance profile, and recommendations for every city", () => {
@@ -83,6 +83,23 @@ describe("city export units and provenance", () => {
     const population = getCityDetail("phuket")!.metricBlocks.flatMap(block => block.observations).find(item => item.metricKey === "population")!;
     expect(population.metricValueNum).toBe(418000);
     expect(population.metricValueText).toBe("418K");
+  });
+
+  it("exports the sourced Phuket traffic demonstration with the finance screening limits", () => {
+    const phuket = getPublicCityDetail("phuket")!;
+    const ppp = phuket.financeRecommendations.find(item => item.instrumentId === "ppp-concession")!;
+    expect(phuket.provenance.locallyVerified).toBe(false);
+    expect(phuket.financeProfile.readinessScore).toBe(84);
+    expect(ppp.priorityScore).toBe(97);
+    expect(ppp.whyNow.en).toContain("Local project feasibility is unverified");
+    expect(ppp.supports).toContainEqual(expect.objectContaining({
+      sourceUrl: "https://www.mlit.go.jp/report/press/sogo07_hh_000591.html",
+      observedAt: "2021-07-30T00:00:00.000Z",
+    }));
+    const csv = getCityFactsCsv("phuket");
+    expect(csv).toContain("local project feasibility unverified");
+    expect(csv).toContain("sogo07_hh_000591.html");
+    expect(JSON.stringify(phuket) + csv).not.toContain("reduces congestion 25%");
   });
 
   it("keeps FDI values in their declared million-baht scale", () => {
