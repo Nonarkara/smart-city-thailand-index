@@ -25,12 +25,16 @@ describe("map decision group", () => {
   it("labels failed imagery while retaining reference-point interaction", () => {
     const { container } = render(<MapDashboardPage locale="en" onNavigate={vi.fn()} />);
     expect(screen.getByRole("status")).toHaveTextContent("Loading Esri basemap");
+    const fallback = container.querySelector('[data-map-fallback="natural-earth"]');
+    expect(fallback?.getAttribute("d")).toMatch(/^M/);
     fireEvent.error(container.querySelector("image")!);
-    expect(screen.getByRole("status")).toHaveTextContent("Esri basemap unavailable");
+    expect(screen.getByRole("status")).toHaveTextContent("Esri basemap unavailable · Natural Earth outline");
+    expect(fallback).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Open Samyan Smart City dossier" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Satellite", exact: true }));
     expect(screen.getByRole("status")).toHaveTextContent("Loading Esri basemap");
     fireEvent.load(container.querySelector("image")!);
     expect(screen.getByRole("status")).toHaveTextContent("not a live feed");
+    expect(container.querySelector("[data-map-fallback]")).not.toBeInTheDocument();
   });
 });
