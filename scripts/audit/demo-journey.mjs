@@ -92,6 +92,44 @@ try {
       }
     }
   }
+  // The enlarged wordmark previously spilled out of its column and
+  // consumed over a fifth of the 365px phone's first screen.
+  const headerGeometry = () => page.locator(".topbar").evaluate(bar => {
+    const brand = bar.querySelector(".brand-lockup").getBoundingClientRect();
+    const menu = bar.querySelector(".nav-toggle").getBoundingClientRect();
+    return {
+      height: bar.getBoundingClientRect().height,
+      budget: innerHeight * 0.15,
+      gap: menu.left - brand.right,
+      overflow: document.documentElement.scrollWidth - innerWidth,
+    };
+  });
+  for (const locale of ["en", "th", "zh"]) for (const width of [320, 365, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(origin);
+    await page.evaluate(l => localStorage.setItem("smart-city-thailand-locale", l), locale);
+    await page.reload();
+    await page.locator(".brand-name").waitFor();
+    const enlarged = await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    await page.locator(".brand-short").waitFor();
+    const m = await headerGeometry();
+    results.push({ locale, width, enlargedHeader: m });
+    assert.ok(m.height <= m.budget && m.gap >= 8 && m.overflow === 0, `enlarged header at ${locale}/${width}: ${JSON.stringify(m)}`);
+    await page.locator(".nav-toggle").click();
+    await page.getByRole("button", { name: labels[locale], exact: true }).waitFor();
+    await page.locator(".nav-toggle").click();
+    if (locale === "en" && width === 365) {
+      const original = await page.addStyleTag({
+        content: ".topbar-brand .brand-name{display:block!important}.brand-short{display:none!important}",
+      });
+      await page.locator(".brand-name").waitFor();
+      const bad = await headerGeometry();
+      assert.ok(bad.height > bad.budget || bad.gap < 8, "old crowded header must fail the enlarged-text budget");
+      await original.evaluate(el => el.remove());
+    }
+    await enlarged.evaluate(el => el.remove());
+  }
+
   // Printing without scrolling must paint the research/source footer too.
   await page.goto(`${origin}/city/phuket`, { waitUntil: 'domcontentloaded' });
   await page.locator('.city-evidence-summary').waitFor({ state: 'attached' });
@@ -100,7 +138,7 @@ try {
   assert.equal(await printed(), 1, 'print reference footer remained in its untriggered scroll reveal');
   await page.addStyleTag({ content: '@media print {body:has(.city-evidence-summary) .legal-strip-section.reveal {opacity:0!important}}' });
   assert.equal(await printed(), 0, 'old invisible print-footer mutation must fail');
-  console.log('Demo journey: 27 multilingual breakpoint states; finder, investment and print-footer mutations rejected.');
+  console.log('Demo journey: 27 multilingual breakpoint states and nine enlarged headers; finder, investment and print-footer mutations rejected.');
 } finally {
   fs.writeFileSync(`${dir}/results.json`, JSON.stringify(results, null, 2));
   await browser?.close(); await server?.close();
