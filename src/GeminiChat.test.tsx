@@ -28,7 +28,7 @@ it("removes legacy keys and sends session credentials only in a header", async (
   fireEvent.keyDown(screen.getByPlaceholderText("Ask about any city..."), { key: "Enter" });
   await waitFor(() => expect(screen.getByText("Test response")).toBeInTheDocument());
   const [url, options] = fetchMock.mock.calls[0];
-  expect(url).not.toContain("key=");
+  expect(url).toBe("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent");
   expect(options.headers["x-goog-api-key"]).toBe("session-test-key");
   const prompt = JSON.parse(options.body).system_instruction.parts[0].text;
   const cities = getCitySummaries();
