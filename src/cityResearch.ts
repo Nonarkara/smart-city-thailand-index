@@ -95,9 +95,9 @@ function baselineSources(city: SmartCity): CityResearchSource[] {
       ),
       url: registryUrl,
       usedFor: genericSourceLabel(
-        "Certification or promotion-zone status.",
-        "สถานะการรับรองหรือเขตส่งเสริม",
-        "认证或推广区状态。",
+        "Registry lookup. Match the city name and area to the specific entry.",
+        "ค้นทะเบียนโดยเทียบชื่อเมืองและขอบเขตพื้นที่กับรายการที่ตรงกัน",
+        "名录查询。请核对具体条目的城市名称和区域。",
       ),
     },
     {
