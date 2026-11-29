@@ -1,3 +1,7 @@
+import { geoMercator, geoPath } from "d3-geo";
+import { feature } from "topojson-client";
+import type { GeometryCollection, Topology } from "topojson-specification";
+import land110m from "world-atlas/land-110m.json";
 import { useState, useMemo, useEffect, type ReactNode } from "react";
 import { useCitySummaries } from "./cityApi";
 import { getCityName, translate } from "./cityPresentation";
@@ -18,6 +22,16 @@ const B = THAILAND_BOUNDS;
 const W = 560, H = 740;
 
 const { project, imageUrl } = createEsriMap(B, W, H);
+
+// Fit the bundled Natural Earth coastline to the same Mercator extent as
+// Esri and the existing reference points. No guessed borders or marker shifts.
+const origin = project(0, 0);
+const landProjection = geoMercator()
+  .scale((project(0, 1).x - origin.x) * 180 / Math.PI)
+  .translate([origin.x, origin.y])
+  .clipExtent([[0, 0], [W, H]]);
+const topology = land110m as unknown as Topology;
+const coast = geoPath(landProjection)(feature(topology, topology.objects.land as GeometryCollection)) ?? "";
 
 type MapLayer = "base" | "satellite" | "terrain";
 
@@ -71,7 +85,7 @@ export default function MapDashboardPage({ locale, onNavigate, guide }: Props) {
   }, [filtered, locale]);
 
   const maxRegion = Math.max(...regionStats.map(r => r.total), 1);
-  const isDark = layer === "satellite";
+  const isDark = layer === "satellite" && basemapState === "ready";
 
   return (
     <div className="map-dashboard">
@@ -114,12 +128,15 @@ export default function MapDashboardPage({ locale, onNavigate, guide }: Props) {
         th: `จุดอ้างอิงเดิม ${filtered.filter(city => coords[city.id]).length} จุด / ${filtered.length} แฟ้ม ไม่ใช่ตำแหน่งโครงการหรือขอบเขตที่ยืนยันแล้ว ห้ามใช้นำทางหรือเลือกที่ตั้ง`,
         zh: `${filtered.filter(city => coords[city.id]).length} 个旧版参考点 / ${filtered.length} 份档案。非已核实的项目地点或边界，不用于导航或选址。`,
       })}</p>
-        <p className="map-basemap-status" role="status">{basemapState === "ready" ? translate(locale, { en: "Basemap: Esri · Reference imagery; not a live feed", th: "แผนที่พื้นฐาน: Esri · ภาพอ้างอิง ไม่ใช่ข้อมูลสด", zh: "底图：Esri · 参考影像，非实时数据" }) : basemapState === "loading" ? translate(locale, { en: "Loading Esri basemap… Reference points remain available.", th: "กำลังโหลดแผนที่ Esri… ยังเปิดแฟ้มจากจุดอ้างอิงได้", zh: "正在加载 Esri 底图…参考点仍可使用。" }) : translate(locale, { en: "Esri basemap unavailable. Reference points only; try another layer.", th: "โหลดแผนที่ Esri ไม่สำเร็จ แสดงเฉพาะจุดอ้างอิง ลองเปลี่ยนชั้นข้อมูล", zh: "Esri 底图不可用。仅显示参考点，请尝试其他图层。" })}</p>
+        <p className="map-basemap-status" role="status">{basemapState === "ready" ? translate(locale, { en: "Basemap: Esri · Reference imagery; not a live feed", th: "แผนที่พื้นฐาน: Esri · ภาพอ้างอิง ไม่ใช่ข้อมูลสด", zh: "底图：Esri · 参考影像，非实时数据" }) : basemapState === "loading" ? translate(locale, { en: "Loading Esri basemap · Natural Earth outline", th: "กำลังโหลดแผนที่ Esri · เส้นชายฝั่งจาก Natural Earth", zh: "正在加载 Esri 底图 · Natural Earth 海岸线" }) : translate(locale, { en: "Esri basemap unavailable · Natural Earth outline", th: "โหลดแผนที่ Esri ไม่สำเร็จ · เส้นชายฝั่งจาก Natural Earth", zh: "Esri 底图不可用 · Natural Earth 海岸线" })}</p>
       </div>
 
       <div className="map-dash-body">
         <div className="map-dash-map">
           <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={translate(locale, { en: "City reference points", th: "จุดอ้างอิงเมือง", zh: "城市参考点" })} aria-describedby="map-coordinate-note">
+            {basemapState !== "ready" && (
+              <path data-map-fallback="natural-earth" d={coast} fill="var(--5)" stroke="var(--3)" strokeWidth="0.65" aria-hidden="true" />
+            )}
             <image key={layer} href={layerUrls[layer]} x="0" y="0" width={W} height={H} preserveAspectRatio="none" onLoad={() => setImageState({ layer, state: "ready" })} onError={() => setImageState({ layer, state: "unavailable" })} />
 
             {/* Reference grid, not surveyed distance intervals. */}
