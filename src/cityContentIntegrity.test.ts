@@ -67,6 +67,15 @@ describe("city dossier content integrity", () => {
     expect(cmu.sources?.find(source => source.id === "cmu-smart-city-depa-registry")?.observedAt).toBeUndefined();
   });
 
+  it("links an unassessed municipality to a service listing without assigning it a score", () => {
+    const city = getCityDetail("reg-amnat-charoen")!;
+    expect(city.assessmentStatus).toBe("unassessed");
+    const listing = getCityResearchSources(city).find(source => source.id === "amnat-charoen-municipal-reporting-portal");
+    expect(listing?.label.en).toContain("response performance unknown");
+    expect(listing?.url).toBe("https://www.amnatcharoencity.go.th/smartreport/default/index");
+    expect(listing?.observedAt).toBeUndefined();
+  });
+
   it("keeps fact cards source-backed whenever facts are displayed", () => {
     getCitySummaries().forEach(city => {
       const facts = getCityFacts(city.id);

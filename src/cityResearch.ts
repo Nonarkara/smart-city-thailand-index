@@ -134,6 +134,21 @@ function baselineSources(city: SmartCity): CityResearchSource[] {
 }
 
 function supplementalSources(city: SmartCity): CityResearchSource[] {
+  if (city.id === "reg-amnat-charoen") return [{
+    id: "amnat-charoen-municipal-reporting-portal",
+    category: "official",
+    label: genericSourceLabel(
+      "Municipal reporting portal · response performance unknown",
+      "ช่องทางแจ้งปัญหาของเทศบาล · ยังไม่ทราบผลการตอบสนอง",
+      "市政问题报告入口 · 响应表现未核实",
+    ),
+    usedFor: genericSourceLabel(
+      "The municipality publishes a portal for reporting street-light and drainage faults. This confirms the public listing only.",
+      "เทศบาลเผยแพร่ช่องทางแจ้งไฟถนนชำรุดและท่อระบายน้ำอุดตัน ยืนยันได้เฉพาะว่ามีหน้าเผยแพร่",
+      "市政府公布了路灯与排水故障的报告入口。该页面仅证明入口已公开。",
+    ),
+    url: "https://www.amnatcharoencity.go.th/smartreport/default/index",
+  }];
   if (city.status === "registered") return [];
   return [
     {
