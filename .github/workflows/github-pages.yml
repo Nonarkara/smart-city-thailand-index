@@ -8,8 +8,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   # Pull requests cannot use the github-pages environment: its deployment
@@ -22,8 +20,10 @@ jobs:
       group: pages-verify-${{ github.ref }}
       cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
       - run: npm ci
@@ -57,7 +57,7 @@ jobs:
       # was removed on 28 Oct. Both are repaired and both now run.
       - run: node scripts/audit/home-trust.mjs --serve
       - run: node scripts/audit/compact-reading.mjs --serve
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: failure()
         with:
           name: spatial-regression-evidence
@@ -75,6 +75,10 @@ jobs:
           retention-days: 7
 
   deploy:
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     if: github.event_name != 'pull_request'
     concurrency:
       group: pages
@@ -84,8 +88,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
       - run: npm ci
@@ -125,12 +131,12 @@ jobs:
       # artifacts API does not list — CDPT could never download it, so the
       # validated-build path was dead. This plain artifact is what the
       # release step takes, and it is uploaded only after the gates pass.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: site-dist
           path: dist
           retention-days: 1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: failure()
         with:
           name: spatial-regression-evidence
@@ -146,9 +152,9 @@ jobs:
             .tmp/map-journey
             .tmp/quick-metric-geometry
           retention-days: 7
-      - uses: actions/configure-pages@v4
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@1f0c5cde4bc74cd7e1254d0cb4de8d49e9068c7d # v4
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: dist
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
