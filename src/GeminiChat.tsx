@@ -1,9 +1,10 @@
 import { useState, useRef, useCallback, useMemo, useEffect } from "react";
 import type { Locale } from "./types";
 import { useCitySummaries } from "./cityApi";
-import { getCityContextSummaryPrompt, getCityDataRailReferenceText, getCityFinanceInstrumentCatalog } from "./cityCdp";
+import { getCitySummaries, type CitySummaryDTO } from "./cityCdp";
 import { dataSources } from "./evidenceData";
-import { getClaimValue } from "./claimRegistry";
+import { getClaim } from "./claimRegistry";
+import { CITY_NAME_ZH } from "./cityNamesZh";
 import { OPEN_CHAT_EVENT } from "./chatEvents";
 
 interface Props {
@@ -16,11 +17,6 @@ interface Message {
 }
 
 const GEMINI_KEY_STORAGE_KEY = "smart-city-thailand-gemini-key";
-const certifiedCityCount = Number(getClaimValue("certified-cities") ?? 37);
-const promotionCityCount = Number(getClaimValue("promotion-zones") ?? 190);
-const proposalCount = Number(getClaimValue("proposals") ?? 227);
-const smartCityTarget = Number(getClaimValue("target-smart-cities-2024-2027") ?? 105);
-
 function removeLegacyGeminiKey() {
   try {
     window.localStorage.removeItem(GEMINI_KEY_STORAGE_KEY);
@@ -33,45 +29,41 @@ function buildGeminiUrl(): string {
   return "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
 }
 
-/** Build the RAG context from our data */
-function buildContext(citySummaryPrompt: string, locale: Locale): string {
-  const instrumentSummaries = getCityFinanceInstrumentCatalog().slice(0, 8).map(i =>
-    `${i.name}: ${i.category}, Segments: ${i.segmentFit.join("/")}. ${i.whyItFits.en}`
-  ).join("\n");
+function buildContext(cities: readonly CitySummaryDTO[], locale: Locale): string {
+  const registry = ["proposals", "certified-cities", "promotion-zones", "target-smart-cities-2024-2027"]
+    .flatMap(id => {
+      const claim = getClaim(id);
+      return claim?.sourceUrl
+        ? [`[${id}] ${claim.label[locale]}: ${claim.value} · ${claim.observedAt} · ${claim.sourceUrl}`]
+        : [];
+    })
+    .join("\n");
 
-  const sourceSummaries = dataSources.map(s =>
-    `${s.name}: ${s.descEn} (${s.url})`
-  ).join("\n");
+  const cityRows = cities.map(city => {
+    const assessment = city.assessmentStatus === "unassessed"
+      ? "unassessed proposal; no score or tier"
+      : `curated composite ${city.compositeScore.toFixed(1)}/100, tier ${city.tier}; locally verified: ${city.provenance.locallyVerified ? "yes" : "no"}`;
+    return `${city.nameEn} / ${city.nameTh} / ${CITY_NAME_ZH[city.id] ?? city.nameEn} · ${city.province} · index designation: ${city.status} · ${assessment} · https://sciti.nonarkara.org/city/${encodeURIComponent(city.id)}/`;
+  }).join("\n");
 
-  return `You are the Smart City Thailand Index assistant. You help users understand Thailand's smart city program, city rankings, financial mechanisms, and data sources.
+  const sources = dataSources.map(source => `${source.name}: ${source.url}`).join("\n");
 
-KEY FACTS:
-- depa official registry as of January 2026: ${proposalCount} submitted proposals, ${certifiedCityCount} certified smart cities, ${promotionCityCount} promotion cities
-- 49 cities tracked inside this assistant: ${certifiedCityCount} certified Smart City Local + 12 profiled promotion cities
-- Alpha/Beta/Gamma tier system (not numerical rankings)
-- 7 scoring pillars: Livability (25%), Economy (20%), Safety (15%), Wellbeing (15%), Environment (10%), Hospitality (10%), Digital (5%)
-- Run by depa (Digital Economy Promotion Agency) under MDES
-- depa's current plan target: at least ${smartCityTarget} livable smart cities during the 2024-2027 period
-- SLIC Index V2 launched at SCSE Taipei March 2026
-- Led by Dr. Non Arkaraprasertkul (Senior Expert, Smart City Promotion)
+  return `You are the Smart City Thailand Index research guide. Answer in the user's language.
+Use the records below for factual claims. Cite the supplied link for each claim and include the observation date where supplied. An agency directory is a starting point, not evidence for a specific claim. When the supplied records cannot answer, say what is unknown and suggest how to check it.
+A SCITI composite is a curated research estimate. A tier groups composite scores. Provincial context does not establish conditions at a city or site. Keep the SCITI research assessment, official depa designation, and verified service delivery distinct.
+For financing questions, suggest checks for project feasibility, local accounts, actual demand, procurement and current programme terms. A tier or score cannot establish eligibility, funding suitability or an investment recommendation.
 
-TOP CITIES:
-${citySummaryPrompt}
+DATED DEPA CLAIMS
+${registry}
 
-FINANCIAL INSTRUMENTS (tailored CDP backend):
-${instrumentSummaries}
+SCITI DOSSIERS IN THIS DATASET (${cities.length})
+${cityRows}
 
-DATA SOURCES:
-${sourceSummaries}
+INDEX METHOD
+https://sciti.nonarkara.org/methodology
 
-BACKEND CITY DATA RAILS:
-${getCityDataRailReferenceText(locale)}
-
-Nakhon Si Thammarat is the model city: 112,000 app users, <48h issue resolution, 10-hour flood warning, 0 flood fatalities since 2021. Mayor Kanop Ketchart (กณพ เกตุชาติ)'s citizen-centric governance.
-
-Wangchan Valley is Gamma tier — it is a masterplanned area that is still in early development phases.
-
-Answer concisely. Use data from the index. If asked about a specific city, reference its scores and tier. If asked about financing, recommend from the 15 ASEAN instruments based on city tier and characteristics. Respond in the same language the user writes in.`;
+SOURCE DIRECTORIES
+${sources}`;
 }
 
 export default function GeminiChat({ locale }: Props) {
@@ -90,25 +82,11 @@ export default function GeminiChat({ locale }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const keyInputRef = useRef<HTMLInputElement>(null);
   const { data: cities } = useCitySummaries();
-  const systemPrompt = useRef("");
   const hasApiKey = apiKey.trim().length > 0;
-
-  const citySummaryPrompt = useMemo(() => {
-    if (cities.length) {
-      return cities
-        .slice(0, 20)
-        .map(city =>
-          `${city.nameEn} (${city.nameTh}): ${city.province}, Tier ${city.tier}, Score ${city.compositeScore}, Status: ${city.reality}, Dimensions: ${city.smartDimensions.join(", ")}. ${city.shortTailoredNote.en}`,
-        )
-        .join("\n");
-    }
-
-    return getCityContextSummaryPrompt();
-  }, [cities]);
-
-  useEffect(() => {
-    systemPrompt.current = buildContext(citySummaryPrompt, locale);
-  }, [citySummaryPrompt, locale]);
+  const systemPrompt = useMemo(
+    () => hasApiKey ? buildContext(cities.length ? cities : getCitySummaries(), locale) : "",
+    [cities, hasApiKey, locale],
+  );
 
   // Dialog behaviour: focus the live input on open, close on Escape.
   useEffect(() => {
@@ -168,7 +146,7 @@ export default function GeminiChat({ locale }: Props) {
         signal: controller.signal,
         headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
         body: JSON.stringify({
-          system_instruction: { parts: [{ text: systemPrompt.current }] },
+          system_instruction: { parts: [{ text: systemPrompt }] },
           contents: [
             ...history,
             { role: "user", parts: [{ text: userMsg }] },
@@ -193,7 +171,7 @@ export default function GeminiChat({ locale }: Props) {
       setLoading(false);
       setTimeout(() => scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" }), 50);
     }
-  }, [apiKey, hasApiKey, input, loading, messages]);
+  }, [apiKey, hasApiKey, input, loading, messages, systemPrompt]);
 
   const t = (en: string, th: string, zh?: string) => locale === "zh" ? (zh ?? en) : locale === "th" ? th : en;
 

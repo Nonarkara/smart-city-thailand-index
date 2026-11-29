@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import GeminiChat from "./GeminiChat";
+import { getCitySummaries } from "./cityCdp";
 
 vi.mock("./cityApi", () => ({ useCitySummaries: () => ({ data: [] }) }));
 
@@ -29,6 +30,19 @@ it("removes legacy keys and sends session credentials only in a header", async (
   const [url, options] = fetchMock.mock.calls[0];
   expect(url).not.toContain("key=");
   expect(options.headers["x-goog-api-key"]).toBe("session-test-key");
+  const prompt = JSON.parse(options.body).system_instruction.parts[0].text;
+  const cities = getCitySummaries();
+  expect(prompt).toContain(`SCITI DOSSIERS IN THIS DATASET (${cities.length})`);
+  for (const city of cities) {
+    expect(prompt).toContain(`https://sciti.nonarkara.org/city/${city.id}/`);
+  }
+  const unassessed = cities.find(city => city.assessmentStatus === "unassessed")!;
+  const unassessedRow = prompt.split("\n").find((row: string) => row.endsWith(`/city/${unassessed.id}/`));
+  expect(unassessedRow).toContain("unassessed proposal; no score or tier");
+  expect(unassessedRow).not.toContain("/100");
+  expect(prompt).toMatch(/curated composite 72\.6\/100, tier alpha; locally verified: no/i);
+  expect(prompt).toMatch(/\[certified-cities\].*2026-01-01.*https:\/\/www\.depa\.or\.th/);
+  expect(prompt).not.toMatch(/49 cities tracked|112,000|flood fatalities|recommend from the/i);
   fireEvent.click(screen.getByText("Remove key"));
   expect(screen.getByLabelText("Gemini API key")).toHaveValue("");
   expect(screen.queryByText("Test response")).not.toBeInTheDocument();

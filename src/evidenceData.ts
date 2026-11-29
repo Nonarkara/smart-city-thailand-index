@@ -207,7 +207,15 @@ export const dataSources: DataSource[] = [
 // Evidence items — real news and data points backing city scores
 export const evidenceItems: EvidenceItem[] = [
   // ─── Phuket ───
-  { cityId: "phuket", pillar: "digital", type: "news", titleEn: "Phuket Smart City traffic management reduces congestion 25% on key corridors", titleTh: "ระบบจราจรอัจฉริยะภูเก็ตลดการจราจรติดขัด 25% บนเส้นทางหลัก", titleZh: "普吉智慧交通管理在主要走廊上将拥堵降低 25%", source: "depa Project Report", date: "2024", metric: "congestion_reduction", value: "25%" },
+  {
+    cityId: "phuket", pillar: "digital", type: "government",
+    titleEn: "MLIT reported an AI analysis demonstration using Phuket CCTV footage",
+    titleTh: "กระทรวงคมนาคมญี่ปุ่นรายงานการสาธิตวิเคราะห์ภาพ CCTV ของภูเก็ตด้วย AI",
+    titleZh: "日本国土交通省报告了利用普吉 CCTV 影像进行 AI 分析的示范",
+    source: "Japan Ministry of Land, Infrastructure, Transport and Tourism",
+    date: "2021-07-30",
+    url: "https://www.mlit.go.jp/report/press/sogo07_hh_000591.html",
+  },
   { cityId: "phuket", pillar: "environment", type: "data", titleEn: "Phuket annual PM2.5: 18.2 μg/m³ — below WHO interim target of 25", titleTh: "ภูเก็ต PM2.5 เฉลี่ยปี: 18.2 μg/m³ — ต่ำกว่าเป้า WHO ชั่วคราว 25", titleZh: "普吉年均 PM2.5 为 18.2 μg/m³，低于 WHO 25 的阶段目标", source: "PCD / Open-Meteo", date: "2025", metric: "pm25", value: "18.2" },
   { cityId: "phuket", pillar: "economy", type: "data", titleEn: "Phuket GPP per capita ฿492,000 — 2nd highest outside Bangkok", titleTh: "GPP ต่อหัวภูเก็ต ฿492,000 — สูงสุดอันดับ 2 นอกกรุงเทพฯ", titleZh: "普吉人均 GPP 为 492,000 泰铢，是曼谷以外第二高", source: "NESDC", date: "2024", metric: "gpp", value: "492000" },
   { cityId: "phuket", pillar: "hospitality", type: "news", titleEn: "Smart tourist safety system with multilingual alerts deployed island-wide", titleTh: "ระบบความปลอดภัยนักท่องเที่ยวอัจฉริยะพร้อมการแจ้งเตือนหลายภาษาทั่วเกาะ", titleZh: "全岛部署多语种智慧游客安全预警系统", source: "Phuket Smart City Office", date: "2024" },
