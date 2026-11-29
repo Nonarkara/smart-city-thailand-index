@@ -189,10 +189,10 @@ export const cityContexts: Record<string, CityContext> = {
     landArea: 228,
   },
   "phra-ram-4": {
-    livelihood: { en: "Office workers, financial sector, commercial real estate. Bangkok's CBD spine — Silom, Sathorn, and Lumpini in one corridor.", th: "พนักงานออฟฟิศ ภาคการเงิน อสังหาริมทรัพย์เชิงพาณิชย์ กระดูกสันหลัง CBD กรุงเทพฯ — สีลม สาทร และลุมพินีในระเบียงเดียว", zh: "上班族、金融业、商业地产。曼谷CBD的脊梁——是隆、沙通与伦披尼于一条走廊汇聚。" },
-    famousFor: { en: "Smart traffic signal optimization along 4km corridor. The most commercially valuable smart city zone in Thailand — every improvement here has outsized economic impact.", th: "ปรับจังหวะสัญญาณจราจรอัจฉริยะตลอดระเบียง 4 กม. เขตเมืองอัจฉริยะที่มีมูลค่าเชิงพาณิชย์สูงสุดในไทย — ทุกการปรับปรุงมีผลกระทบทางเศรษฐกิจเกินสัดส่วน", zh: "4公里走廊内的智慧信号灯优化。泰国商业价值最高的智慧城市区域——每一项改善都带来超比例的经济影响。" },
-    opportunity: { en: "Land value capture potential is massive — BTS/MRT proximity drives property values. Smart traffic here directly impacts millions of daily commuters.", th: "ศักยภาพจับมูลค่าที่ดินมหาศาล — ความใกล้ BTS/MRT ขับเคลื่อนราคาอสังหาฯ จราจรอัจฉริยะที่นี่กระทบผู้โดยสารรายวันหลายล้านคนโดยตรง", zh: "土地价值捕获潜力巨大——BTS/MRT临近推动物业价值上升。这里的智慧交通每天直接影响数百万通勤者。" },
-    theCatch: { en: "PM2.5 32.4 — brutal air quality. Crime rate 285/100K — Bangkok-level. Congestion and air quality remain unsolved despite smart traffic. Green coverage only 12%.", th: "PM2.5 32.4 — คุณภาพอากาศแย่มาก อาชญากรรม 285/100K ระดับกรุงเทพฯ จราจรติดขัดและคุณภาพอากาศยังแก้ไม่ได้แม้มีจราจรอัจฉริยะ พื้นที่สีเขียวเพียง 12%", zh: "PM2.5 32.4——空气质量恶劣。犯罪率285/10万——曼谷水平。尽管有智慧交通，拥堵和空气质量依然悬而未决。绿化覆盖率仅12%。" },
+    livelihood: { en: "The Rama IV corridor links commercial, education and residential areas in central Bangkok.", th: "แนวถนนพระราม 4 เชื่อมพื้นที่การค้า การศึกษา และที่อยู่อาศัยในกรุงเทพฯ ชั้นใน", zh: "拉玛四路走廊连接曼谷中心区的商业、教育和居住区域。" },
+    famousFor: { en: "The 2021 smart-city plan covers parts of Pathum Wan, Bang Rak, Sathon and Khlong Toei.", th: "แผนเมืองอัจฉริยะปี 2564 ครอบคลุมบางส่วนของเขตปทุมวัน บางรัก สาทร และคลองเตย", zh: "2021年智慧城市规划覆盖巴吞旺、挽叻、沙吞和空堤四区的部分区域。" },
+    opportunity: { en: "The plan identifies pedestrian and transit connections as a priority. Check the route and interchange you would use.", th: "แผนให้ความสำคัญกับทางเดินเท้าและจุดเชื่อมต่อขนส่ง ตรวจเส้นทางและจุดเปลี่ยนรถที่จะใช้จริง", zh: "规划将步行与公共交通接驳列为重点。请核查实际使用的路线和换乘点。" },
+    theCatch: { en: "The available Bangkok-wide figures cannot describe air quality or green-space access on a particular block.", th: "ข้อมูลระดับกรุงเทพฯ ยังบอกคุณภาพอากาศหรือการเข้าถึงพื้นที่สีเขียวของแต่ละช่วงถนนไม่ได้", zh: "曼谷整体数据无法说明某个街区的空气质量或绿地可达性。" },
     landArea: 8.5,
   },
   makkasan: {
