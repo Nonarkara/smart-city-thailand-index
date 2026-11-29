@@ -1,10 +1,5 @@
 import "@testing-library/jest-dom/vitest";
 
-Object.defineProperty(window, "scrollTo", {
-  value: vi.fn(),
-  writable: true,
-});
-
 function createStorageMock(): Storage {
   const store = new Map<string, string>();
 
@@ -30,23 +25,30 @@ function createStorageMock(): Storage {
   };
 }
 
-Object.defineProperty(window, "localStorage", {
-  value: createStorageMock(),
-  configurable: true,
-});
-
-Object.defineProperty(window, "sessionStorage", {
-  value: createStorageMock(),
-  configurable: true,
-});
-
 class MockIntersectionObserver {
   observe() {}
   disconnect() {}
   unobserve() {}
 }
 
-Object.defineProperty(window, "IntersectionObserver", {
-  value: MockIntersectionObserver,
-  writable: true,
-});
+if (typeof window !== "undefined") {
+  Object.defineProperty(window, "scrollTo", {
+    value: vi.fn(),
+    writable: true,
+  });
+
+  Object.defineProperty(window, "localStorage", {
+    value: createStorageMock(),
+    configurable: true,
+  });
+
+  Object.defineProperty(window, "sessionStorage", {
+    value: createStorageMock(),
+    configurable: true,
+  });
+
+  Object.defineProperty(window, "IntersectionObserver", {
+    value: MockIntersectionObserver,
+    writable: true,
+  });
+}

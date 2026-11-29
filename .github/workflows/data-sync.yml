@@ -9,6 +9,9 @@ on:
 jobs:
   sync-data:
     runs-on: ubuntu-latest
+    concurrency:
+      group: sciti-weekly-data-sync
+      cancel-in-progress: false
     
     steps:
       - name: Checkout repository
@@ -37,6 +40,8 @@ jobs:
           git config --local user.name "github-actions[bot]"
           
           if git status --porcelain | grep -qE "src/dynamicWeeklyData.ts|src/dynamicCityData.ts"; then
+            npm run test:run -- scripts/sync-data.test.mjs
+            npx tsc -b
             git add src/dynamicWeeklyData.ts src/dynamicCityData.ts
             git commit -m "chore(data): auto-sync weekly digest and ranking overrides from Google Sheets"
             git push
