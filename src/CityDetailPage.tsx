@@ -689,7 +689,14 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
   const resolvedDensity = getPopulationDensityPerKm2(city, cityContext?.landArea);
   const hasPopulationBaseline = resolvedPopulation.value !== undefined && resolvedPopulation.value > 0;
   const landArea = resolvedLandArea.value;
-  const density = resolvedDensity.value ?? null;
+  // The Rama IV population and area seeds have unresolved boundaries.
+  const hasConflictingScale = city.id === "phra-ram-4";
+  const density = hasConflictingScale ? null : resolvedDensity.value ?? null;
+  const unverifiedScale = hasConflictingScale ? translate(locale, {
+    en: "Legacy estimate · boundary unverified",
+    th: "ประมาณการเดิม · ยังไม่ยืนยันขอบเขต",
+    zh: "旧版估计 · 边界未核实",
+  }) : undefined;
   const pendingValue = translate(locale, {
     en: "Pending",
     th: "รอยืนยัน",
@@ -791,7 +798,7 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
           th: "ต้องลดความเสี่ยงด้านขอบเขตและธรรมาภิบาลก่อนขยายเงินทุน",
           zh: "扩大资本投入前，应先降低范围与治理风险。",
         });
-  const scaleNote = landArea
+  const scaleNote = unverifiedScale ?? (landArea
     ? density
       ? translate(locale, {
           en: `${formatAreaKm2(landArea)} · ${formatDensity(density)}`,
@@ -799,7 +806,7 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
           zh: `${formatAreaKm2(landArea)} · ${formatDensity(density)}`,
         })
       : formatAreaKm2(landArea)
-    : missingAreaShortNote;
+    : missingAreaShortNote);
   const dataCoverageValue = `${availableBasicFields.length}/${basicDataFields.length}`;
   const factbookGroups: FactGroup[] = [
     {
@@ -843,24 +850,24 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
         {
           label: translate(locale, { en: "Population", th: "ประชากร", zh: "人口" }),
           value: populationLabel,
-          note: comparison
+          note: unverifiedScale ?? (comparison
             ? translate(locale, {
                 en: `Peer reference: ${comparison.population}`,
                 th: `เมืองอ้างอิง: ${comparison.population}`,
                 zh: `对标城市参考：${comparison.population}`,
               })
-            : undefined,
+            : undefined),
         },
         {
           label: translate(locale, { en: "Land area", th: "พื้นที่", zh: "土地面积" }),
           value: landArea ? formatAreaKm2(landArea) : pendingValue,
           // The next row states the density; repeating it here cost a line.
-          note: landArea ? (density ? undefined : densityMethodNote) : missingAreaLongNote,
+          note: unverifiedScale ?? (landArea ? (density ? undefined : densityMethodNote) : missingAreaLongNote),
         },
         {
           label: translate(locale, { en: "Population density", th: "ความหนาแน่นประชากร", zh: "人口密度" }),
           value: density ? formatDensity(density) : pendingValue,
-          note: density ? densityMethodNote : missingAreaLongNote,
+          note: unverifiedScale ?? (density ? densityMethodNote : missingAreaLongNote),
         },
         {
           label: translate(locale, { en: "Region", th: "ภูมิภาค", zh: "区域" }),

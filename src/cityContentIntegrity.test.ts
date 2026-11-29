@@ -48,6 +48,25 @@ describe("city dossier content integrity", () => {
     });
   });
 
+  it("keeps historical plans and later campus reports separate from scoring inputs", () => {
+    const phra = getCityDetail("phra-ram-4")!;
+    const plan = resolveCityResearch(phra);
+    expect(plan.signatureStory.en).toContain("150,000 daytime participants and 50,000 nighttime residents");
+    expect(plan.sources).toContainEqual(expect.objectContaining({
+      id: "phra-ram-4-2021-depa-plan",
+      observedAt: "2021-09-23",
+    }));
+    expect(phra.metrics.population).toBe(120);
+
+    const cmu = resolveCityResearch(getCityDetail("cmu-smart-city")!);
+    expect(cmu.signatureStory.en).toContain("within the campus");
+    expect(cmu.sources).toContainEqual(expect.objectContaining({
+      id: "cmu-purple-shuttle-2026-07",
+      observedAt: "2026-07-01",
+    }));
+    expect(cmu.sources?.find(source => source.id === "cmu-smart-city-depa-registry")?.observedAt).toBeUndefined();
+  });
+
   it("keeps fact cards source-backed whenever facts are displayed", () => {
     getCitySummaries().forEach(city => {
       const facts = getCityFacts(city.id);
