@@ -11820,20 +11820,37 @@ body.canvas-print-mode {
     padding: 0;
   }
   
-  .canvas-controls {
+  .canvas-controls,
+  .page-frame-canvas > .page-guide {
     display: none !important;
   }
   
-  .page-shell-canvas {
+  .page-shell-canvas,
+  .page-frame-canvas,
+  .city-canvas-wrapper {
+    display: block;
+    width: 100%;
     padding: 0 !important;
   }
   
   .city-canvas-sheet {
     box-shadow: none !important;
     width: 100%;
-    height: 100%;
-    padding: 15mm;
-    page-break-after: always;
+    min-height: 0;
+    padding: 12mm 15mm;
+    gap: 3mm;
+    break-after: page;
+  }
+
+  .city-canvas-sheet:last-child {
+    break-after: auto;
+  }
+
+  .canvas-grid { gap: 4mm; }
+  .canvas-box { padding: 4mm; }
+
+  .canvas-footer {
+    break-inside: avoid;
   }
   
   /* Ensure backgrounds and borders print correctly */

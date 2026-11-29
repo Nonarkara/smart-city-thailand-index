@@ -100,6 +100,29 @@ try {
   assert.equal(await printed(), 1, 'print reference footer remained in its untriggered scroll reveal');
   await page.addStyleTag({ content: '@media print {body:has(.city-evidence-summary) .legal-strip-section.reveal {opacity:0!important}}' });
   assert.equal(await printed(), 0, 'old invisible print-footer mutation must fail');
+  // Count actual Chromium PDF pages. A worksheet must carry its writing
+  // space and checklist together, including when printed as a batch.
+  const pdfPages = async () => {
+    const pdf = await page.pdf({ preferCSSPageSize: true });
+    return (pdf.toString("latin1").match(/\/Type\s*\/Page\b/g) ?? []).length;
+  };
+  await page.setViewportSize({ width: 794, height: 1123 });
+  for (const locale of ["en", "th", "zh"]) {
+    await page.evaluate(l => localStorage.setItem("smart-city-thailand-locale", l), locale);
+    for (const [id, expected] of [["phra-ram-4", 1], ["top10", 10]]) {
+      await page.goto(`${origin}/canvas/${id}`);
+      await page.locator(".canvas-footer").first().waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      assert.equal(await pdfPages(), expected, `canvas pagination at ${locale}/${id}`);
+      if (locale === "en" && id === "phra-ram-4") {
+        const guide = await page.addStyleTag({ content: ".page-frame-canvas > .page-guide { display: block !important; }" });
+        await page.locator(".page-frame-canvas > .page-guide").waitFor();
+        assert.ok(await pdfPages() > 1, "restoring the web guide must reproduce the stray printable page");
+        await guide.evaluate(el => el.remove());
+      }
+    }
+  }
+  console.log("City canvas print: one A4 page per city in three languages; the former guide overflow is rejected.");
   console.log('Demo journey: 27 multilingual breakpoint states; finder, investment and print-footer mutations rejected.');
 } finally {
   fs.writeFileSync(`${dir}/results.json`, JSON.stringify(results, null, 2));
