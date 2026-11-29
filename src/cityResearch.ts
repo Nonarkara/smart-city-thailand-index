@@ -48,8 +48,6 @@ const genericSourceLabel = (
   zh: string,
 ): TrilingualText => ({ en, th, zh });
 
-const SOURCE_OBSERVED_AT = "2026-04-28";
-
 function slug(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "source";
 }
@@ -76,7 +74,6 @@ function normalizeSource(city: SmartCity, source: CityResearchSource, index: num
     ...source,
     id: source.id ?? `${city.id}-${category}-${slug(source.url || source.label.en || String(index))}`,
     category,
-    observedAt: source.observedAt ?? SOURCE_OBSERVED_AT,
     usedFor: source.usedFor ?? genericSourceLabel(
       "Narrative verification and local context.",
       "ใช้ตรวจสอบเรื่องเล่าและบริบทท้องถิ่น",
@@ -91,7 +88,6 @@ function baselineSources(city: SmartCity): CityResearchSource[] {
     {
       id: `${city.id}-depa-registry`,
       category: "official",
-      observedAt: SOURCE_OBSERVED_AT,
       label: genericSourceLabel(
         "depa smart city registry",
         "ทะเบียนเมืองอัจฉริยะของ depa",
@@ -107,7 +103,6 @@ function baselineSources(city: SmartCity): CityResearchSource[] {
     {
       id: `${city.id}-citydata-profile`,
       category: "project",
-      observedAt: SOURCE_OBSERVED_AT,
       label: genericSourceLabel(
         "City Data Platform Thailand profile",
         "โปรไฟล์บนแพลตฟอร์มข้อมูลเมืองอัจฉริยะ",
@@ -123,7 +118,6 @@ function baselineSources(city: SmartCity): CityResearchSource[] {
     {
       id: `${city.id}-data-go-th-${slug(city.province)}`,
       category: "dataset",
-      observedAt: SOURCE_OBSERVED_AT,
       label: genericSourceLabel(
         `data.go.th datasets for ${city.province}`,
         `ชุดข้อมูล data.go.th ของ${city.provinceTh}`,
@@ -145,7 +139,6 @@ function supplementalSources(city: SmartCity): CityResearchSource[] {
     {
       id: `${city.id}-air4thai`,
       category: "dataset",
-      observedAt: SOURCE_OBSERVED_AT,
       label: genericSourceLabel(
         "Air4Thai air-quality dashboard",
         "แดชบอร์ดคุณภาพอากาศ Air4Thai",
@@ -161,7 +154,6 @@ function supplementalSources(city: SmartCity): CityResearchSource[] {
     {
       id: `${city.id}-boi-${slug(city.province)}`,
       category: "dataset",
-      observedAt: SOURCE_OBSERVED_AT,
       label: genericSourceLabel(
         `BOI investment view for ${city.province}`,
         `ข้อมูลการลงทุน BOI ของ${city.provinceTh}`,
@@ -522,28 +514,32 @@ const CITY_RESEARCH_PROFILES: Record<string, CityResearchProfile> = {
       zh: "这里的城市逻辑就是校园生活：实验室、宿舍、教学医院、食堂、自行车与接驳车，在山脚下形成一个高密度循环。",
     },
     signatureStory: {
-      en: "CMU matters because it tests mobility, energy, and net-zero systems on real daily users. It is a working lab, not a brochure pretending to be a district.",
-      th: "CMU สำคัญเพราะมันเอาระบบเดินทาง พลังงาน และ net zero มาทดสอบกับผู้ใช้จริงทุกวัน มันคือ working lab ไม่ใช่โบรชัวร์ที่แต่งตัวเป็นย่าน",
-      zh: "CMU 的价值在于，它把交通、能源与净零系统直接放到真实日常用户上测试。这里是工作中的实验室，不是伪装成城区的宣传册。",
+      en: "In July 2026, CMU described the Purple Shuttle as a free electric service for students and staff within the campus.",
+      th: "เดือนกรกฎาคม 2569 มหาวิทยาลัยเชียงใหม่รายงานว่ารถไฟฟ้าสายสีม่วงให้บริการฟรีภายในมหาวิทยาลัยแก่นักศึกษาและบุคลากร",
+      zh: "2026年7月，清迈大学介绍了面向学生和员工的免费校园电动紫线接驳服务。",
     },
     funFact: {
-      en: "CMU's green mobility network has already logged millions of rides, which is the bluntest possible proof that students will use low-carbon transport when it is convenient.",
-      th: "เครือข่ายการเดินทางสีเขียวของ CMU ทำยอดการใช้งานไปแล้วหลายล้านเที่ยว ซึ่งเป็นหลักฐานตรงๆ ว่านักศึกษาจะใช้ขนส่งคาร์บอนต่ำถ้ามันสะดวกจริง",
-      zh: "CMU 的绿色出行网络已经累计数百万次乘坐，这大概是最直接的证据：只要方便，学生真的会用低碳交通。",
+      en: "The university says riders can track the shuttle through its campus transport system.",
+      th: "มหาวิทยาลัยระบุว่าผู้โดยสารติดตามตำแหน่งรถผ่านระบบเดินทางภายในมหาวิทยาลัยได้",
+      zh: "校方表示，乘客可通过校园交通系统查询接驳车位置。",
     },
     compareNote: {
-      en: "Best living-lab campus in the index; strong digital execution, smaller spillover beyond the university gates.",
-      th: "แคมปัส living lab ที่ดีที่สุดในดัชนี; ดิจิทัลทำได้แข็ง แต่การล้นออกนอกประตูมหาวิทยาลัยยังเล็กกว่าในเมืองจริง",
-      zh: "这是指数里最强的生活实验室校园；数字执行很强，但影响力溢出到校门外的规模仍然有限。",
+      en: "The operator report documents campus service. Coverage across Chiang Mai and access outside the university need separate evidence.",
+      th: "รายงานผู้ให้บริการระบุการเดินรถภายในมหาวิทยาลัย การเข้าถึงนอกมหาวิทยาลัยและความครอบคลุมทั่วเชียงใหม่ต้องตรวจหลักฐานเพิ่มเติม",
+      zh: "运营方报告记录了校内服务。校外可达性和清迈全市覆盖范围需要单独的证据。",
     },
     sources: [
       {
-        label: genericSourceLabel("CMU Smart Campus Management Center", "ศูนย์บริหารจัดการสมาร์ทแคมปัส มช.", "CMU 智慧校园管理中心"),
-        url: "https://www.cmu.ac.th/en/Organization/smart_campus_management_center/aboutus",
+        id: "cmu-purple-shuttle-2026-07",
+        category: "project",
+        observedAt: "2026-07-01",
+        label: genericSourceLabel("CMU Purple Shuttle operator report", "รายงานบริการรถไฟฟ้าสายสีม่วงของ มช.", "清迈大学紫线接驳运营报告"),
+        usedFor: genericSourceLabel("Post-baseline campus service and vehicle tracking as reported by CMU.", "บริการและการติดตามรถภายในมหาวิทยาลัยตามรายงานของ มช. หลังวันตัดข้อมูลฐาน", "基线截止后由校方报告的校园服务和车辆跟踪。"),
+        url: "https://www.cmu.ac.th/en/article/e847872d-7e64-4e62-adcd-480b43e0a9ea",
       },
       {
-        label: genericSourceLabel("CMU net-zero mobility results", "ผลลัพธ์การเดินทางสีเขียวของ มช.", "CMU 净零出行成果"),
-        url: "https://netzero.cmu.ac.th/web/?lang=en&p=4757",
+        label: genericSourceLabel("CMU Smart Campus Management Center", "ศูนย์บริหารจัดการเมืองเพื่อความยั่งยืน มช.", "清迈大学智慧校园管理中心"),
+        url: "https://www.cmu.ac.th/en/Organization/smart_campus_management_center/aboutus",
       },
     ],
   },
@@ -1290,25 +1286,33 @@ const CITY_RESEARCH_PROFILES: Record<string, CityResearchProfile> = {
   "phra-ram-4": {
     industries: CITY_INDUSTRY_TAGS["phra-ram-4"],
     dailyLife: {
-      en: "Office towers, co-working spaces, MRT commuters, and street food vendors pack a 4km corridor. Lunchtime is a sardine run of white-collar workers; after dark, Samyan Mitrtown's rooftop bars take over.",
-      th: "ตึกออฟฟิศ โคเวิร์กกิ้ง ผู้โดยสาร MRT และรถเข็นอาหารอัดแน่นในระเบียง 4 กม. เที่ยงเป็นปลากระป๋องของพนักงานออฟฟิศ หลังมืดรูฟท็อปบาร์สามย่านมิตรทาวน์ครองเมือง",
-      zh: "写字楼、联合办公空间、地铁通勤者和街头小贩挤在4公里走廊里。午餐时间是白领们的沙丁鱼跑；天黑后，三养Mitrtown的屋顶酒吧接管。",
+      en: "The plan covers the Rama IV corridor from Hua Lamphong to the Rama IV–Ratchadaphisek junction, crossing parts of four Bangkok districts.",
+      th: "แผนครอบคลุมแนวถนนพระราม 4 จากหัวลำโพงถึงแยกพระราม 4–รัชดาภิเษก ผ่านบางส่วนของสี่เขตในกรุงเทพฯ",
+      zh: "规划覆盖从华兰蓬到拉玛四路与拉差达披色路交叉口的走廊，涉及曼谷四个区的部分区域。",
     },
     signatureStory: {
-      en: "Phra Ram 4 is Bangkok's CBD smart corridor — traffic signal optimization, digital commercial district management, and air quality monitoring along one of the city's most congested arteries. The tech fights Bangkok traffic physics daily and loses gracefully.",
-      th: "พระราม 4 คือระเบียง CBD อัจฉริยะของกรุงเทพฯ — ปรับสัญญาณจราจร จัดการย่านการค้าดิจิทัล และเฝ้าระวังคุณภาพอากาศตามเส้นทางที่แออัดสุดของเมือง เทคต่อสู้กับฟิสิกส์จราจรกรุงเทพฯ ทุกวันและแพ้อย่างสง่างาม",
-      zh: "拉玛四路是曼谷的CBD智能走廊——交通信号优化、数字商业区管理和空气质量监测沿着城市最拥堵的干道之一。技术每天与曼谷交通物理学战斗，优雅地输。",
+      en: "The 2021 plan estimates roughly 10 km², 150,000 daytime participants and 50,000 nighttime residents. These are historical planning estimates.",
+      th: "แผนปี 2564 ประมาณพื้นที่ไว้ราว 10 ตร.กม. มีผู้ทำกิจกรรมช่วงกลางวันราว 150,000 คน และผู้อยู่อาศัยช่วงกลางคืนราว 50,000 คน ตัวเลขนี้เป็นประมาณการในแผนเดิม",
+      zh: "2021年规划估计面积约10平方公里，白天活动人口约15万人，夜间居住人口约5万人。这些是历史规划估计。",
     },
     funFact: {
-      en: "Phra Ram 4 connects Hua Lamphong railway station to Khlong Toei port — a line drawn a century ago to move goods. Today it moves people and PM2.5 in roughly equal volumes.",
-      th: "พระราม 4 เชื่อมสถานีรถไฟหัวลำโพงกับท่าเรือคลองเตย — เส้นที่ลากเมื่อศตวรรษก่อนเพื่อขนสินค้า วันนี้ขนคนและ PM2.5 ในปริมาณใกล้เคียงกัน",
-      zh: "拉玛四路连接华兰蓬火车站和空堤港——一条一个世纪前为运货而画的线。今天它以大致相等的量运送人和PM2.5。",
+      en: "The plan proposes measures across all seven depa domains. Check project records for delivery and current service coverage.",
+      th: "แผนเสนอมาตรการครบเจ็ดด้านของ depa ตรวจข้อมูลรายโครงการเพื่อดูผลการดำเนินงานและพื้นที่บริการปัจจุบัน",
+      zh: "规划覆盖 depa 的七个领域。项目实施和当前服务覆盖范围需查阅各项目记录。",
     },
     compareNote: {
-      en: "Bangkok's commercial spine: economy 78, digital 68, but PM2.5 32.4 and green coverage 12%. Smart traffic helps; smart lungs would help more.",
-      th: "กระดูกสันหลังการค้ากรุงเทพฯ: เศรษฐกิจ 78 ดิจิทัล 68 แต่ PM2.5 32.4 และพื้นที่สีเขียว 12% จราจรอัจฉริยะช่วย ปอดอัจฉริยะช่วยมากกว่า",
-      zh: "曼谷的商业脊柱：经济78，数字68，但PM2.5 32.4和绿化覆盖12%。智能交通有帮助；智能肺帮助更大。",
+      en: "Match the corridor boundary and population definition before comparing its scale with another area.",
+      th: "ตรวจขอบเขตระเบียงและนิยามประชากรให้ตรงกันก่อนเทียบขนาดกับพื้นที่อื่น",
+      zh: "与其他地区比较规模前，请核对走廊边界和人口定义。",
     },
+    sources: [{
+      id: "phra-ram-4-2021-depa-plan",
+      category: "official",
+      observedAt: "2021-09-23",
+      label: genericSourceLabel("Phra Ram 4 plan · executive summary", "แผนย่านพระราม 4 · บทสรุปผู้บริหาร", "拉玛四路规划 · 执行摘要"),
+      usedFor: genericSourceLabel("Page 1 gives the proposed corridor extent, planning population and all seven planned domains.", "หน้า 1 ระบุขอบเขตที่เสนอ ประมาณการประชากร และมิติที่อยู่ในแผนทั้งเจ็ดด้าน", "第1页列出规划走廊范围、估计人口和全部七个规划领域。"),
+      url: "https://www.depa.or.th/storage/app/media/SmartCity/Tab_SmartCity/7_Phra%20Ram%204%20Smart%20City.pdf",
+    }],
   },
 };
 
