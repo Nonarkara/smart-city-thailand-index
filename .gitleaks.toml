@@ -1,0 +1,16 @@
+# Default gitleaks rules, minus the generic-key false positives this codebase
+# produces: metric identifiers (metricKey: "hospitalBedsPer10k"), citation keys
+# and minified property reads. Real keys (AIza…, sk-…, tokens) still fail.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "SCITI identifier false positives"
+regexTarget = "match"
+regexes = [
+  '''(?i)metric_?key(_or_recommendation_key)?["']?\s*[:=]{1,3}\s*["'][A-Za-z0-9_]+["']''',
+  '''\b[a-z]\.(drinkingWater|electricityPerCapita)\b''',
+  '''__TRACKED_VAR__''',
+  # Bibliography citation keys: "key":"flyvbjerg2006"
+  '''\bkey"\s*:\s*"[a-z]+[0-9]{4}[a-z]?"''',
+]
