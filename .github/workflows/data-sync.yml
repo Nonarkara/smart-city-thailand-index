@@ -6,6 +6,11 @@ on:
     - cron: '0 2 * * 1'
   workflow_dispatch: # Allow manual trigger
 
+# Read-only on purpose: sheet edits change published scores, so they reach main
+# through a reviewed pull request, never an unattended push.
+permissions:
+  contents: read
+
 jobs:
   sync-data:
     runs-on: ubuntu-latest
@@ -34,17 +39,14 @@ jobs:
           RANKING_SHEET_URL: ${{ secrets.RANKING_SHEET_URL }}
         run: npm run sync
 
-      - name: Commit and Push Updates
+      - name: Report data changes for review
         run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          
           if git status --porcelain | grep -qE "src/dynamicWeeklyData.ts|src/dynamicCityData.ts"; then
             npm run test:run -- scripts/sync-data.test.mjs
             npx tsc -b
-            git add src/dynamicWeeklyData.ts src/dynamicCityData.ts
-            git commit -m "chore(data): auto-sync weekly digest and ranking overrides from Google Sheets"
-            git push
+            git --no-pager diff --stat -- src/dynamicWeeklyData.ts src/dynamicCityData.ts
+            echo "::error::Sheet data changed. Run npm run sync locally and open a pull request so the change is reviewed."
+            exit 1
           else
             echo "No data changes detected."
           fi
