@@ -65,5 +65,18 @@ describe("RankingsPage", () => {
     await waitFor(() => expect(container.querySelectorAll(".compare-city-card")).toHaveLength(2), { timeout: 10000 });
     expect(screen.getAllByText(/phuket smart city/i)[0]).toBeInTheDocument();
     expect(screen.getAllByText(/samyan smart city/i)[0]).toBeInTheDocument();
+
+    // Leaving compare mode clears the shortlist and returns to the directory.
+    await user.click(screen.getByRole("button", { name: "Exit compare mode" }));
+    expect(screen.queryByRole("button", { name: /back to directory/i })).not.toBeInTheDocument();
+    expect(container.querySelector(".compare-city-card")).toBeNull();
+    expect(container.querySelectorAll(".rank-row-link").length).toBeGreaterThan(0);
+  });
+
+  it("opens the directory from a compare link that names fewer than two cities", () => {
+    window.history.replaceState(null, "", "/rankings?view=compare&city=phuket");
+    const { container } = render(<RankingsPage locale="en" onNavigate={vi.fn()} />);
+    expect(screen.queryByRole("button", { name: /back to directory/i })).not.toBeInTheDocument();
+    expect(container.querySelectorAll(".rank-row-link").length).toBeGreaterThan(0);
   });
 });

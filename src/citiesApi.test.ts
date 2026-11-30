@@ -181,12 +181,19 @@ describe("unassessed cities in the public API", () => {
     expect(list({ tier: "gamma" }).every(city => city.tier === "gamma")).toBe(true);
   });
 
-  it("nulls the same fields on the dossier, including its finance profile score", () => {
-    const id = list().find(city => city.assessmentStatus === "unassessed")!.id;
-    const response = createMockResponse();
-    cityDetailHandler({ method: "GET", query: { cityId: id } }, response);
-    const city = (response.body as { data: { scores: unknown; compositeScore: unknown; tier: unknown; financeSignal: unknown; financeProfile: { readinessScore: unknown; segment: unknown } } }).data;
-    expect([city.scores, city.compositeScore, city.tier, city.financeSignal]).toEqual([null, null, null, null]);
-    expect([city.financeProfile.readinessScore, city.financeProfile.segment]).toEqual([null, null]);
+  it("withholds every score-derived block from each unassessed dossier", () => {
+    const ids = list().filter(city => city.assessmentStatus === "unassessed").map(city => city.id);
+    expect(ids.length).toBeGreaterThan(0);
+    for (const id of ids) {
+      const response = createMockResponse();
+      cityDetailHandler({ method: "GET", query: { cityId: id } }, response);
+      const city = (response.body as { data: Record<string, unknown> }).data;
+      expect([city.scores, city.compositeScore, city.tier, city.financeSignal, city.financeProfile, city.deliveryProfile])
+        .toEqual([null, null, null, null, null, null]);
+      expect(city.financeRecommendations).toEqual([]);
+      // The instrument catalog is the same generic list for every city; it assigns no tier.
+      const wire = JSON.stringify({ ...city, financeInstrumentCatalog: undefined });
+      expect(wire, id).not.toMatch(/\/100|\bgamma\b|\bbeta\b|\balpha\b|priorityScore|readinessScore/i);
+    }
   });
 });

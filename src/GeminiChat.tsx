@@ -267,16 +267,16 @@ export default function GeminiChat({ locale }: Props) {
         {hasApiKey && messages.length === 0 && (
           <div className="chat-welcome">
             <p>{t(
-              "Ask me about Thai smart cities, rankings, financial mechanisms, or data sources.",
-              "ถามเกี่ยวกับเมืองอัจฉริยะไทย อันดับ กลไกการเงิน หรือแหล่งข้อมูล",
-              "询问泰国智慧城市、排名、融资机制或数据来源。"
+              "Ask about city dossiers, tiers, depa designations or sources. Answers cite the published records.",
+              "ถามเรื่องข้อมูลเมือง ระดับ การรับรองจาก depa หรือแหล่งข้อมูล คำตอบจะอ้างอิงข้อมูลที่เผยแพร่",
+              "可询问城市档案、分级、depa 认定或数据来源。回答会引用已发布的记录。"
             )}</p>
             <div className="chat-suggestions">
               {[
                 t("Which cities are Alpha tier?", "เมืองไหนเป็น Alpha?", "哪些城市是Alpha级？"),
-                t("Why is Wangchan Valley Gamma?", "ทำไมวังจันทร์วัลเลย์เป็น Gamma?", "为什么Wangchan Valley是Gamma级？"),
-                t("What financing fits Khon Kaen?", "กลไกการเงินอะไรเหมาะกับขอนแก่น?", "什么融资机制适合孔敬？"),
-                t("How does Nakhon Si Thammarat work?", "นครศรีธรรมราชทำอะไร?", "洛坤如何运作？"),
+                t("Which cities hold depa certification?", "เมืองไหนได้รับการรับรองจาก depa?", "哪些城市获得 depa 认证？"),
+                t("What does a SCITI tier mean?", "ระดับของ SCITI หมายถึงอะไร?", "SCITI 分级代表什么？"),
+                t("What should I check before financing a city project?", "ก่อนให้ทุนโครงการเมือง ควรตรวจอะไรบ้าง?", "为城市项目融资前应核查什么？"),
               ].map((q, i) => (
                 <button key={i} className="chat-suggestion" onClick={() => { setInput(q); }}>
                   {q}

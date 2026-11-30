@@ -99,7 +99,7 @@ describe("city export units and provenance", () => {
     const csv = getCityFactsCsv("phuket");
     expect(csv).toContain("local project feasibility unverified");
     expect(csv).toContain("sogo07_hh_000591.html");
-    expect(JSON.stringify(phuket) + csv).not.toContain("reduces congestion 25%");
+    expect(JSON.stringify(phuket) + csv).not.toMatch(/congestion 25%|25% congestion/i);
   });
 
   it("keeps FDI values in their declared million-baht scale", () => {

@@ -13,7 +13,7 @@ export default function CityEvidenceSummary({ city, locale }: { city: SmartCity;
   const measured = DEPA_DIMENSION_ORDER.filter(domain => result.dimensions[domain].contributions.some(row => row.raw !== null)).length;
   const t = (copy: { en: string; th: string; zh: string }) => translate(locale, copy);
   return <section className="section city-evidence-summary" aria-labelledby="city-evidence-title">
-    <h2 id="city-evidence-title">{t({ en: "What the baseline can tell you", th: "สิ่งที่ข้อมูลฐานบอกได้ — และสิ่งที่บอกไม่ได้", zh: "基线能说明什么 — 不能说明什么" })}</h2>
+    <h2 id="city-evidence-title">{t({ en: "What the baseline can tell you", th: "สิ่งที่ข้อมูลฐานบอกได้", zh: "基线能说明什么" })}</h2>
     <p className="city-evidence-finding">{t({ en: `Baseline inputs in ${measured} of 7 domains; local infrastructure adequacy remains unverified`, th: `มีข้อมูลฐาน ${measured} จาก 7 มิติ แต่ยังยืนยันความเพียงพอของโครงสร้างพื้นฐานในพื้นที่ไม่ได้`, zh: `${measured} 个领域有基线输入（共 7 个）；当地基础设施是否充足仍待核实` })}</p>
     <p>{t({ en: "The livability assessment uses SCITI’s curated seven pillars. The depa baseline below measures a different set of seven domains. Available inputs do not establish whether local infrastructure is sufficient.", th: "การประเมินความน่าอยู่ใช้เกณฑ์เจ็ดด้านที่ SCITI คัดสรร ส่วนข้อมูลฐานตามกรอบ depa ด้านล่างวัดเจ็ดมิติอีกชุดหนึ่ง การมีข้อมูลไม่ได้ยืนยันว่าโครงสร้างพื้นฐานในพื้นที่เพียงพอ", zh: "宜居评估采用 SCITI 策划的七项支柱。下方 depa 基线衡量另一组七个领域。有输入数据并不代表当地基础设施充足。" })}</p>
     {city.status !== "registered" && result.composite !== null && (
@@ -27,7 +27,7 @@ export default function CityEvidenceSummary({ city, locale }: { city: SmartCity;
     {city.id === "phuket" && (
       <p>{t({
         en: "Before citing outcomes: the reported traffic improvement lacks a linked measurement report. The finance screen uses research proxies. Check project costs, demand and operating evidence before use.",
-        th: "ก่อนอ้างผลลัพธ์ รายงานการปรับปรุงจราจรไม่มีลิงก์รายงานการวัด คะแนนคัดกรองการเงินใช้ตัวชี้วัดแทน ควรตรวจต้นทุน อุปสงค์ และหลักฐานการดำเนินงานของโครงการก่อนใช้",
+        th: "ก่อนอ้างผลลัพธ์ ข้อกล่าวอ้างว่าจราจรดีขึ้นยังไม่มีลิงก์รายงานการวัด คะแนนคัดกรองการเงินใช้ตัวชี้วัดแทน ควรตรวจต้นทุน อุปสงค์ และหลักฐานการดำเนินงานของโครงการก่อนใช้",
         zh: "引用成效前，请注意交通改善说法缺少测量报告链接。融资筛选采用研究代理指标。使用前请核查项目成本、需求和运营证据。",
       })}</p>
     )}

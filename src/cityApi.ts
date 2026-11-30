@@ -76,9 +76,12 @@ export function isCityDetailPayload(value: unknown, cityId: string): value is Pu
   return isCitySummaryPayload(value) && value.id === cityId
     && ["metricBlocks", "contextNotes", "financeRecommendations", "financeInstrumentCatalog", "evidenceItems", "dataRails"]
       .every(key => Array.isArray((value as unknown as Record<string, unknown>)[key]))
-    && isRecord((value as unknown as CityDetailDTO).deliveryProfile)
-    && isRecord((value as unknown as CityDetailDTO).financeProfile)
-    && (value as unknown as CityDetailDTO).financeProfile.cityId === cityId
+    && (value.assessmentStatus === "unassessed"
+      ? (value as unknown as Record<string, unknown>).deliveryProfile === null
+        && (value as unknown as Record<string, unknown>).financeProfile === null
+      : isRecord((value as unknown as CityDetailDTO).deliveryProfile)
+        && isRecord((value as unknown as CityDetailDTO).financeProfile)
+        && (value as unknown as CityDetailDTO).financeProfile.cityId === cityId)
     && isRecord((value as unknown as CityDetailDTO).exportMetadata);
 }
 
@@ -98,7 +101,11 @@ export function restoreUnassessed<T extends CitySummaryDTO>(city: PublicCity<T>)
     tier: local.tier,
     financeSignal: local.financeSignal,
   } as unknown as Record<string, unknown>;
-  if (restored.financeProfile) restored.financeProfile = local.financeProfile;
+  if ("financeProfile" in restored) {
+    restored.financeProfile = local.financeProfile;
+    restored.deliveryProfile = local.deliveryProfile;
+    restored.financeRecommendations = local.financeRecommendations;
+  }
   return restored as unknown as T;
 }
 

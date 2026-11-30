@@ -1757,14 +1757,16 @@ export type PublicCity<T extends CitySummaryDTO> = Omit<T, "scores" | "composite
 
 export function toPublicCity<T extends CitySummaryDTO>(city: T): PublicCity<T> {
   if (city.assessmentStatus !== "unassessed") return city as unknown as PublicCity<T>;
-  const financeProfile = (city as Partial<CityDetailDTO>).financeProfile;
+  // Finance and delivery profiles and recommendations are all computed from the placeholder
+  // pillar scores and tier, so a detail record withholds them whole rather than field by field.
+  const isDetail = "financeProfile" in city;
   return {
     ...city,
     scores: null,
     compositeScore: null,
     tier: null,
     financeSignal: null,
-    ...(financeProfile ? { financeProfile: { ...financeProfile, readinessScore: null, segment: null } } : {}),
+    ...(isDetail ? { financeProfile: null, deliveryProfile: null, financeRecommendations: [] } : {}),
   } as unknown as PublicCity<T>;
 }
 

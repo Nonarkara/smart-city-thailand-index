@@ -26,7 +26,10 @@ describe("editorial reading list is not a measurement", () => {
     expect(screen.queryByText("Trending city")).not.toBeInTheDocument();
     const query = screen.getByText("Suggested research query").closest('a')!;
     expect(new URL(query.href).searchParams.get("q")).toBe(WEEKLY_DIGEST.trendingSearch.phrase.en);
-    expect(WEEKLY_DIGEST.headline.url).toBe("https://data.go.th/dataset/rtddi");
+    // The headline changes weekly; assert it is a real https link, not which one.
+    const headline = new URL(WEEKLY_DIGEST.headline.url);
+    expect(headline.protocol).toBe("https:");
+    expect(headline.hostname).toMatch(/\./);
     expect(WEEKLY_DIGEST.trendingCity.note.en).not.toContain("50%");
     expect(WEEKLY_DIGEST.trendingSearch.deltaLabel.en).not.toContain("Surging");
   });

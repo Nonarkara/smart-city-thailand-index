@@ -349,17 +349,6 @@ export default function BaselinePage({ locale, onNavigate }: Props) {
       {/* ─── THE TABLE ────────────────────────────────────────────────── */}
       <section className="baseline-table-section">
         <div className="section">
-          <div className="baseline-table-header" aria-hidden="true">
-            <span className="baseline-th-rank">#</span>
-            <span className="baseline-th-city">{t(locale, { en: "City / Province", th: "เมือง / จังหวัด", zh: "城市 / 省份" })}</span>
-            <span className="baseline-th-dims">{t(locale, { en: "7 Smart Dimensions (Env · Mob · Liv · Peo · Eng · Eco · Gov)", th: "7 มิติอัจฉริยะ (สิ่งแวดล้อม · เดินทาง · อยู่ดี · พลเมือง · พลังงาน · เศรษฐกิจ · รัฐ)", zh: "7 大维度 (环境 · 出行 · 宜居 · 人才 · 能源 · 经济 · 治理)" })}</span>
-            <span className="baseline-th-score">{t(locale, { en: "Score · Cover", th: "คะแนน · ครอบคลุม", zh: "得分 · 覆盖" })}</span>
-          </div>
-          {visibleScored[0] && (
-            <ol className="baseline-table">
-              <BaselineRow index={1} row={visibleScored[0]} locale={locale} onNavigate={onNavigate} />
-            </ol>
-          )}
           <details className="baseline-filter-details">
             <summary>{t(locale, { en: "Filter by indicator", th: "กรองตามตัวชี้วัด", zh: "按指标筛选" })}{Object.keys(picks).length > 0 ? ` · ${Object.keys(picks).length}` : ""}</summary>
           <div className="baseline-facets" role="group" aria-label={t(locale, { en: "Filter by indicator", th: "กรองตามตัวชี้วัด", zh: "按指标筛选" })}>
@@ -409,10 +398,16 @@ export default function BaselinePage({ locale, onNavigate }: Props) {
           </p>
 
           </details>
-          {visibleScored.length > 1 && (
-            <ol className="baseline-table" start={2}>
-              {visibleScored.slice(1).map((row, idx) => (
-                <BaselineRow key={row.city.id} index={idx + 2} row={row} locale={locale} onNavigate={onNavigate} />
+          <div className="baseline-table-header" aria-hidden="true">
+            <span className="baseline-th-rank">#</span>
+            <span className="baseline-th-city">{t(locale, { en: "City / Province", th: "เมือง / จังหวัด", zh: "城市 / 省份" })}</span>
+            <span className="baseline-th-dims">{t(locale, { en: "7 Smart Dimensions (Env · Mob · Liv · Peo · Eng · Eco · Gov)", th: "7 มิติอัจฉริยะ (สิ่งแวดล้อม · เดินทาง · อยู่ดี · พลเมือง · พลังงาน · เศรษฐกิจ · รัฐ)", zh: "7 大维度 (环境 · 出行 · 宜居 · 人才 · 能源 · 经济 · 治理)" })}</span>
+            <span className="baseline-th-score">{t(locale, { en: "Score · Cover", th: "คะแนน · ครอบคลุม", zh: "得分 · 覆盖" })}</span>
+          </div>
+          {visibleScored.length > 0 && (
+            <ol className="baseline-table">
+              {visibleScored.map((row, idx) => (
+                <BaselineRow key={row.city.id} index={idx + 1} row={row} locale={locale} onNavigate={onNavigate} />
               ))}
             </ol>
           )}

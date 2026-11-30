@@ -263,7 +263,11 @@ function MoneyballPicksStrip({
 export default function RankingsPage({ locale, onNavigate, guide }: Props) {
   const { data: cities } = useCitySummaries();
   const [initial] = useState(() => new URLSearchParams(window.location.search));
-  const [viewMode, setViewMode] = useState<ViewMode>(() => readOption(initial.get("view"), viewModes, "directory"));
+  // A compare link with fewer than two cities has nothing to compare; open the directory instead.
+  const [viewMode, setViewMode] = useState<ViewMode>(() => {
+    const view = readOption(initial.get("view"), viewModes, "directory");
+    return view === "compare" && new Set(initial.getAll("city")).size < 2 ? "directory" : view;
+  });
   const [lensId, setLensId] = useState<string>(() => getPresetById(initial.get("lens") ?? "balanced").id);
   const [tierFilter, setTierFilter] = useState<TierFilter>(() => readOption(initial.get("tier"), tiers, "all"));
   const [statusFilter, setStatusFilter] = useState<StatusFilter>(() => readOption(initial.get("status"), statuses, "all"));
@@ -573,7 +577,10 @@ export default function RankingsPage({ locale, onNavigate, guide }: Props) {
               className={`btn-tab ${compareMode ? "active" : ""}`}
               onClick={() => {
                 setCompareMode(current => !current);
-                if (compareMode) setSelectedIds([]);
+                if (compareMode) {
+                  setSelectedIds([]);
+                  setViewMode("directory");
+                }
               }}
               aria-pressed={compareMode}
               aria-label={compareMode ? t({ en: "Exit compare mode", th: "ออกจากโหมดเปรียบเทียบ", zh: "退出对比模式" }) : t({ en: "Compare mode", th: "โหมดเปรียบเทียบ", zh: "对比模式" })}
