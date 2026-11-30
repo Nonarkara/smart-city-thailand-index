@@ -163,7 +163,7 @@ export const DEPA_OFFICIAL: Record<string, DepaOfficialRecord> = {
     keyProjects: [
       "10 sq km Rama IV corridor smart district (Klong Phadung to Ratchada)",
       "Creative economy innovation zone linking Samyan, Siam, and the CBD",
-      "Smart mobility: improving pedestrian and transit connectivity in a 200,000-person daytime district",
+      "Smart mobility plan: improve pedestrian and transit connections",
       "Environmental tech: green building standards, energy efficiency across office towers",
     ],
     partnerships: [

@@ -64,7 +64,9 @@ function CityCanvasSheet({ city, locale }: { city: SmartCity; locale: Locale }) 
               </span>
             </div>
             <div className="canvas-metric">
-              <span className="cm-label">{translate(locale, { en: "Population", th: "ประชากร", zh: "人口" })}</span>
+              <span className="cm-label">{translate(locale, city.id === "phra-ram-4"
+                ? { en: "Population · legacy estimate", th: "ประชากร · ประมาณการเดิม", zh: "人口 · 旧版估计" }
+                : { en: "Population", th: "ประชากร", zh: "人口" })}</span>
               <span className="cm-value">
                 {city.metrics.population != null && city.metrics.population > 0 ? (city.metrics.population * 1000).toLocaleString(locale) : "—"}
               </span>
