@@ -1509,10 +1509,19 @@ main > .city-detail-hero, main > div > .city-detail-hero { padding-bottom: 0; }
 .source-card:first-child { border-right: 1px solid var(--5); padding-right: 1rem; }
 .source-card:not(:first-child) { padding-left: .5rem; }
 .source-card:nth-child(3n) { border-right: 0; }
-.source-card-type { font: 700 var(--text-micro) var(--mono); letter-spacing: .1em; color: var(--teal); margin-bottom: .08rem; }
+.city-source-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.city-source-link:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
 .source-card-name { font-size: var(--text-micro); font-weight: 700; margin-bottom: .1rem; line-height: 1.15; }
 .source-card-desc { font-size: var(--text-body); color: var(--2); line-height: 1.4; margin-bottom: .1rem; }
-.source-card-freq { font: 600 var(--text-micro) var(--mono); color: var(--4); }
 
 /* ─── MAP ─── */
 .map-section { margin-bottom: 1.25rem; }
