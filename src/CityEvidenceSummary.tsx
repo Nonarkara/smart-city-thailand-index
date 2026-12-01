@@ -26,9 +26,9 @@ export default function CityEvidenceSummary({ city, locale }: { city: SmartCity;
     <p className="city-baseline-disclosure">{t({ en: "City metrics are curated baseline inputs. Catalogue dates and confidence labels describe the baseline, not local observation or verification. Agency links identify source families; check the original series before citing a city value.", th: "ตัวเลขเมืองเป็นข้อมูลฐานที่คัดสรร วันที่ในทะเบียนและระดับความเชื่อมั่นอธิบายชุดข้อมูล ไม่ได้ยืนยันการสำรวจหรือตรวจสอบในพื้นที่ ลิงก์หน่วยงานระบุประเภทแหล่งข้อมูล ควรตรวจชุดข้อมูลต้นฉบับก่อนอ้างตัวเลขของเมือง", zh: "城市指标属于编辑整理的基线输入。目录日期和置信标签描述基线，不代表本地观测或核验。机构链接标识来源类别；引用城市数值前应核查原始序列。" })}</p>
     {(city.id === "phuket" || city.id === "phuket-tinicon") && (
       <p>{t({
-        en: "For Phuket province’s 2024 economy, cite the NESDC preliminary GPP figure in the source record. The older GPP and PM₂.₅ estimates remain research inputs. For neighbourhood air quality, check the station and period in Air4Thai.",
-        th: "หากจะอ้างเศรษฐกิจจังหวัดภูเก็ตปี 2567 ให้ใช้ตัวเลขเบื้องต้นของสภาพัฒน์ในแหล่งอ้างอิง ค่า GPP และ PM₂.₅ เดิมเป็นข้อมูลตั้งต้นของงานวิจัย สำหรับคุณภาพอากาศในย่าน ให้ตรวจสถานีและช่วงเวลาจาก Air4Thai",
-        zh: "引用普吉府 2024 年经济数据时，请采用资料来源中 NESDC 的初步府生产总值。较早的 GPP 和 PM₂.₅ 估计值留作研究输入。查看社区空气质量时，请在 Air4Thai 核查监测站和时段。",
+        en: "For Phuket province’s 2024 economy, the GPP shown here is NESDC's preliminary figure in the source record. The PM₂.₅ value is an older research estimate. For neighbourhood air quality, check the station and period in Air4Thai.",
+        th: "หากจะอ้างเศรษฐกิจจังหวัดภูเก็ตปี 2567 ค่า GPP ที่แสดงคือตัวเลขเบื้องต้นของสภาพัฒน์ในแหล่งอ้างอิง ส่วนค่า PM₂.₅ เป็นค่าประมาณเดิมของงานวิจัย สำหรับคุณภาพอากาศในย่าน ให้ตรวจสถานีและช่วงเวลาจาก Air4Thai",
+        zh: "引用普吉府 2024 年经济数据时，此处显示的 GPP 即资料来源中 NESDC 的初步数值。PM₂.₅ 为较早的研究估计值。查看社区空气质量时，请在 Air4Thai 核查监测站和时段。",
       })}{" "}
         <a href="https://www.nesdc.go.th/en/download/gross-regional-and-provincial-product-chain-volume-measure-2024-edition/">NESDC</a>{" · "}
         <a href="https://air4thai.pcd.go.th/webV3/">Air4Thai</a>
@@ -36,9 +36,9 @@ export default function CityEvidenceSummary({ city, locale }: { city: SmartCity;
     )}
     {city.id === "khon-kaen" && (
       <p>{t({
-        en: "For 2024 provincial output, cite the linked NESDC figure of ฿140,255 per person. The older GPP figure remains a research input.",
-        th: "หากอ้างผลิตภัณฑ์จังหวัดปี 2567 ให้ใช้ตัวเลขสภาพัฒน์ที่แนบไว้ 140,255 บาทต่อคน ตัวเลข GPP เดิมเป็นข้อมูลตั้งต้นของงานวิจัย",
-        zh: "引用 2024 年府级产出时，请采用链接所示的 NESDC 数值，即人均 140,255 泰铢。较早的 GPP 数值留作研究输入。",
+        en: "The GPP shown is NESDC's 2024 provincial figure of ฿140,255 per person.",
+        th: "ค่า GPP ที่แสดงคือตัวเลขผลิตภัณฑ์จังหวัดปี 2567 ของสภาพัฒน์ 140,255 บาทต่อคน",
+        zh: "此处显示的 GPP 为 NESDC 2024 年府级数值，即人均 140,255 泰铢。",
       })}{" "}
         <a href="https://www.nesdc.go.th/en/download/gross-regional-and-provincial-product-chain-volume-measure-2024-edition/">NESDC</a>
       </p>

@@ -89,8 +89,8 @@ describe("city export units and provenance", () => {
     const phuket = getPublicCityDetail("phuket")!;
     const ppp = phuket.financeRecommendations.find(item => item.instrumentId === "ppp-concession")!;
     expect(phuket.provenance.locallyVerified).toBe(false);
-    expect(phuket.financeProfile.readinessScore).toBe(84);
-    expect(ppp.priorityScore).toBe(97);
+    expect(phuket.financeProfile.readinessScore).toBe(82);
+    expect(ppp.priorityScore).toBe(77);
     expect(ppp.whyNow.en).toContain("Local project feasibility is unverified");
     expect(ppp.supports).toContainEqual(expect.objectContaining({
       sourceUrl: "https://www.mlit.go.jp/report/press/sogo07_hh_000591.html",
