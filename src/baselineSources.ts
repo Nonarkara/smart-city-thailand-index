@@ -108,7 +108,7 @@ export const SOURCE_REGISTRY: readonly SourceRecord[] = [
     id: "air4thai",
     publisher: "กรมควบคุมมลพิษษ / PCD — Pollution Control Department",
     title: "Air4Thai real-time AQI station feed",
-    url: "http://air4thai.pcd.go.th/services/getNewAQI_JSON.php",
+    url: "https://air4thai.pcd.go.th/services/getNewAQI_JSON.php",
     verified: "200",
     caveat:
       "Plain HTTP, no HTTPS. Returns 134 KB JSON of live stations, each carrying " +

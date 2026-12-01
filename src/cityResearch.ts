@@ -583,7 +583,7 @@ const CITY_RESEARCH_PROFILES: Record<string, CityResearchProfile> = {
     sources: [
       {
         label: genericSourceLabel("UNESCO Creative Cities: Chiang Mai", "UNESCO Creative Cities: Chiang Mai", "UNESCO 创意城市: 清迈"),
-        url: "https://www.unesco.org/en/creative-cities/chiang-mai",
+        url: "https://www.unesco.org/en/creative-cities/chiang-mai-city",
       },
       {
         label: genericSourceLabel("Tourism Authority: Chiang Mai destination guide", "การท่องเที่ยวฯ คู่มือจังหวัดเชียงใหม่", "泰旅局清迈目的地指南"),

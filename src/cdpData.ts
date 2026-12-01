@@ -70,8 +70,8 @@ export const cdpSources: CDPDataSource[] = [
     nameEn: "air4thai.pcd.go.th — Real-time Air Quality",
     nameTh: "air4thai.pcd.go.th — คุณภาพอากาศเรียลไทม์",
     type: "api",
-    url: "http://air4thai.pcd.go.th",
-    apiEndpoint: "http://air4thai.pcd.go.th/forpublic/getNewAQI",
+    url: "https://air4thai.pcd.go.th/webV3/",
+    apiEndpoint: "https://air4thai.pcd.go.th/services/getNewAQI_JSON.php",
     coverage: "70+ monitoring stations nationwide",
     frequency: "Hourly",
     metrics: ["pm25", "pm10", "o3", "co", "no2", "so2", "aqi"],
@@ -216,5 +216,5 @@ export function getOpenDataSearchUrl(provinceName: string): string {
 
 /** Get air quality dashboard URL for a station near the city */
 export function getAirQualityUrl(): string {
-  return "http://air4thai.pcd.go.th/forpublic/index.php";
+  return "https://air4thai.pcd.go.th/webV3/";
 }

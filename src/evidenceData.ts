@@ -66,7 +66,7 @@ export const dataSources: DataSource[] = [
     descEn: "Ministry of Natural Resources. Operates 70+ air quality monitoring stations. PM2.5 annual averages are the primary environmental health metric.",
     descTh: "กรมควบคุมมลพิษ กระทรวงทรัพยากรธรรมชาติ ดำเนินการสถานีเฝ้าระวังคุณภาพอากาศ 70+ แห่ง",
     descZh: "污染控制部门。运营70多个空气质量监测站。PM2.5年均值是主要环境健康指标。",
-    url: "http://air4thai.pcd.go.th",
+    url: "https://air4thai.pcd.go.th/webV3/",
     updateFrequency: "Real-time / Annual average",
     metrics: ["pm25Annual"],
   },
