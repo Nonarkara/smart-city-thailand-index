@@ -3,7 +3,17 @@ import { describe, expect, it } from 'vitest';
 import { checkCityIndex, checkCityDetail, checkCityCsv, checkSnapshot, checkValidationRun, checkRenderedValidationRun, RENDERED_RELEASE_GATES } from '../scripts/lib/release-contract.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 describe('release proof rejects nearby successes', () => {
+  it('installs the accessibility gate engine directly from the locked dev dependencies', () => {
+    const manifest = JSON.parse(readFileSync('package.json', 'utf8'));
+    const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
+    const version = manifest.devDependencies['axe-core'];
+    expect(version).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(lock.packages[''].devDependencies['axe-core']).toBe(version);
+    expect(lock.packages['node_modules/axe-core'].version).toBe(version);
+    expect(createRequire(import.meta.url).resolve('axe-core/axe.min.js')).toBeTruthy();
+  });
   const city={id:'phuket',scores:{economy:80},compositeScore:72.6};
   it('rejects duplicated identities and stale scores even when JSON is valid', () => {
     expect(()=>checkCityIndex({success:true,data:[city,city]},[city])).toThrow(/duplicate/);
