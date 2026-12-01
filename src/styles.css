@@ -8216,11 +8216,11 @@ a.audit-kpi-source:hover { color: var(--alpha); text-decoration: underline; }
 }
 /* A zoom button is an ICON control, so it carries the full 44 x 44 on
    touch. Leaflet's default is 30 x 30, which a thumb cannot find. */
-.ranking-map-leaflet .leaflet-control-zoom a,
-.showcase-locator-canvas .leaflet-control-zoom a {
-  width: 32px;
-  height: 32px;
-  line-height: 30px;
+.ranking-map-leaflet .leaflet-control-zoom.leaflet-bar a,
+.showcase-locator-canvas .leaflet-control-zoom.leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  line-height: 42px;
 }
 .ranking-map-leaflet .leaflet-control-attribution {
   font: 500 var(--text-micro) var(--font);
@@ -13720,8 +13720,6 @@ main > .page-guide ~ .partnerships-hero { padding-top: 1.25rem; }
 @media (pointer: coarse) {
   .meth-github-link, .depa-official-source { min-height: 44px; }
   .asean-toolkit-link { min-height: 32px; }
-  .ranking-map-leaflet .leaflet-control-zoom a,
-  .showcase-locator-canvas .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 42px; }
 }
 .dashboard-home .cinematic-hero-actions { align-items: center; flex-wrap: wrap; }
 .dashboard-home .cinematic-hero-actions .cinematic-hero-explainer { margin: 0; padding: 0 4px; min-height: 44px; }
