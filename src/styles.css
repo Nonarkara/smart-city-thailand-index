@@ -7863,7 +7863,6 @@ a.audit-kpi-source:hover { color: var(--alpha); text-decoration: underline; }
   color: var(--1);
   letter-spacing: -.005em;
 }
-.city-scope-meta { opacity: .88; }
 .city-scope-meta h2 { font-size: var(--text-body); color: var(--2); }
 
 /* ---------- CEA Phase 9: Rank + delta + freshness chips ---------- */
