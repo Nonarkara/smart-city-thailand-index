@@ -7,7 +7,7 @@ import fs from "node:fs";
 
 const require = createRequire(import.meta.url);
 const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
-const ROUTES = (process.env.A11Y_ROUTES || "/,/rankings,/city/phuket/,/city/phuket/?section=evidence,/city/reg-amnat-charoen/,/map,/compare,/baseline,/methodology,/invest,/about,/showcase,/references,/canvas/phra-ram-4")
+const ROUTES = (process.env.A11Y_ROUTES || "/,/rankings,/city/phuket/,/city/phuket/?section=evidence,/city/phuket/?section=next-steps,/city/reg-amnat-charoen/,/map,/compare,/baseline,/methodology,/invest,/about,/showcase,/references,/canvas/phra-ram-4")
   .split(",");
 const LOCALES = ["en", "th", "zh"];
 const WIDTHS = [390, 1440];
