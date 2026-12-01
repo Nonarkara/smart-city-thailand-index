@@ -38,8 +38,9 @@ ok "validated artifact stays exact; original nested-backup fault rejected"
 bold "Preflight — tests"
 if [[ -n "${CDPT_REMOTE_TEST_RUN:-}" ]]; then
   [[ -z "$(git status --porcelain)" ]] || die "remote validation requires a clean checkout"
+  VALIDATED_HEAD="$(git rev-parse HEAD)"
   gh run view "$CDPT_REMOTE_TEST_RUN" --json workflowName,headSha,status,conclusion,url,jobs >"$LOG_DIR/cdpt-validation-run.json" || die "cannot read remote validation"
-  node --input-type=module - "$(git rev-parse HEAD)" "$LOG_DIR/cdpt-validation-run.json" <<'JS' || die "remote validation does not cover this release"
+  node --input-type=module - "$VALIDATED_HEAD" "$LOG_DIR/cdpt-validation-run.json" <<'JS' || die "remote validation does not cover this release"
 import fs from 'node:fs';
 import { checkRenderedValidationRun } from './scripts/lib/release-contract.mjs';
 checkRenderedValidationRun(JSON.parse(fs.readFileSync(process.argv[3], 'utf8')), process.argv[2]);
@@ -59,6 +60,8 @@ if [[ -n "${CDPT_REMOTE_TEST_RUN:-}" ]]; then
   # also uploads the built site as a plain artifact, and that is what is
   # taken here.
   gh run download "$CDPT_REMOTE_TEST_RUN" --name site-dist --dir "$ARTIFACT_DIR" || die "cannot download validated build"
+  # Recheck after downloading: this can take long enough for another agent to edit or switch revisions.
+  [[ "$(git rev-parse HEAD)" == "$VALIDATED_HEAD" && -z "$(git status --porcelain)" ]] || die "checkout changed during artifact download; validated artifact was not staged"
   if [[ -s "$ARTIFACT_DIR/artifact.tar" ]]; then
     mkdir "$ARTIFACT_DIR/site"
     tar -xf "$ARTIFACT_DIR/artifact.tar" -C "$ARTIFACT_DIR/site" || die "cannot extract validated build"
@@ -190,6 +193,9 @@ fi
 # ── P — push (updates the GitHub Pages mirror) ───────────────────────────────
 bold "Push — origin main"
 # Release the checked-out revision, never another chat's shared local main.
+if [[ -n "${CDPT_REMOTE_TEST_RUN:-}" ]]; then
+  [[ "$(git rev-parse HEAD)" == "$VALIDATED_HEAD" && -z "$(git status --porcelain)" ]] || die "checkout changed after remote validation"
+fi
 git push origin HEAD:main 2>&1 | tail -1
 ok "pushed $(git rev-parse --short HEAD)"
 
