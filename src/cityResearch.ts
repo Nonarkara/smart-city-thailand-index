@@ -490,27 +490,30 @@ const CITY_RESEARCH_PROFILES: Record<string, CityResearchProfile> = {
   },
   "khon-kaen": {
     industries: CITY_INDUSTRY_TAGS["khon-kaen"],
-    dailyLife: {
-      en: "This is Isan's working capital: students, hospital traffic, civil servants, wholesale markets, and bus commuters keep the city moving from dawn to late evening.",
-      th: "นี่คือเมืองหลวงที่ทำงานของอีสาน: นักศึกษา การเดินทางไปโรงพยาบาล ข้าราชการ ตลาดค้าส่ง และผู้โดยสารรถบัส ทำให้เมืองคึกตั้งแต่เช้าจนค่ำ",
-      zh: "这是伊桑真正干活的首都：学生、医院车流、公务系统、批发市场与通勤巴士，让城市从清晨忙到深夜。",
-    },
-    signatureStory: {
-      en: "Khon Kaen's smart-city credibility comes from local ownership. KKTS and the smart-bus push prove what happens when five municipalities stop waiting for Bangkok and fund the backbone themselves.",
-      th: "ความน่าเชื่อถือของขอนแก่นมาจากการเป็นเจ้าของของคนท้องถิ่น KKTS และการผลักดันสมาร์ทบัสพิสูจน์ให้เห็นว่าเกิดอะไรขึ้นเมื่อ 5 เทศบาลเลิกนั่งรอกรุงเทพฯ แล้วลงเงินทำแกนหลักเอง",
-      zh: "孔敬的智慧城市可信度来自地方自己做主。KKTS 与智慧巴士计划说明：当五个市政体不再等曼谷，而是自己投钱做骨架时，城市就会往前走。",
-    },
-    funFact: {
-      en: "The transit story here was not born from a miracle central subsidy. Local business groups and municipalities built the consortium first, then made the state react.",
-      th: "เรื่องระบบขนส่งที่นี่ไม่ได้เกิดจากเงินอุดหนุนมหัศจรรย์จากส่วนกลาง แต่เกิดจากกลุ่มธุรกิจท้องถิ่นและเทศบาลที่ตั้งคอนซอร์เทียมก่อน แล้วค่อยทำให้รัฐต้องขยับตาม",
-      zh: "这里的交通故事不是靠中央奇迹补贴起家的，而是地方企业与市政先把联合体做出来，再逼着国家跟上。",
-    },
-    compareNote: {
-      en: "Thailand's best bottom-up smart city: less glossy than Phuket, more politically durable.",
-      th: "เมืองอัจฉริยะ bottom-up ที่ดีที่สุดของไทย: เงาน้อยกว่าภูเก็ต แต่ทนทางการเมืองมากกว่า",
-      zh: "这是泰国最强的自下而上智慧城市：没有普吉那么亮面，但政治耐久度更高。",
-    },
+    dailyLife: { en: "NESDC’s 2026 account describes how a local operator restored City Bus service after an interruption. Check the current timetable for your trip.", th: "สภาพัฒน์รายงานในปี 2569 ว่าผู้ให้บริการท้องถิ่นช่วยให้ซิตี้บัสกลับมาเดินรถหลังหยุดให้บริการ ควรตรวจตารางเดินรถปัจจุบัน", zh: "NESDC 2026 年的报道记录了本地运营方如何恢复中断的城市公交服务。请查询现行时刻表。" },
+    signatureStory: { en: "The provincial commerce office records a September 2025 discussion about advancing the light-rail proposal. Its account does not establish construction or operating dates.", th: "สำนักงานพาณิชย์จังหวัดรายงานการหารือในเดือนกันยายน 2568 เพื่อขับเคลื่อนข้อเสนอโครงการรถไฟฟ้ารางเบา เอกสารนี้ยังไม่ระบุวันก่อสร้างหรือเปิดบริการที่ยืนยันแล้ว", zh: "府商业办公室记录了 2025 年 9 月推进轻轨提案的讨论。该文件未确认开工或运营日期。" },
+    funFact: { en: "The transport planning office describes five municipalities working through Khon Kaen Transit System on the light-rail project.", th: "สำนักงานนโยบายและแผนการขนส่งและจราจรระบุว่าเทศบาลห้าแห่งร่วมดำเนินโครงการรถไฟฟ้ารางเบาผ่านบริษัทขอนแก่น ทรานซิท ซิสเต็ม", zh: "交通规划办公室记载，五个市镇通过孔敬交通系统公司共同推进轻轨项目。" },
+    compareNote: { en: "For a move or investment, use provincial GPP for regional economic context and verify actual transport service for the address.", th: "หากจะย้ายที่อยู่หรือลงทุน ให้ใช้ผลิตภัณฑ์จังหวัดเป็นบริบทเศรษฐกิจและตรวจบริการเดินทางของพื้นที่ที่สนใจ", zh: "考虑搬迁或投资时，可用府级地区生产总值了解区域经济，并核查目标地址实际可用的交通服务。" },
     sources: [
+      {
+        id: "khon-kaen-otp-rail-history",
+        category: "official",
+        label: genericSourceLabel("OTP · Khon Kaen transport study, chapter 8", "สนข. · การศึกษาระบบขนส่งขอนแก่น บทที่ 8", "泰国交通规划办公室 · 孔敬交通研究第 8 章"),
+        url: "https://www.otp.go.th/uploads/tiny_uploads/OTP%20Report/TTIC/2566_A%20Study%20and%20Analysis%20of%20Public%20Transport%20%2820260313%29/Final%20Report/OTP-PTD_FR_CH8.pdf#page=32",
+      },
+      {
+        id: "khon-kaen-rail-review",
+        category: "official",
+        observedAt: "2025-09-01",
+        label: genericSourceLabel("Provincial light-rail discussion", "การหารือโครงการรถไฟฟ้ารางเบาของจังหวัด", "府级轻轨项目讨论"),
+        url: "https://khonkaen.moc.go.th/th/content/category/detail/id/161/iid/121525",
+      },
+      {
+        id: "khon-kaen-city-bus-nesdc",
+        category: "project",
+        label: genericSourceLabel("NESDC · Resuming City Bus service", "สภาพัฒน์ · การกลับมาให้บริการซิตี้บัส", "NESDC · 恢复城市公交服务"),
+        url: "https://sdgs.nesdc.go.th/%E0%B8%9A%E0%B8%B1%E0%B8%AA%E0%B8%8B%E0%B8%B4%E0%B9%88%E0%B8%87-%E0%B8%97%E0%B8%A3%E0%B8%B2%E0%B8%99%E0%B8%AA%E0%B8%B4%E0%B8%97-%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B8%A0%E0%B8%B2%E0%B8%A3/",
+      },
       {
         label: genericSourceLabel("KKTS official background", "ข้อมูลทางการของ KKTS", "KKTS 官方背景"),
         url: "https://www.kkts.co.th/home/about",

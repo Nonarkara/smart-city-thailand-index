@@ -239,9 +239,27 @@ export const evidenceItems: EvidenceItem[] = [
   },
 
   // ─── Khon Kaen ───
-  { cityId: "khon-kaen", pillar: "digital", type: "news", titleEn: "Khon Kaen smart bus system operational — real-time tracking via LINE app", titleTh: "ระบบรถบัสอัจฉริยะขอนแก่นเปิดให้บริการ — ติดตามเรียลไทม์ผ่านแอพ LINE", titleZh: "孔敬智慧公交已运行，可通过 LINE 实时追踪", source: "Khon Kaen Smart City", date: "2024" },
-  { cityId: "khon-kaen", pillar: "economy", type: "data", titleEn: "Khon Kaen GPP per capita ฿155,000 — highest in Isan region", titleTh: "GPP ต่อหัวขอนแก่น ฿155,000 — สูงสุดในภาคอีสาน", titleZh: "孔敬人均 GPP 为 155,000 泰铢，在伊善地区最高", source: "NESDC", date: "2024", metric: "gpp", value: "155000" },
-  { cityId: "khon-kaen", pillar: "livability", type: "news", titleEn: "LRT construction underway — digital twin used for urban planning", titleTh: "กำลังก่อสร้าง LRT — ใช้ digital twin สำหรับวางผังเมือง", titleZh: "LRT 正在建设中，并使用数字孪生进行城市规划", source: "MRTA / Khon Kaen Transit", date: "2025" },
+  {
+    cityId: "khon-kaen", pillar: "digital", type: "government",
+    titleEn: "NESDC describes Bussing Transit’s role in resuming Khon Kaen City Bus service.",
+    titleTh: "สภาพัฒน์รายงานบทบาทของบัสซิ่ง ทรานสิทในการกลับมาให้บริการของขอนแก่นซิตี้บัส",
+    titleZh: "NESDC 介绍了 Bussing Transit 在恢复孔敬城市公交服务中的作用。",
+    source: "NESDC · SDGs Thailand", date: "2026-04-22", url: "https://sdgs.nesdc.go.th/%E0%B8%9A%E0%B8%B1%E0%B8%AA%E0%B8%8B%E0%B8%B4%E0%B9%88%E0%B8%87-%E0%B8%97%E0%B8%A3%E0%B8%B2%E0%B8%99%E0%B8%AA%E0%B8%B4%E0%B8%97-%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B8%A0%E0%B8%B2%E0%B8%A3/",
+  },
+  {
+    cityId: "khon-kaen", pillar: "economy", type: "data",
+    titleEn: "Khon Kaen province recorded ฿140,255 in GPP per person in 2024 (preliminary, current prices, printed p. 10).",
+    titleTh: "ผลิตภัณฑ์จังหวัดขอนแก่นต่อหัวปี 2567 อยู่ที่ 140,255 บาท (เบื้องต้น ณ ราคาประจำปี หน้า 10)",
+    titleZh: "孔敬府 2024 年人均地区生产总值为 140,255 泰铢（初步数，按现价计算，报告第 10 页）。",
+    source: "NESDC", date: "2024", metric: "gpp", value: "140255", url: "https://www.nesdc.go.th/en/download/gross-regional-and-provincial-product-chain-volume-measure-2024-edition/",
+  },
+  {
+    cityId: "khon-kaen", pillar: "livability", type: "government",
+    titleEn: "A September 2025 provincial meeting discussed moving the light-rail proposal forward. The meeting record leaves construction status open.",
+    titleTh: "ที่ประชุมจังหวัดเดือนกันยายน 2568 หารือการขับเคลื่อนข้อเสนอโครงการรถไฟฟ้ารางเบา รายงานการประชุมยังไม่ยืนยันสถานะการก่อสร้าง",
+    titleZh: "2025 年 9 月的府级会议讨论推进轻轨提案。会议记录未确认施工状态。",
+    source: "Khon Kaen Provincial Commerce Office", date: "2025-09-01", url: "https://khonkaen.moc.go.th/th/content/category/detail/id/161/iid/121525",
+  },
 
   // ─── Wangchan Valley ───
   { cityId: "wangchan-valley", pillar: "livability", type: "field", titleEn: "Field visit observation: majority of the site is undeveloped, with early infrastructure phases underway.", titleTh: "การลงพื้นที่สังเกตการณ์: พื้นที่ส่วนใหญ่ยังไม่ได้รับการพัฒนา อยู่ในช่วงเริ่มต้นของโครงสร้างพื้นฐาน", titleZh: "实地踏查观察：大部分场地尚未开发，早期基础设施阶段正在进行中", source: "SLIC Field Team", date: "2025" },

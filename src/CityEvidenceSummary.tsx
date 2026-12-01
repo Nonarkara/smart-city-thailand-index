@@ -34,6 +34,15 @@ export default function CityEvidenceSummary({ city, locale }: { city: SmartCity;
         <a href="https://air4thai.pcd.go.th/webV3/">Air4Thai</a>
       </p>
     )}
+    {city.id === "khon-kaen" && (
+      <p>{t({
+        en: "For 2024 provincial output, cite the linked NESDC figure of ฿140,255 per person. The older GPP figure remains a research input.",
+        th: "หากอ้างผลิตภัณฑ์จังหวัดปี 2567 ให้ใช้ตัวเลขสภาพัฒน์ที่แนบไว้ 140,255 บาทต่อคน ตัวเลข GPP เดิมเป็นข้อมูลตั้งต้นของงานวิจัย",
+        zh: "引用 2024 年府级产出时，请采用链接所示的 NESDC 数值，即人均 140,255 泰铢。较早的 GPP 数值留作研究输入。",
+      })}{" "}
+        <a href="https://www.nesdc.go.th/en/download/gross-regional-and-provincial-product-chain-volume-measure-2024-edition/">NESDC</a>
+      </p>
+    )}
     <details className="city-evidence-details"><summary>{t({ en: "Explore evidence across seven domains", th: "ดูหลักฐานทั้งเจ็ดมิติ", zh: "查看七个领域的证据" })}</summary>
       <p>{t({ en: `Provincial context: ${getProvinceName(city, locale)}. Cities in the same province can share these inputs. The table counts available inputs, including estimates and derived values.`, th: `บริบทระดับจังหวัด: ${getProvinceName(city, locale)} เมืองในจังหวัดเดียวกันอาจใช้ข้อมูลชุดเดียวกัน ตารางนับตัวชี้วัดที่มีข้อมูล รวมค่าประมาณและค่าคำนวณ`, zh: `省级背景：${getProvinceName(city, locale)}。同省城市可能共用这些输入。下表统计有输入的指标，包括估算值与衍生值。` })}</p>
       <table><caption>{t({ en: "Evidence availability · not infrastructure adequacy", th: "ความพร้อมของข้อมูล · ไม่ใช่ความเพียงพอของโครงสร้างพื้นฐาน", zh: "证据可用性 · 非基础设施充足程度" })}</caption>

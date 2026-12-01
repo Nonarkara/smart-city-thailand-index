@@ -66,6 +66,18 @@ describe("city dossier content integrity", () => {
     expect(wangchan.sources).toContainEqual(expect.objectContaining({ id: "wangchan-education-zone" }));
   });
 
+  it("keeps Khon Kaen transit proposals and documented operations distinct", () => {
+    const city = getCityDetail("khon-kaen")!;
+    expect(city.highlights.join(" ")).toContain("light-rail proposal");
+    expect(JSON.stringify(city.evidenceItems)).not.toContain("construction underway");
+    expect(city.evidenceItems).toContainEqual(expect.objectContaining({ date: "2024", value: "140255" }));
+    expect(city.metrics.gppPerCapita).toBe(155000);
+    expect(resolveCityResearch(city).sources).toContainEqual(expect.objectContaining({
+      id: "khon-kaen-rail-review",
+      observedAt: "2025-09-01",
+    }));
+  });
+
   it("keeps historical plans and later campus reports separate from scoring inputs", () => {
     const phra = getCityDetail("phra-ram-4")!;
     const plan = resolveCityResearch(phra);
