@@ -32,18 +32,21 @@ export default function DataFeedback({ locale }: Props) {
       ask: "Did we miss anything?",
       cta: "Send me the data",
       placeholder: "Tell us about a city or metric we missed...",
+      note: "Your message and this page address are stored in a Google Sheet via Google Apps Script. Leave out personal details you do not want kept.",
       success: "Your browser submitted the request. Delivery cannot be confirmed here; email non.ar@depa.or.th if you need a reply."
     },
     th: {
       ask: "เราพลาดอะไรไปหรือเปล่า?",
       cta: "ส่งข้อมูลให้เรา",
       placeholder: "บอกเราเกี่ยวกับเมืองหรือข้อมูลที่เราอาจตกหล่นไป...",
+      note: "ข้อความและที่อยู่หน้านี้จะถูกเก็บใน Google Sheet ผ่าน Google Apps Script โปรดอย่าใส่ข้อมูลส่วนตัวที่ไม่ต้องการให้เก็บไว้",
       success: "เบราว์เซอร์ส่งคำขอแล้ว แต่หน้านี้ยืนยันการรับไม่ได้ หากต้องการคำตอบ โปรดอีเมล non.ar@depa.or.th"
     },
     zh: {
       ask: "我们漏掉了什么吗？",
       cta: "提交数据",
       placeholder: "告诉我们关于城市或指标的遗漏...",
+      note: "您的留言和本页地址会通过 Google Apps Script 存入 Google 表格。请勿填写不希望被保存的个人信息。",
       success: "浏览器已提交请求，但此处无法确认送达。如需回复，请发送邮件至non.ar@depa.or.th。"
     }
   };
@@ -66,7 +69,9 @@ export default function DataFeedback({ locale }: Props) {
                 className="feedback-input"
                 rows={3}
                 aria-label={l.ask}
+                aria-describedby="feedback-note"
               />
+              <p id="feedback-note" className="feedback-note">{l.note}</p>
               <div className="feedback-footer">
                 <button 
                   type="button" 
