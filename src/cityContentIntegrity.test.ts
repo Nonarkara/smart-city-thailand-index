@@ -48,6 +48,19 @@ describe("city dossier content integrity", () => {
     });
   });
 
+  it("shows the same GPP per person that its cited source states", () => {
+    // The dossier, Compare and the printed canvas render metrics.gppPerCapita;
+    // the evidence card renders the cited value. They must never disagree.
+    const cited = getCitySummaries().flatMap(summary => {
+      const city = getCityDetail(summary.id)!;
+      return (city.evidenceItems ?? [])
+        .filter(item => item.metric === "gpp" && item.value)
+        .map(item => ({ id: city.id, cited: Number(item.value), shown: city.metrics.gppPerCapita }));
+    });
+    expect(cited.length).toBeGreaterThan(0);
+    expect(cited.filter(row => row.shown !== row.cited)).toEqual([]);
+  });
+
   it("keeps Phuket’s published evidence distinct from Wangchan Valley and the scoring seed", () => {
     const phuket = getCityDetail("phuket")!;
     const research = resolveCityResearch(phuket);
@@ -59,7 +72,7 @@ describe("city dossier content integrity", () => {
       source: "NESDC",
       date: "2024",
     }));
-    expect(phuket.metrics.gppPerCapita).toBe(492000);
+    expect(phuket.metrics.gppPerCapita).toBe(439652);
     expect(JSON.stringify(phuket.highlights)).not.toMatch(/20\+ buoys|island-wide/);
     const wangchan = resolveCityResearch(getCityDetail("wangchan-valley")!);
     expect(wangchan.funFact.en).toContain("Wangchan Forest Learning Center");

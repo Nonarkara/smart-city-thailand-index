@@ -3667,7 +3667,7 @@
       },
       "metrics": {
         "population": 418,
-        "gppPerCapita": 492000,
+        "gppPerCapita": 439652,
         "avgMonthlyIncome": 34600,
         "pm25Annual": 18.2,
         "hospitalBedsPer10k": 25,
@@ -8469,7 +8469,7 @@
         "digital": 45
       },
       "metrics": {
-        "gppPerCapita": 492000,
+        "gppPerCapita": 439652,
         "avgMonthlyIncome": 34600,
         "pm25Annual": 18.2,
         "hospitalBedsPer10k": 25,
@@ -8934,7 +8934,7 @@
                 "th": "จีดพีต่อหัว",
                 "zh": "人均 GDP"
               },
-              "raw": 492000,
+              "raw": 439652,
               "score": 80.2,
               "weight": 25,
               "scaleNote": "Percentile among cities — GDP per capita has no ceiling target.",
@@ -67864,7 +67864,7 @@
                 "th": "จีดพีต่อหัว",
                 "zh": "人均 GDP"
               },
-              "raw": 492000,
+              "raw": 439652,
               "score": 80.2,
               "weight": 25,
               "scaleNote": "Percentile among cities — GDP per capita has no ceiling target.",
