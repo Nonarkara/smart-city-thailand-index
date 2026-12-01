@@ -1,6 +1,5 @@
 # Cloudflare Pages response headers.
 # Every external origin the site actually loads is whitelisted in the CSP:
-#   unpkg.com .............. Leaflet JS + CSS (Rankings map)
 #   fonts.googleapis.com ... Google Fonts stylesheet (IBM Plex Sans Thai etc.)
 #   fonts.gstatic.com ...... Google Fonts woff2 files
 #   https: (img) ........... map tiles (Carto, GISTDA, OSM), Wikimedia, NASA photos
@@ -14,7 +13,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
 
 # Static read-API mirror. Extensions already imply JSON/CSV; these rules keep
 # the cache policy aligned with the Vercel handlers and stop a proxied HTML

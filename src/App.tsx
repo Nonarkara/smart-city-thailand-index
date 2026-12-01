@@ -479,7 +479,7 @@ export default function App() {
       )}
 
       {/* ─── CONTENT ─── */}
-      <main id="main-content" className={`page-frame ${isDashboardRoute ? "page-frame-dashboard" : ""} ${isCanvasRoute ? "page-frame-canvas" : ""}`} key={getRouteKey(route)}>
+      <main id="main-content" data-page-path={route.path} className={`page-frame ${isDashboardRoute ? "page-frame-dashboard" : ""} ${isCanvasRoute ? "page-frame-canvas" : ""}`} key={getRouteKey(route)}>
         {!["home","city","canvas","bingo","map","rankings"].includes(route.kind) && <PageMascot kind={route.kind} locale={locale} photo={PAGE_HERO_ASSETS[route.kind as StaticHeroKind] ? <PagePhotoHero route={route} locale={locale} /> : undefined} />}
         {isCanvasRoute && <PageMascot kind="canvas" locale={locale} />}
         <ErrorBoundary locale={locale}>

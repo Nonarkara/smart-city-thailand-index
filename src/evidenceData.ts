@@ -216,9 +216,27 @@ export const evidenceItems: EvidenceItem[] = [
     date: "2021-07-30",
     url: "https://www.mlit.go.jp/report/press/sogo07_hh_000591.html",
   },
-  { cityId: "phuket", pillar: "environment", type: "data", titleEn: "Phuket annual PM2.5: 18.2 μg/m³ — below WHO interim target of 25", titleTh: "ภูเก็ต PM2.5 เฉลี่ยปี: 18.2 μg/m³ — ต่ำกว่าเป้า WHO ชั่วคราว 25", titleZh: "普吉年均 PM2.5 为 18.2 μg/m³，低于 WHO 25 的阶段目标", source: "PCD / Open-Meteo", date: "2025", metric: "pm25", value: "18.2" },
-  { cityId: "phuket", pillar: "economy", type: "data", titleEn: "Phuket GPP per capita ฿492,000 — 2nd highest outside Bangkok", titleTh: "GPP ต่อหัวภูเก็ต ฿492,000 — สูงสุดอันดับ 2 นอกกรุงเทพฯ", titleZh: "普吉人均 GPP 为 492,000 泰铢，是曼谷以外第二高", source: "NESDC", date: "2024", metric: "gpp", value: "492000" },
-  { cityId: "phuket", pillar: "hospitality", type: "news", titleEn: "Smart tourist safety system with multilingual alerts deployed island-wide", titleTh: "ระบบความปลอดภัยนักท่องเที่ยวอัจฉริยะพร้อมการแจ้งเตือนหลายภาษาทั่วเกาะ", titleZh: "全岛部署多语种智慧游客安全预警系统", source: "Phuket Smart City Office", date: "2024" },
+  {
+    cityId: "phuket", pillar: "environment", type: "government",
+    titleEn: "The 2021 Phuket plan describes environmental projects. Check station records for measured air quality.",
+    titleTh: "แผนภูเก็ตปี 2564 ระบุโครงการด้านสิ่งแวดล้อม ส่วนค่าคุณภาพอากาศให้ตรวจจากสถานีวัด",
+    titleZh: "2021 年普吉计划列出环境项目。实测空气质量请查监测站记录。",
+    source: "depa", date: "2021", url: "https://www.depa.or.th/storage/app/media/SmartCity/Tab_SmartCity/Phuket%20Smart%20City.pdf",
+  },
+  {
+    cityId: "phuket", pillar: "economy", type: "data",
+    titleEn: "Phuket province recorded ฿439,652 in GPP per person in 2024 (preliminary, current prices, printed p. 47).",
+    titleTh: "ผลิตภัณฑ์จังหวัดภูเก็ตต่อหัวปี 2567 อยู่ที่ 439,652 บาท (เบื้องต้น ณ ราคาประจำปี หน้า 47)",
+    titleZh: "普吉府 2024 年人均地区生产总值为 439,652 泰铢（初步数，按现价计算，报告第 47 页）。",
+    source: "NESDC", date: "2024", metric: "gpp", value: "439652", url: "https://www.nesdc.go.th/en/download/gross-regional-and-provincial-product-chain-volume-measure-2024-edition/",
+  },
+  {
+    cityId: "phuket", pillar: "hospitality", type: "government",
+    titleEn: "depa documents passenger management and automated gates at Phuket Smart Piers.",
+    titleTh: "ดีป้าระบุระบบจัดการผู้โดยสารและประตูอัตโนมัติที่ท่าเทียบเรืออัจฉริยะภูเก็ต",
+    titleZh: "depa 记录了普吉智慧码头的客流管理和自动闸门。",
+    source: "depa · TSCCI 2024", date: "2024", url: "https://www.depa.or.th/storage/app/media/SmartCity/Tab_Index/Presentation_TSCCI%20_SCPRI%202024_%20V5_20250922_final_revised.pdf#page=14",
+  },
 
   // ─── Khon Kaen ───
   { cityId: "khon-kaen", pillar: "digital", type: "news", titleEn: "Khon Kaen smart bus system operational — real-time tracking via LINE app", titleTh: "ระบบรถบัสอัจฉริยะขอนแก่นเปิดให้บริการ — ติดตามเรียลไทม์ผ่านแอพ LINE", titleZh: "孔敬智慧公交已运行，可通过 LINE 实时追踪", source: "Khon Kaen Smart City", date: "2024" },

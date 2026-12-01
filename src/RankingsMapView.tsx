@@ -5,10 +5,11 @@
 // Thailand. Toggleable GISTDA overlays show flood-prone areas, fire hotspots,
 // air pollution, and forest coverage.
 //
-// Leaflet is loaded via CDN (see index.html). The component checks for
-// window.L before mounting; if not yet available it renders a placeholder.
+// The rankings route loads this view on demand.
 // ---------------------------------------------------------------------------
 
+import * as L from "leaflet";
+import "leaflet/dist/leaflet.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getCityCoords } from "./cityCoordinates";
 import { getCityName, getProvinceName, translate } from "./cityPresentation";
@@ -17,14 +18,6 @@ import { PILLAR_COLORS } from "./types";
 import { toAppPath } from "./routing";
 import type { Locale, SmartCity } from "./types";
 import { BASEMAP_URL, BASEMAP_OPTIONS } from "./basemap";
-
-// Minimal Leaflet type declaration (CDN-loaded global)
-declare global {
-  interface Window {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    L?: any;
-  }
-}
 
 interface Props {
   locale: Locale;
@@ -125,29 +118,12 @@ function markerSize(score: number): number {
 
 export default function RankingsMapView({ locale, cities, onNavigate }: Props) {
   const mapEl = useRef<HTMLDivElement>(null);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const mapRef = useRef<any>(null);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const markersRef = useRef<any[]>([]);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const layersRef = useRef<Record<LayerKey, any>>({} as Record<LayerKey, any>);
+  const mapRef = useRef<L.Map | null>(null);
+  const markersRef = useRef<L.CircleMarker[]>([]);
+  const layersRef = useRef<Partial<Record<LayerKey, L.TileLayer>>>({});
   const [activeLayers, setActiveLayers] = useState<Set<LayerKey>>(new Set());
   const [hoveredCity, setHoveredCity] = useState<SmartCity | null>(null);
-  const [leafletReady, setLeafletReady] = useState<boolean>(typeof window !== "undefined" && !!window.L);
-
   const t = (copy: { en: string; th: string; zh: string }) => translate(locale, copy);
-
-  // Wait for Leaflet CDN to finish loading
-  useEffect(() => {
-    if (leafletReady) return;
-    const interval = window.setInterval(() => {
-      if (window.L) {
-        setLeafletReady(true);
-        window.clearInterval(interval);
-      }
-    }, 100);
-    return () => window.clearInterval(interval);
-  }, [leafletReady]);
 
   // Cities with valid coordinates (sorted by composite for marker render order)
   const citiesWithCoords = useMemo(() => {
@@ -167,8 +143,7 @@ export default function RankingsMapView({ locale, cities, onNavigate }: Props) {
 
   // Initialise map once Leaflet is available
   useEffect(() => {
-    if (!leafletReady || !mapEl.current || mapRef.current) return;
-    const L = window.L;
+    if (!mapEl.current || mapRef.current) return;
 
     const map = L.map(mapEl.current, {
       center: INITIAL_CENTER,
@@ -192,12 +167,11 @@ export default function RankingsMapView({ locale, cities, onNavigate }: Props) {
         mapRef.current = null;
       }
     };
-  }, [leafletReady]);
+  }, []);
 
   // Render city markers
   useEffect(() => {
-    if (!leafletReady || !mapRef.current) return;
-    const L = window.L;
+    if (!mapRef.current) return;
     const map = mapRef.current;
 
     // Clear previous markers
@@ -236,12 +210,11 @@ export default function RankingsMapView({ locale, cities, onNavigate }: Props) {
       markersRef.current.forEach(m => map.removeLayer(m));
       markersRef.current = [];
     };
-  }, [leafletReady, citiesWithCoords, locale, onNavigate]);
+  }, [citiesWithCoords, locale, onNavigate]);
 
   // Toggle layers
   const toggleLayer = (key: LayerKey) => {
-    if (!mapRef.current || !window.L) return;
-    const L = window.L;
+    if (!mapRef.current) return;
     const map = mapRef.current;
     const def = LAYERS.find(l => l.key === key);
     if (!def || !def.tileUrl) return;
@@ -336,11 +309,6 @@ export default function RankingsMapView({ locale, cities, onNavigate }: Props) {
             {t({ en: "Thailand · 49 ranked cities", th: "ประเทศไทย · 49 เมืองที่จัดอันดับ", zh: "泰国 · 49 座城市" })}
           </div>
           <div ref={mapEl} className="ranking-map-leaflet" aria-label={t({ en: "Map of Thailand smart cities", th: "แผนที่เมืองอัจฉริยะของไทย", zh: "泰国智慧城市地图" })} />
-          {!leafletReady && (
-            <div className="ranking-map-loading">
-              {t({ en: "Loading map…", th: "กำลังโหลดแผนที่…", zh: "正在加载地图…" })}
-            </div>
-          )}
           {/* Active-layer description footer */}
           {activeLayers.size > 0 && (
             <div className="ranking-map-active-layers">

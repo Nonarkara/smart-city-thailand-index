@@ -7220,6 +7220,11 @@ a.audit-kpi-source:hover { color: var(--alpha); text-decoration: underline; }
     text-shadow: 0 2px 26px rgba(0, 0, 0, .72);
   }
 
+  /* Keep the setting visible above the title and use the scrim where the score is read. */
+  .city-hero-photo > .city-hero-photo-overlay {
+    background: linear-gradient(180deg, rgb(0 0 0 / .12), rgb(0 0 0 / .34) 40%, rgb(0 0 0 / .8) 62%, rgb(0 0 0 / .92));
+  }
+
   .city-hero-photo-copy {
     display: grid;
     gap: .38rem;

@@ -21,6 +21,7 @@ export default defineConfig(({ mode }) => {
           // chunk, so every content deploy re-downloaded React itself.
           manualChunks(id) {
             if (!id.includes("node_modules")) return;
+            if (id.includes("/node_modules/leaflet/")) return "leaflet";
             // d3-geo / topojson-client / world-atlas are imported only by
             // GlobeMap, which is lazy and only reachable from /partners.
             // Left in `vendor` they taxed every first paint — including the

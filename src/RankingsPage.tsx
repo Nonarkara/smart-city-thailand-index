@@ -6,7 +6,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 const ComparisonGrid = lazy(() => import("./ComparisonGrid"));
 import CityFingerprint from "./CityFingerprint";
 import { NongPlubMiniBadge } from "./NongPlubCard";
-import RankingsMapView from "./RankingsMapView";
+const RankingsMapView = lazy(() => import("./RankingsMapView"));
 import { getCityPhotoAsset } from "./cityMedia";
 import { ResponsiveImage } from "./mediaAssets";
 import { useCitySummaries } from "./cityApi";
@@ -496,7 +496,9 @@ export default function RankingsPage({ locale, onNavigate, guide }: Props) {
           </div>
 
           {viewMode === "map" ? (
-            <RankingsMapView locale={locale} cities={sorted.map(entry => entry.city)} onNavigate={onNavigate} />
+            <Suspense fallback={<p role="status">{t({ en: "Loading map…", th: "กำลังโหลดแผนที่…", zh: "正在加载地图…" })}</p>}>
+              <RankingsMapView locale={locale} cities={sorted.map(entry => entry.city)} onNavigate={onNavigate} />
+            </Suspense>
           ) : viewMode === "gallery" ? (
             /* ─── GALLERY VIEW — editorial photo + fingerprint cards ─── */
             <div className="rankings-gallery">

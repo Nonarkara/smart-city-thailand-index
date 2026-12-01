@@ -11,6 +11,7 @@ const ROUTES = (process.env.A11Y_ROUTES || "/,/rankings,/city/phuket/,/city/reg-
   .split(",");
 const LOCALES = ["en", "th", "zh"];
 const WIDTHS = [390, 1440];
+const THEMES = (process.env.A11Y_THEMES || "light").split(",");
 
 let server, BASE = process.env.AUDIT_ORIGIN || "";
 if (process.argv.includes("--serve")) {
@@ -21,17 +22,31 @@ if (process.argv.includes("--serve")) {
 const browser = await chromium.launch();
 const found = new Map();
 try {
-  for (const width of WIDTHS) for (const locale of LOCALES) {
+  for (const theme of THEMES) for (const width of WIDTHS) for (const locale of LOCALES) {
     const ctx = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 900 } });
-    await ctx.addInitScript(l => localStorage.setItem("smart-city-thailand-locale", l), locale);
+    await ctx.addInitScript(({ locale, theme }) => {
+      localStorage.setItem("smart-city-thailand-locale", locale);
+      localStorage.setItem("smart-city-thailand-theme", theme);
+    }, { locale, theme });
     const page = await ctx.newPage();
     for (const route of ROUTES) {
-      // One retry: a loaded shared host can miss a first render; a second miss is a real failure.
+      const expected = new URL(BASE + route).pathname.replace(/\/+$/, "") || "/";
       for (let attempt = 1; ; attempt++) {
-        await page.goto(BASE + route, { waitUntil: "networkidle", timeout: 60000 }).catch(() => {});
-        try { await page.locator("h1").first().waitFor({ state: "attached", timeout: 30000 }); break; }
-        catch (error) { if (attempt === 2) throw new Error(`${locale}@${width}${route}: no h1 after two loads`, { cause: error }); }
+        try {
+          const response = await page.goto(BASE + route, { waitUntil: "domcontentloaded", timeout: 30000 });
+          if (!response?.ok()) throw new Error(`HTTP ${response?.status() ?? "missing response"}`);
+          await page.waitForFunction(({ expected, locale, theme }) => {
+            const main = document.querySelector("main#main-content");
+            return main?.dataset.pagePath === expected && main.querySelector("h1")
+              && document.documentElement.lang === (locale === "zh" ? "zh-Hans" : locale)
+              && document.documentElement.dataset.theme === theme;
+          }, { expected, locale, theme }, { timeout: 10000 });
+          break;
+        } catch (error) {
+          if (attempt === 2) throw new Error(`${locale}@${width}/${theme}${route}: requested page did not render`, { cause: error });
+        }
       }
+      await page.evaluate(() => document.fonts.ready);
       await page.evaluate(() => document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible")));
       await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}" });
       await page.evaluate(AXE);
@@ -42,7 +57,7 @@ try {
       for (const v of res.violations) for (const node of v.nodes) {
         const key = `${v.id} | ${node.target.join(" ")}`;
         const entry = found.get(key) ?? { id: v.id, impact: v.impact, help: v.help, target: node.target.join(" "), html: node.html.slice(0, 160), summary: (node.failureSummary || "").split("\n").slice(1, 2).join(" ").slice(0, 200), where: new Set() };
-        entry.where.add(`${locale}@${width}${route}`);
+        entry.where.add(`${locale}@${width}/${theme}${route}`);
         found.set(key, entry);
       }
     }

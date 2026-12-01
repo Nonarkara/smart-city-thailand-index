@@ -48,6 +48,24 @@ describe("city dossier content integrity", () => {
     });
   });
 
+  it("keeps Phuket’s published evidence distinct from Wangchan Valley and the scoring seed", () => {
+    const phuket = getCityDetail("phuket")!;
+    const research = resolveCityResearch(phuket);
+    expect(research.signatureStory.en).toContain("smart piers");
+    expect(research.sources).toContainEqual(expect.objectContaining({ id: "phuket-depa-piers" }));
+    expect(JSON.stringify(research)).not.toContain("Wangchan Valley");
+    expect(phuket.evidenceItems).toContainEqual(expect.objectContaining({
+      value: "439652",
+      source: "NESDC",
+      date: "2024",
+    }));
+    expect(phuket.metrics.gppPerCapita).toBe(492000);
+    expect(JSON.stringify(phuket.highlights)).not.toMatch(/20\+ buoys|island-wide/);
+    const wangchan = resolveCityResearch(getCityDetail("wangchan-valley")!);
+    expect(wangchan.funFact.en).toContain("Wangchan Forest Learning Center");
+    expect(wangchan.sources).toContainEqual(expect.objectContaining({ id: "wangchan-education-zone" }));
+  });
+
   it("keeps historical plans and later campus reports separate from scoring inputs", () => {
     const phra = getCityDetail("phra-ram-4")!;
     const plan = resolveCityResearch(phra);

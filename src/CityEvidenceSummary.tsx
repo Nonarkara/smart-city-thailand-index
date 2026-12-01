@@ -24,12 +24,15 @@ export default function CityEvidenceSummary({ city, locale }: { city: SmartCity;
       })}</p>
     )}
     <p className="city-baseline-disclosure">{t({ en: "City metrics are curated baseline inputs. Catalogue dates and confidence labels describe the baseline, not local observation or verification. Agency links identify source families; check the original series before citing a city value.", th: "ตัวเลขเมืองเป็นข้อมูลฐานที่คัดสรร วันที่ในทะเบียนและระดับความเชื่อมั่นอธิบายชุดข้อมูล ไม่ได้ยืนยันการสำรวจหรือตรวจสอบในพื้นที่ ลิงก์หน่วยงานระบุประเภทแหล่งข้อมูล ควรตรวจชุดข้อมูลต้นฉบับก่อนอ้างตัวเลขของเมือง", zh: "城市指标属于编辑整理的基线输入。目录日期和置信标签描述基线，不代表本地观测或核验。机构链接标识来源类别；引用城市数值前应核查原始序列。" })}</p>
-    {city.id === "phuket" && (
+    {(city.id === "phuket" || city.id === "phuket-tinicon") && (
       <p>{t({
-        en: "Before citing outcomes: the reported traffic improvement lacks a linked measurement report. The finance screen uses research proxies. Check project costs, demand and operating evidence before use.",
-        th: "ก่อนอ้างผลลัพธ์ ข้อกล่าวอ้างว่าจราจรดีขึ้นยังไม่มีลิงก์รายงานการวัด คะแนนคัดกรองการเงินใช้ตัวชี้วัดแทน ควรตรวจต้นทุน อุปสงค์ และหลักฐานการดำเนินงานของโครงการก่อนใช้",
-        zh: "引用成效前，请注意交通改善说法缺少测量报告链接。融资筛选采用研究代理指标。使用前请核查项目成本、需求和运营证据。",
-      })}</p>
+        en: "For Phuket province’s 2024 economy, cite the NESDC preliminary GPP figure in the source record. The older GPP and PM₂.₅ estimates remain research inputs. For neighbourhood air quality, check the station and period in Air4Thai.",
+        th: "หากจะอ้างเศรษฐกิจจังหวัดภูเก็ตปี 2567 ให้ใช้ตัวเลขเบื้องต้นของสภาพัฒน์ในแหล่งอ้างอิง ค่า GPP และ PM₂.₅ เดิมเป็นข้อมูลตั้งต้นของงานวิจัย สำหรับคุณภาพอากาศในย่าน ให้ตรวจสถานีและช่วงเวลาจาก Air4Thai",
+        zh: "引用普吉府 2024 年经济数据时，请采用资料来源中 NESDC 的初步府生产总值。较早的 GPP 和 PM₂.₅ 估计值留作研究输入。查看社区空气质量时，请在 Air4Thai 核查监测站和时段。",
+      })}{" "}
+        <a href="https://www.nesdc.go.th/en/download/gross-regional-and-provincial-product-chain-volume-measure-2024-edition/">NESDC</a>{" · "}
+        <a href="https://air4thai.pcd.go.th/webV3/">Air4Thai</a>
+      </p>
     )}
     <details className="city-evidence-details"><summary>{t({ en: "Explore evidence across seven domains", th: "ดูหลักฐานทั้งเจ็ดมิติ", zh: "查看七个领域的证据" })}</summary>
       <p>{t({ en: `Provincial context: ${getProvinceName(city, locale)}. Cities in the same province can share these inputs. The table counts available inputs, including estimates and derived values.`, th: `บริบทระดับจังหวัด: ${getProvinceName(city, locale)} เมืองในจังหวัดเดียวกันอาจใช้ข้อมูลชุดเดียวกัน ตารางนับตัวชี้วัดที่มีข้อมูล รวมค่าประมาณและค่าคำนวณ`, zh: `省级背景：${getProvinceName(city, locale)}。同省城市可能共用这些输入。下表统计有输入的指标，包括估算值与衍生值。` })}</p>
