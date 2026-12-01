@@ -57,6 +57,7 @@ jobs:
       # was removed on 28 Oct. Both are repaired and both now run.
       - run: node scripts/audit/home-trust.mjs --serve
       - run: node scripts/audit/compact-reading.mjs --serve
+      - run: node scripts/audit/a11y-axe.mjs --serve
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: failure()
         with:
@@ -127,6 +128,7 @@ jobs:
       # was removed on 28 Oct. Both are repaired and both now run.
       - run: node scripts/audit/home-trust.mjs --serve
       - run: node scripts/audit/compact-reading.mjs --serve
+      - run: node scripts/audit/a11y-axe.mjs --serve
       # The Pages action uploads through the Pages store, which the
       # artifacts API does not list — CDPT could never download it, so the
       # validated-build path was dead. This plain artifact is what the

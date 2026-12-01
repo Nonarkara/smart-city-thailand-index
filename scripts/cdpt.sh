@@ -160,6 +160,7 @@ ok "every planted defect caught; the clean build quiet"
 # Nothing measured an interactive target's size until this: seventeen gates
 # ran and the 44 px rule was unenforced.
 node scripts/audit/tap-targets.mjs --serve >"$LOG_DIR/cdpt-tap.log" 2>&1 || { tail -30 "$LOG_DIR/cdpt-tap.log"; die "tap targets: an interactive control is below the floor the law sets for its class"; }
+node scripts/audit/a11y-axe.mjs --serve >"$LOG_DIR/cdpt-a11y.log" 2>&1 || { tail -30 "$LOG_DIR/cdpt-a11y.log"; die "accessibility: a WCAG 2.2 A/AA violation on an audited page"; }
 node scripts/audit/falsify-tap-targets.mjs >"$LOG_DIR/cdpt-falsify-tap.log" 2>&1 || { tail -30 "$LOG_DIR/cdpt-falsify-tap.log"; die "the tap-target gate no longer discriminates: a planted defect went uncaught"; }
 ok "every interactive target meets its floor; the gate still fires on planted defects"
 

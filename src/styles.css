@@ -10305,6 +10305,12 @@ h2, h3, .home-section-title { font-family: var(--font); }
 .feedback-button:hover:not(:disabled) { background: var(--ink); }
 .feedback-button:disabled { opacity: 0.3; cursor: not-allowed; }
 
+.feedback-note {
+  margin: 0;
+  font: 400 var(--text-micro) var(--sans);
+  color: var(--3);
+}
+
 .feedback-meta {
   font: 600 var(--text-micro) var(--mono);
   color: var(--3);
@@ -13374,6 +13380,8 @@ body:has(.city-evidence-summary) .chat-fab,
 .heritage-layout figcaption { min-width: 0; overflow-wrap: anywhere; }
 .heritage-layout figcaption h3 { margin-top: 0; }
 .heritage-image-note { color: var(--2); }
+/* WCAG 2.2 target size: the line box alone was 23px in Thai and Chinese at phone width. */
+.heritage-search a { display: inline-block; padding-block: 2px; }
 @media (min-width: 900px) { .heritage-layout { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
 @media print {
   .heritage-selector, .heritage-search { display: none; }

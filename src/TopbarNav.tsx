@@ -160,7 +160,7 @@ export default function TopbarNav({ locale, currentKind, currentCityId, onNaviga
     <div
       ref={navRef}
       className={`nav-groups ${mobileOpen ? "nav-groups-mobile-open" : ""}`}
-      role="menubar"
+      role="group"
       aria-label={locale === "th" ? "เมนูหลัก" : locale === "zh" ? "主菜单" : "Primary navigation"}
     >
       {NAV_GROUPS.map(group => {
@@ -174,7 +174,6 @@ export default function TopbarNav({ locale, currentKind, currentCityId, onNaviga
             <button
               key={group.id}
               type="button"
-              role="menuitem"
               className={`nav-link ${isActiveGroup ? "active" : ""}`}
               aria-current={currentKind === item.kind ? "page" : undefined}
               onClick={() => handleItemClick(item.path)}
@@ -188,8 +187,6 @@ export default function TopbarNav({ locale, currentKind, currentCityId, onNaviga
           <div key={group.id} className={`nav-group ${isOpen ? "nav-group-open" : ""}`}>
             <button
               type="button"
-              role="menuitem"
-              aria-haspopup="menu"
               aria-expanded={isOpen}
               className={`nav-link nav-group-trigger ${isActiveGroup ? "active" : ""}`}
               onClick={() => setOpenGroup(isOpen ? null : group.id)}
@@ -205,7 +202,7 @@ export default function TopbarNav({ locale, currentKind, currentCityId, onNaviga
             </button>
             <div
               className="nav-dropdown"
-              role="menu"
+              role="group"
               aria-label={group.label[locale]}
               onMouseLeave={() => {
                 if (typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(hover: hover)").matches) {
@@ -217,7 +214,6 @@ export default function TopbarNav({ locale, currentKind, currentCityId, onNaviga
                 <button
                   key={item.kind}
                   type="button"
-                  role="menuitem"
                   className={`nav-dropdown-item ${currentKind === item.kind ? "active" : ""}`}
                   aria-current={currentKind === item.kind ? "page" : undefined}
                   onClick={() => handleItemClick(item.path)}

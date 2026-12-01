@@ -59,8 +59,8 @@ describe("App", () => {
     expect(navLinks).toHaveClass("nav-links-open");
 
     // Open the city tools group, then follow its Rankings item.
-    await user.click(screen.getByRole("menuitem", { name: "Cities" }));
-    await user.click(screen.getByRole("menuitem", { name: "Rankings" }));
+    await user.click(screen.getByRole("button", { name: "Cities" }));
+    await user.click(screen.getByRole("button", { name: "Rankings" }));
     await vi.dynamicImportSettled();
     await screen.findByRole("heading", { name: /thailand’s smart city rankings/i });
 

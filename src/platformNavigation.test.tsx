@@ -12,9 +12,9 @@ describe('city data platform framing',()=>{
     render(<TopbarNav locale="en" currentKind="home" onNavigate={onNavigate} mobileOpen onClose={()=>{}}/>);
     expect(screen.queryByText('Creative Economy')).not.toBeInTheDocument();
     expect(screen.queryByText('Jury walk-through')).not.toBeInTheDocument();
-    await userEvent.setup().click(screen.getByRole('menuitem',{name:'Data & sources'}));
+    await userEvent.setup().click(screen.getByRole('button',{name:'Data & sources'}));
     expect(onNavigate).toHaveBeenCalledWith('/references');
-    expect(screen.getByRole('menuitem',{name:'City map'})).toBeInTheDocument();
+    expect(screen.getByRole('button',{name:'City map'})).toBeInTheDocument();
   });
   it('credits the confirmed mascot consent and distinguishes illustration from field evidence in every language',()=>{
     for(const locale of ['en','th','zh'] as Locale[]){

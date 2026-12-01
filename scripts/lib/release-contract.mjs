@@ -63,6 +63,7 @@ export const RENDERED_RELEASE_GATES = [
   // were written. Repaired, and now part of the release.
   'node scripts/audit/home-trust.mjs --serve',
   'node scripts/audit/compact-reading.mjs --serve',
+  'node scripts/audit/a11y-axe.mjs --serve',
 ];
 export function checkRenderedValidationRun(run, expectedHead) {
   checkValidationRun(run, expectedHead);
