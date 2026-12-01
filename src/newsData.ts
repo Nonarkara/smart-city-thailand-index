@@ -237,10 +237,10 @@ export const NEWS_ITEMS: NewsItem[] = [
  */
 export const TAG_COLORS: Record<NewsTag, string> = {
   thailand: "var(--teal)",        // #007190 — 5.58:1 on white
-  international: "var(--gold-ink)", // #9a5d0a — 5.32:1 on white
+  international: "#9a5d0a", // #9a5d0a — 5.32:1 on white
   tech: "#0a6e9e",                 // sky stepped down — 5.62:1 on white
   policy: "#4f46c4",               // indigo stepped down — 6.99:1 on white
-  feature: "var(--gold-ink)",      // #9a5d0a — 5.32:1 on white
+  feature: "#9a5d0a",      // #9a5d0a — 5.32:1 on white
 };
 
 export const TAG_LABELS: Record<NewsTag, { en: string; th: string; zh: string }> = {

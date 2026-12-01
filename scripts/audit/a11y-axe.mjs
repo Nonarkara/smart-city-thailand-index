@@ -1,5 +1,5 @@
 // Accessibility gate: axe-core WCAG 2.2 A/AA rules on the built site, in three
-// languages at phone and desktop width. It is not a screen-reader test; it
+// languages at phone and desktop width in both themes. It is not a screen-reader test; it
 // catches the machine-checkable half (names, roles, contrast, landmarks, lang).
 import { chromium } from "playwright";
 import { createRequire } from "node:module";
@@ -7,11 +7,11 @@ import fs from "node:fs";
 
 const require = createRequire(import.meta.url);
 const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
-const ROUTES = (process.env.A11Y_ROUTES || "/,/rankings,/city/phuket/,/city/reg-amnat-charoen/,/map,/compare,/baseline,/methodology,/invest,/about,/references,/canvas/phra-ram-4")
+const ROUTES = (process.env.A11Y_ROUTES || "/,/rankings,/city/phuket/,/city/phuket/?section=evidence,/city/reg-amnat-charoen/,/map,/compare,/baseline,/methodology,/invest,/about,/showcase,/references,/canvas/phra-ram-4")
   .split(",");
 const LOCALES = ["en", "th", "zh"];
 const WIDTHS = [390, 1440];
-const THEMES = (process.env.A11Y_THEMES || "light").split(",");
+const THEMES = (process.env.A11Y_THEMES || "light,dark").split(",");
 
 let server, BASE = process.env.AUDIT_ORIGIN || "";
 if (process.argv.includes("--serve")) {

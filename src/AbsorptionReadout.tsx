@@ -109,7 +109,7 @@ export default function AbsorptionReadout({ city, locale }: { city: SmartCity; l
           <div className="city-absorption-row" key={row.label}>
             <dt className="city-absorption-label">{row.label}</dt>
             <dd className="city-absorption-value">{row.value}</dd>
-            <p className="city-absorption-note">{row.note}</p>
+            <dd className="city-absorption-note">{row.note}</dd>
           </div>
         ))}
       </dl>

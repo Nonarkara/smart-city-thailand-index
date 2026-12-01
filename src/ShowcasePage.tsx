@@ -297,7 +297,7 @@ export default function ShowcasePage({ locale, onNavigate }: Props) {
           </a>
         </div>
         {/* NST Photo Strip — ASEAN CSCO workshop photos + field shots */}
-        <div className="photo-strip" style={{ marginTop: "1.25rem" }}>
+        <div className="photo-strip" role="region" tabIndex={0} aria-label={translate(locale, { en: "Project photographs", th: "ภาพโครงการ", zh: "项目照片" })} style={{ marginTop: "1.25rem" }}>
           <div className="photo-strip-item" style={{ width: "240px", height: "150px" }}>
             <ResponsiveImage
               src="/Nakhon Si Thammarat/1763875142225.jpg"
@@ -532,7 +532,7 @@ export default function ShowcasePage({ locale, onNavigate }: Props) {
           </section>
 
           {/* ── Mayor photo strip ── */}
-          <div className="photo-strip" style={{ marginBottom: "0" }}>
+          <div className="photo-strip" role="region" tabIndex={0} aria-label={translate(locale, { en: "Community and operations photographs", th: "ภาพชุมชนและการดำเนินงาน", zh: "社区与运营照片" })} style={{ marginBottom: "0" }}>
             <div className="photo-strip-item" style={{ width: "280px", height: "180px" }}>
               <ResponsiveImage
                 src="/Nakhon Si Thammarat/mayor-kanop-running.jpg"

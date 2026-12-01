@@ -15,22 +15,22 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" /></noscript>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Thailand's smart city index focused on real outcomes, not paper plans. Explore rankings, methodology, and detailed city profiles." />
+    <meta name="description" content="Compare Thai smart cities, read their dossiers, and trace the evidence behind published research estimates." />
     <meta name="theme-color" content="#0C2F53" />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="depa — Digital Economy Promotion Agency" />
     <meta name="keywords" content="smart city, Thailand, SCITI, city index, urban data, depa, digital economy" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Smart City Thailand Index (SCITI)" />
-    <meta property="og:title" content="Smart City Thailand Index | Reality Check" />
-    <meta property="og:description" content="Thailand's smart city index focused on real outcomes, not paper plans. Explore rankings, methodology, and detailed city profiles." />
+    <meta property="og:title" content="Smart City Thailand Index (SCITI)" />
+    <meta property="og:description" content="Compare Thai smart cities, read their dossiers, and trace the evidence behind published research estimates." />
     <meta property="og:image" content="https://sciti.nonarkara.org/smart_city_thailand_logo.jpg" />
     <meta property="og:image:width" content="1182" />
     <meta property="og:image:height" content="1182" />
     <meta property="og:image:alt" content="Smart City Thailand Index (SCITI) logo" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Smart City Thailand Index | Reality Check" />
-    <meta name="twitter:description" content="Thailand's smart city index focused on real outcomes, not paper plans. Explore rankings, methodology, and detailed city profiles." />
+    <meta name="twitter:title" content="Smart City Thailand Index (SCITI)" />
+    <meta name="twitter:description" content="Compare Thai smart cities, read their dossiers, and trace the evidence behind published research estimates." />
     <meta name="twitter:image" content="https://sciti.nonarkara.org/smart_city_thailand_logo.jpg" />
     <title>Smart City Thailand Index (SCITI)</title>
     <script type="application/ld+json">
@@ -38,7 +38,7 @@
       "@context": "https://schema.org",
       "@type": "Dataset",
       "name": "SCITI 2026 — Smart City Thailand Index",
-      "description": "Rankings and scores for 118 Thai smart cities across 7 pillars (livability, economy, safety, wellbeing, environment, hospitality, digital). Open data under CC BY 4.0.",
+      "description": "Thailand smart-city registry and dossiers. Curated assessments use seven research pillars. Registry-only dossiers have no published assessment. Open data under CC BY 4.0.",
       "url": "https://sciti.nonarkara.org",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "creator": {
@@ -51,7 +51,6 @@
         "name": "depa — Digital Economy Promotion Agency"
       },
       "datePublished": "2026-04",
-      "dateModified": "2026-06",
       "version": "2026",
       "inLanguage": ["th", "en", "zh-Hans"],
       "spatialCoverage": {
@@ -73,12 +72,13 @@
           "@type": "DataDownload",
           "encodingFormat": "application/json",
           "contentUrl": "https://sciti.nonarkara.org/data/cities.json",
-          "description": "All 118 cities with composite scores and pillar breakdowns (JSON)"
+          "description": "City directory with assessment status and scores where available"
         },
         {
           "@type": "DataDownload",
           "encodingFormat": "text/csv",
-          "description": "CSV export available via the Rankings page download button"
+          "contentUrl": "https://sciti.nonarkara.org/api/exports/cities-summary.csv",
+          "description": "City directory, assessment status and published scores (CSV)"
         }
       ],
       "keywords": ["smart city", "Thailand", "city index", "urban data", "depa", "livability", "investment", "SCITI"]

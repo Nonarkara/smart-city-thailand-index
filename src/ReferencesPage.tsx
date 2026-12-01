@@ -243,7 +243,7 @@ export default function ReferencesPage({ locale }: Props) {
         <div className="domain-grid">
           {Object.entries(DOMAINS).map(([key, domain]) => (
             <div key={key} className="domain-card" style={{ borderLeft: `4px solid ${domain.color}` }}>
-              <h3 className="domain-title" style={{ color: domain.color }}>{t(locale, domain)}</h3>
+              <h3 className="domain-title" style={{ color: `var(--domain-title-ink, ${domain.color})` }}>{t(locale, domain)}</h3>
               <div className="domain-endpoints">
                 {API_ENDPOINTS.filter(api => api.domain === key).map((api, i) => (
                   <div key={i} className="endpoint-item">

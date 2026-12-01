@@ -319,7 +319,7 @@ function DataFlowDiagram({ locale }: { locale: Locale }) {
       <ol className="methodology-flow-steps">
         {boxes.map(box => (
           <li key={box.id} style={{ borderColor: box.color }}>
-            <strong style={{ color: box.textColor }}>{box.label}</strong>
+            <strong style={{ color: `var(--diagram-text, ${box.textColor})` }}>{box.label}</strong>
             <span>{box.sub}</span>
           </li>
         ))}
@@ -348,7 +348,7 @@ function CompositeDiagram({ locale }: { locale: Locale }) {
       <p className="methodology-formula-line"><b>{t("COMPOSITE", "คะแนนรวม", "综合分")}</b> = Σ</p>
       <ul className="methodology-formula-terms">
         {pillars.map(p => (
-          <li key={p.name} style={{ borderColor: p.color }}><b style={{ color: p.textColor }}>{p.name}</b> ×{p.weight}%</li>
+          <li key={p.name} style={{ borderColor: p.color }}><b style={{ color: `var(--diagram-text, ${p.textColor})` }}>{p.name}</b> ×{p.weight}%</li>
         ))}
       </ul>
       <p className="methodology-formula-line">{t("÷ 100 → round to 0.1 → assign tier (α≥65 / β≥45 / γ<45)", "÷ 100 → ปัดหนึ่งตำแหน่ง → จัดระดับ (α≥65 / β≥45 / γ<45)", "÷ 100 → 保留一位小数 → 分配层级 (α≥65 / β≥45 / γ<45)")}</p>

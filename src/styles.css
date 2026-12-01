@@ -1485,11 +1485,23 @@ main > .city-detail-hero, main > div > .city-detail-hero { padding-bottom: 0; }
 .evidence-type-satellite { background: rgba(112,64,176,.08); color: var(--orchid); }
 .evidence-type-government { background: var(--surface); color: var(--2); }
 .evidence-pillar { font: 600 var(--text-micro) var(--mono); color: var(--3); text-transform: capitalize; }
-.evidence-date { font: 500 var(--text-micro) var(--mono); color: var(--4); margin-left: auto; }
+.evidence-date { font: 500 var(--text-micro) var(--mono); color: var(--3); margin-left: auto; }
 .evidence-title { font-size: var(--text-body); font-weight: 600; line-height: 1.3; margin-bottom: .08rem; }
 .evidence-source { font-size: var(--text-micro); color: var(--3); display: flex; gap: .5rem; }
 .evidence-source a { color: var(--teal); font-weight: 600; }
 .evidence-value { font: 700 var(--text-micro) var(--mono); color: var(--teal); }
+[data-theme="dark"] :is(.data-rail-label, .evidence-source a,
+  .evidence-value, .news-source, .news-card-source, .legal-text a, .legal-footer-note a,
+  .nong-plub-reading > summary, .needs-ladder-eyebrow, .ladder-source-link, .depa-official-source,
+  .city-record-source-link, .compare-tier-badge.tier-alpha, .baseline-source-status) {
+  color: var(--alpha);
+}
+[data-theme="dark"] :is(.city-spotlight-box, [data-page-path="/references"]) { --teal: var(--alpha); }
+[data-theme="dark"] .domain-title { --domain-title-ink: var(--ink); }
+[data-theme="dark"] :is(.tier-badge-large.tier-gamma, .reality-badge.reality-planned, .city-qm-conf-low) {
+  color: #ff9bb0;
+}
+
 
 /* Sources grid */
 .sources-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0; border: 1px solid var(--5); margin-bottom: 1.25rem; }
@@ -1550,6 +1562,7 @@ main > .city-detail-hero, main > div > .city-detail-hero { padding-bottom: 0; }
 
 /* ─── PHOTO STRIP ─── */
 .photo-strip { display: flex; gap: 2px; margin: 2rem 0; overflow-x: auto; scrollbar-width: none; }
+.photo-strip:focus-visible { outline: 2px solid var(--alpha); outline-offset: 2px; }
 .photo-strip::-webkit-scrollbar { display: none; }
 .photo-strip-item { position: relative; flex-shrink: 0; width: 220px; height: 140px; overflow: hidden; border: 0; padding: 0; background: 0; cursor: pointer; }
 .photo-strip-item picture { display: block; width: 100%; height: 100%; }
@@ -6734,6 +6747,9 @@ a.audit-kpi-source:hover { color: var(--alpha); text-decoration: underline; }
   background: var(--ink); color: var(--bg);
   border-top: 1px solid rgba(255,255,255,.08);
 }
+[data-theme="dark"] .open-data-section { background: var(--surface); color: var(--ink); }
+[data-theme="dark"] .open-data-title,
+[data-theme="dark"] .export-btn:not(.export-btn-primary) { color: var(--ink); }
 .open-data-inner {
   display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start;
 }
@@ -7301,7 +7317,7 @@ a.audit-kpi-source:hover { color: var(--alpha); text-decoration: underline; }
 
   [data-theme="dark"] .dossier-tab-list { border-bottom-color: rgba(255, 255, 255, .08); }
   [data-theme="dark"] .dossier-tab { color: var(--3); }
-  [data-theme="dark"] .dossier-tab.active { color: var(--teal); border-bottom-color: var(--teal); }
+  [data-theme="dark"] .dossier-tab.active { color: var(--alpha); border-bottom-color: var(--alpha); }
 
   .city-detail-header {
     grid-template-columns: minmax(0, 1fr) minmax(188px, auto);
@@ -11660,6 +11676,8 @@ body.canvas-print-mode {
   background: var(--surface);
 }
 
+[data-theme="dark"] .page-frame-canvas .page-guide-note,
+[data-theme="dark"] .page-frame-canvas .page-guide-actions a { color: var(--ink); }
 .page-frame-canvas {
   padding: 0;
   max-width: none;
@@ -11786,11 +11804,12 @@ body.canvas-print-mode {
 
 .canvas-box-hint {
   font: 400 italic var(--text-micro) var(--font);
-  color: var(--3);
+  color: #3b5268;
   margin: 0;
 }
 
 .canvas-box-title {
+  color: #111;
   font: 800 var(--text-body) var(--font-heading);
   text-transform: uppercase;
   border-bottom: 2px solid #000;
@@ -15026,3 +15045,5 @@ main .map-dash-header { padding-block: 8px 6px; }
   .podium-photo-card .podium-photo-card-name { line-height: 1.25; }
   .podium-photo-card-overlay { padding-block: 3px; }
 }
+
+[data-theme="dark"] :is(.methodology-flow-steps strong, .methodology-formula-terms b) { --diagram-text: var(--ink); }
