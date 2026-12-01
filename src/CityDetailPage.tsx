@@ -2103,16 +2103,16 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
         <h2>{translate(locale, { en: "Sources for further research", th: "แหล่งข้อมูลสำหรับค้นคว้าต่อ", zh: "延伸研究资料" })}</h2>
         <div className="sources-grid">
           {researchLinks.map(link => (
-            <div key={link.url} className="source-card">
-              <div className="source-card-type">LINK</div>
-              <div className="source-card-name">{link.label}</div>
-              <div className="source-card-desc">{link.url}</div>
-              <div className="source-card-freq">
-                <a href={link.url} target={link.url.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">
-                  {translate(locale, { en: "Open source", th: "เปิดแหล่งข้อมูล", zh: "打开来源" })}
-                </a>
-              </div>
-            </div>
+            <a
+              key={link.url}
+              className="source-card city-source-link"
+              href={link.url}
+              target={link.url.startsWith("http") ? "_blank" : undefined}
+              rel="noopener noreferrer"
+            >
+              <span>{link.label}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
           ))}
         </div>
       </section>
