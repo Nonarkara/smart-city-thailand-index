@@ -217,8 +217,8 @@ export default function RankingsMapView({ locale, cities, onNavigate }: Props) {
     if (!mapRef.current) return;
     const map = mapRef.current;
     const def = LAYERS.find(l => l.key === key);
-    const tileUrl = def?.tileUrl;
-    if (!tileUrl) return;
+    if (!def?.tileUrl) return;
+    const { tileUrl, opacity } = def;
 
     setActiveLayers(prev => {
       const next = new Set(prev);
@@ -231,7 +231,7 @@ export default function RankingsMapView({ locale, cities, onNavigate }: Props) {
         next.delete(key);
       } else {
         const layer = L.tileLayer(tileUrl, {
-          opacity: def.opacity ?? 0.6,
+          opacity: opacity ?? 0.6,
           maxZoom: 19,
           attribution: "GISTDA",
         });
