@@ -15074,8 +15074,8 @@ main .map-dash-header { padding-block: 8px 6px; }
    clip them. These rules give Thai the vertical room its script needs. */
 html[lang="th"] .cinematic-hero-title,
 html[lang="th"] .dashboard-home .home-city-guide .cinematic-hero-title {
-  line-height: 1.3 !important;
+  line-height: 1.4 !important;
 }
 html[lang="th"] .investment-fit-note {
-  line-height: 1.6 !important;
+  line-height: 1.7 !important;
 }
