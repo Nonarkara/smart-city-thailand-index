@@ -15077,5 +15077,6 @@ html[lang="th"] .dashboard-home .home-city-guide .cinematic-hero-title {
   line-height: 1.4 !important;
 }
 html[lang="th"] .investment-fit-note {
-  line-height: 1.9 !important;
+  line-height: 2.0 !important;
+  padding-top: 4px;
 }
