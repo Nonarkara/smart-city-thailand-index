@@ -27,3 +27,16 @@ it("gives the Thai handwritten note one readable, compact line height", () => {
   expect(Number(lh[0].value)).toBeLessThanOrEqual(1.7);
   expect(decls.some(d => d.important || d.prop.startsWith("padding")), "no !important or padding workaround").toBe(false);
 });
+
+it("sets Thai text in the mono stack with a Thai face before any system monospace", () => {
+  let mono = "";
+  postcss.parse(fs.readFileSync("src/styles.css", "utf8")).walkRules(rule => {
+    if (rule.selectors.includes('html[lang="th"]')) rule.walkDecls("--mono", d => { mono = d.value; });
+  });
+  const faces = mono.split(",").map(f => f.trim().replace(/"/g, ""));
+  const thai = faces.indexOf("IBM Plex Sans Thai");
+  const firstSystemMono = faces.findIndex(f => /^(SF Mono|ui-monospace|Roboto Mono|monospace|Menlo)$/.test(f));
+  expect(faces[0]).toBe("IBM Plex Mono");
+  expect(thai, "a Thai face is in the Thai mono stack").toBeGreaterThan(0);
+  expect(thai, "Safari must reach the Thai face before a system monospace").toBeLessThan(firstSystemMono);
+});
