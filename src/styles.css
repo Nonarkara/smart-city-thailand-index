@@ -9712,19 +9712,6 @@ html[lang="th"] :is(h1, h2, h3, h4, h5, h6) {
   line-height: 1.6;
 }
 
-/* Thai tone marks and vowels stack above the base glyph. The cinematic hero
-   title uses a tight .95 line-height for Latin display type, but Thai marks
-   overflow that box. Give Thai the room its script needs. !important wins
-   over later cascade rules that reset line-height for display type. */
-html[lang="th"] .cinematic-hero-title {
-  line-height: 1.3 !important;
-}
-
-/* Same issue on the investment fit note — Thai marks overflow a 1.4 line-height. */
-html[lang="th"] .investment-fit-note {
-  line-height: 1.6 !important;
-}
-
 /* Chinese locale — system CJK faces; system-ui for Latin. No decorative serifs. */
 html[lang="zh"] {
   --font: system-ui, "PingFang SC", "Microsoft YaHei", "IBM Plex Sans Thai", sans-serif;
@@ -15076,7 +15063,10 @@ html[lang="th"] .cinematic-hero-title,
 html[lang="th"] .dashboard-home .home-city-guide .cinematic-hero-title {
   line-height: 1.4 !important;
 }
+/* The handwriting stack falls back to Plub Sriracha for Thai, whose ink runs
+   ~23px per line at 14px. 1.6 (22.4px) separates stacked marks from the line
+   above; 2.0 plus padding double-spaced a two-line note (measured 60px -> 45px).
+   Specificity already beats the base rule, so no !important. */
 html[lang="th"] .investment-fit-note {
-  line-height: 2.0 !important;
-  padding-top: 4px;
+  line-height: 1.6;
 }
