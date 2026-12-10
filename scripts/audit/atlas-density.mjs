@@ -133,6 +133,7 @@ try {
   await page.getByRole('link', { name: /Water services brief/ }).click();
   const headers = page.locator('.investor-water-table th');
   const next = page.locator('.investor-water-next').first();
+  await next.waitFor();
   assert.deepEqual(await headers.allTextContents(), ['Phuket', 'Nakhon Si Thammarat']);
   assert.ok((await next.boundingBox()).y < 844, 'first diligence action pushed below the phone fold');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
