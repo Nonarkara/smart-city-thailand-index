@@ -163,7 +163,7 @@ export default function ComparePage({ locale, onNavigate }: Props) {
 
   const selectedCities = selectedIds
     .map(id => allCities.find(c => c.id === id))
-    .filter((c): c is SmartCity => Boolean(c));
+    .filter(city => city !== undefined);
 
   const handleRemove = (id: string) => {
     setSelectedIds(prev => prev.filter(pid => pid !== id));
