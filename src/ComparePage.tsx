@@ -6,11 +6,12 @@
 // uses horizontal scroll-snap one-column-per-city.
 // ---------------------------------------------------------------------------
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useCitySummaries } from "./cityApi";
 import {
   getCityName,
   getDistinctProvinceName,
+  getProvinceName,
   translate,
 } from "./cityPresentation";
 import { getCityPhotoAsset } from "./cityMedia";
@@ -28,12 +29,16 @@ import {
 } from "./types";
 import { REGION_LABELS, REGIONS_ORDERED, type Region } from "./regions";
 
+import InvestorWaterBrief from "./InvestorWaterBrief";
+import { isWaterPair, MAX_SHORTLIST_CITIES, readShortlist, shortlistParams, WATER_TOPIC } from "./investorShortlist";
+
 interface Props {
   locale: Locale;
   onNavigate: (path: string) => void;
+  guide?: ReactNode;
 }
 
-const MAX_BASKET = 5;
+const MAX_BASKET = MAX_SHORTLIST_CITIES;
 
 type RegionFilter = Region | "all";
 
@@ -142,7 +147,7 @@ function CityRadar({ city, locale }: { city: SmartCity; locale: Locale }) {
   );
 }
 
-export default function ComparePage({ locale, onNavigate }: Props) {
+export default function ComparePage({ locale, onNavigate, guide }: Props) {
   const { data: cities } = useCitySummaries();
   const allCities = cities;
   const unassessed = translate(locale, { en: "Unassessed", th: "ยังไม่ประเมิน", zh: "待评估" });
@@ -156,7 +161,27 @@ export default function ComparePage({ locale, onNavigate }: Props) {
         .map(c => c.id),
     [allCities],
   );
-  const [selectedIds, setSelectedIds] = useState<string[]>(initialIds);
+  const validIds = useMemo(() => new Set(allCities.map(city => city.id)), [allCities]);
+  const [selection, setSelection] = useState(() => window.location.search);
+  const [focus, setFocus] = useState(true);
+  const params = new URLSearchParams(selection);
+  const waterTopic = params.get("topic") === WATER_TOPIC;
+  const selectedIds = params.has("city") || params.has("basket") || waterTopic
+    ? readShortlist(params, validIds) : initialIds;
+  const showWater = waterTopic && isWaterPair(selectedIds);
+
+  useEffect(() => {
+    const sync = () => setSelection(window.location.search);
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
+
+  const selectCities = (ids: string[]) => {
+    const url = new URL(window.location.href);
+    url.search = shortlistParams(ids, waterTopic).toString();
+    window.history.replaceState(window.history.state, "", url);
+    setSelection(url.search);
+  };
   const [isAdding, setIsAdding] = useState(false);
   const [search, setSearch] = useState("");
   const [regionFilter, setRegionFilter] = useState<RegionFilter>("all");
@@ -166,28 +191,24 @@ export default function ComparePage({ locale, onNavigate }: Props) {
     .filter(city => city !== undefined);
 
   const handleRemove = (id: string) => {
-    setSelectedIds(prev => prev.filter(pid => pid !== id));
+    selectCities(selectedIds.filter(pid => pid !== id));
   };
 
   const handleAdd = (id: string) => {
     if (selectedIds.includes(id)) return;
     if (selectedIds.length >= MAX_BASKET) return;
-    setSelectedIds(prev => [...prev, id]);
+    selectCities([...selectedIds, id]);
     setIsAdding(false);
     setSearch("");
   };
 
-  const q = search.trim().toLowerCase();
+  const normalize = (value: string) => value.normalize("NFKC").trim().toLowerCase();
+  const q = normalize(search);
   const filtered = allCities
     .filter(c => !selectedIds.includes(c.id))
     .filter(c => regionFilter === "all" || c.region === regionFilter)
-    .filter(c =>
-      q.length === 0
-        ? true
-        : c.nameEn.toLowerCase().includes(q) ||
-          c.nameTh.includes(search.trim()) ||
-          c.province.toLowerCase().includes(q),
-    )
+    .filter(c => !q || [c.id, ...(["en", "th", "zh"] as const).flatMap(language =>
+      [getCityName(c, language), getProvinceName(c, language)])].some(value => normalize(value).includes(q)))
     .slice(0, 16);
 
   const heading = translate(locale, {
@@ -201,12 +222,15 @@ export default function ComparePage({ locale, onNavigate }: Props) {
     zh: "最多选入五座泰国城市：主图、综合分、七维雷达图与层级一字排开，便于公平对比。",
   });
 
-  return (
+  return <>
+    {!showWater && guide}
     <section className="page-hero section compare-page">
+      {showWater && <InvestorWaterBrief locale={locale} ids={selectedIds} focus={focus} onFocus={() => setFocus(!focus)} />}
+      <div className="compare-dashboard" id="compare-dashboard" hidden={showWater && focus}>
       <p className="eyebrow">
         {translate(locale, { en: "Side by side", th: "เทียบเคียง", zh: "并排对比" })}
       </p>
-      <h1 className="compare-title">{heading}</h1>
+      {showWater ? <h2 className="compare-title">{heading}</h2> : <h1 className="compare-title">{heading}</h1>}
       <p className="compare-subtitle">{subhead}</p>
 
 
@@ -339,7 +363,7 @@ export default function ComparePage({ locale, onNavigate }: Props) {
               zh: "至少添加一座城市以开始对比。",
             })}
           </span>
-          <button type="button" className="filter-chip" onClick={() => setSelectedIds(initialIds)}>
+          <button type="button" className="filter-chip" onClick={() => selectCities(initialIds)}>
             {translate(locale, { en: "Compare top 3", th: "เปรียบเทียบ 3 อันดับแรก", zh: "对比前三名" })}
           </button>
         </div>
@@ -497,6 +521,7 @@ export default function ComparePage({ locale, onNavigate }: Props) {
           })}
         </div>
       )}
+      </div>
     </section>
-  );
+  </>;
 }

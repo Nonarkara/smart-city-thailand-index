@@ -1,0 +1,49 @@
+.investor-water-brief { max-inline-size: 64rem; }
+.investor-water-header { border-block-end: 2px solid var(--ink); padding-block-end: 8px; }
+.investor-water-header h1 { margin: 0 0 8px; font-size: var(--text-display); line-height: 1.2; }
+.investor-water-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+.investor-water-actions button { min-block-size: 32px; }
+.investor-water-actions button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+.investor-water-copy-status:empty, .investor-water-return { display: none; }
+.investor-water-copy-field { inline-size: min(100%, 32rem); }
+.investor-water-table { inline-size: 100%; table-layout: fixed; border-collapse: collapse; }
+.investor-water-table th, .investor-water-table td { text-align: start; vertical-align: top; padding: 8px 12px; overflow-wrap: anywhere; }
+.investor-water-table :is(th, td):first-child { padding-inline-start: 0; border-inline-end: 1px solid var(--5); }
+.investor-water-table :is(th, td):last-child { padding-inline-end: 0; }
+.investor-water-table th { font-size: var(--text-body); border-block-end: 1px solid var(--ink); }
+.investor-water-table td { font-size: var(--text-body); line-height: 1.45; }
+.investor-water-table p { margin: 4px 0; }
+.investor-water-table time { white-space: nowrap; }
+.investor-water-table a { text-decoration: underline; text-underline-offset: 2px; }
+.investor-water-scope, .investor-water-limit { color: var(--2); font-size: var(--text-body); }
+.investor-water-next { border-block: 1px solid var(--5); }
+.investor-water-limit { margin: 8px 0 0; }
+.investor-water-guide { display: flex; align-items: end; gap: 12px; margin: 8px 0 16px; border-block-end: 1px solid var(--5); }
+.investor-water-guide img { display: block; inline-size: 104px; block-size: auto; }
+.investor-water-guide figcaption { align-self: center; }
+.investor-water-guide small { display: block; margin-block-start: 4px; }
+.investor-shortlist-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 8px; }
+.investor-shortlist-toolbar a { text-decoration: underline; text-underline-offset: 3px; }
+.atlas-row-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.atlas-row-actions .atlas-row-open::after { inset-inline: -2px; }
+.atlas-compare-toggle { min-block-size: 32px; }
+@media (max-width: 420px) {
+  .atlas-row-actions { gap: 4px; }
+}
+@media print {
+  body:has(.investor-water-brief) .page-shell > :not(main),
+  body:has(.investor-water-brief) #main-content > :not(.compare-page),
+  .compare-page:has(.investor-water-brief) > :not(.investor-water-brief),
+  .investor-water-brief :is(.investor-water-actions, .investor-water-copy-status, .investor-water-copy-field, .investor-water-guide) { display: none !important; }
+  .compare-page:has(.investor-water-brief) { margin: 0; padding: 0; }
+  .investor-water-brief { max-inline-size: none; color: #111; background: #fff; }
+  .investor-water-brief th, .investor-water-brief td, .investor-water-limit { color: #111; }
+  .investor-water-return { display: block; overflow-wrap: anywhere; }
+  .investor-water-table tr { break-inside: avoid; }
+}
+
+#investment-directory { scroll-margin-top: 72px; }
+
+.invest-page > .story-hero:has(.investor-shortlist-toolbar) { padding-block-end: 0; }
+.invest-page > .story-hero .investor-shortlist-toolbar { margin-block-end: 0; }
+.invest-page > .story-hero + .investment-explorer { margin-block-start: 8px; }

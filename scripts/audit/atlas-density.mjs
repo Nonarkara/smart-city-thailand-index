@@ -8,9 +8,9 @@ await mkdir(output, { recursive: true });
 const { data: cities } = JSON.parse(await readFile('dist/api-static/cities.json', 'utf8'));
 const expectedIds = cities.map(city => city.id).sort();
 const labels = {
-  en: { title: 'Every City, One Investment Story', search: 'Search city or province', next: 'Next cities', previous: 'Previous cities' },
-  th: { title: 'ทุกเมือง เรื่องราวการลงทุนหนึ่งเรื่อง', search: 'ค้นหาเมืองหรือจังหวัด', next: 'เมืองถัดไป', previous: 'เมืองก่อนหน้า' },
-  zh: { title: '每座城市，一个投资故事', search: '搜索城市或府', next: '下一页城市', previous: '上一页城市' },
+  en: { title: 'Find cities to compare', search: 'Search city or province', next: 'Next cities', previous: 'Previous cities' },
+  th: { title: 'ค้นหาเมืองเพื่อเปรียบเทียบ', search: 'ค้นหาเมืองหรือจังหวัด', next: 'เมืองถัดไป', previous: 'เมืองก่อนหน้า' },
+  zh: { title: '查找要对比的城市', search: '搜索城市或府', next: '下一页城市', previous: '上一页城市' },
 };
 function assertPageSize(count) { assert.ok(count > 0 && count <= 12, `unpaginated Atlas: ${count} records`); }
 const results = [];
@@ -130,6 +130,15 @@ try {
     return grid.children.length;
   }, expectedIds.length);
   assert.throws(() => assertPageSize(oversizedCount), /unpaginated Atlas/, 'guard accepted restoration of the unpaginated directory');
+  await page.getByRole('link', { name: /Water services brief/ }).click();
+  const headers = page.locator('.investor-water-table th');
+  const next = page.locator('.investor-water-next').first();
+  assert.deepEqual(await headers.allTextContents(), ['Phuket', 'Nakhon Si Thammarat']);
+  assert.ok((await next.boundingBox()).y < 844, 'first diligence action pushed below the phone fold');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+  await page.reload();
+  await next.waitFor();
+  assert.deepEqual(await headers.allTextContents(), ['Phuket', 'Nakhon Si Thammarat']);
   await writeFile(`${output}/geometry.json`, JSON.stringify(results, null, 2));
   console.log(`Atlas verified: ${expectedIds.length} unique source cities reachable; last-city search/story/dossier, filter/sort reset, empty recovery and optional featured reading passed. Unpaginated mutation rejected.`);
 } finally { await browser?.close(); await server?.close(); }

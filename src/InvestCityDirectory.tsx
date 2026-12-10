@@ -8,6 +8,9 @@ import { getInvestorPitchForLocale } from "./cityInvestorPitch.ts";
 import { getCityName, getDistinctProvinceName, getProvinceName, translate } from "./cityPresentation";
 import { TIER_LABELS } from "./types.ts";
 import type { Locale, SmartCity } from "./types.ts";
+import { isWaterPair, MAX_SHORTLIST_CITIES, readShortlist, shortlistPath } from "./investorShortlist";
+import { toAppPath } from "./routing";
+import "./investorWaterBrief.css";
 
 interface Props {
   locale: Locale;
@@ -33,15 +36,33 @@ const REGION_FILTERS: FilterRegion[] = ["all", "bangkok", "central", "east", "no
 
 // ponytail: hardcoded — these are the cities with the richest curated context
 const PAGE_SIZE = 12;
+const cityIds = new Set(allCities.map(city => city.id));
 const SPOTLIGHT_IDS = ["nakhon-si-thammarat", "phuket", "samyan", "chiang-mai-old-town"];
 
 export default function InvestCityDirectory({ locale, onNavigate }: Props) {
   const [tierFilter, setTierFilter] = useState<FilterTier>("all");
   const [regionFilter, setRegionFilter] = useState<FilterRegion>("all");
   const [sortBy, setSortBy] = useState<SortBy>("score");
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(() => {
+    const saved = window.history.state?.investmentDirectoryQuery;
+    return typeof saved === "string" ? saved : "";
+  });
   const [page, setPage] = useState(0);
   const resultsRef = useRef<HTMLHeadingElement>(null);
+
+  const [selectedIds, setSelectedIds] = useState(() => readShortlist(new URLSearchParams(window.location.search), cityIds));
+
+  const toggleCity = (id: string) => {
+    const next = selectedIds.includes(id) ? selectedIds.filter(cityId => cityId !== id) : [...selectedIds, id];
+    if (next.length > MAX_SHORTLIST_CITIES) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("city");
+    next.forEach(cityId => url.searchParams.append("city", cityId));
+    window.history.replaceState({ ...window.history.state, investmentDirectoryQuery: query }, "", url);
+    setSelectedIds(next);
+  };
+
+  const compareLink = shortlistPath(selectedIds, isWaterPair(selectedIds));
 
   const spotlight = useMemo(
     () => SPOTLIGHT_IDS.flatMap(id => allCities.filter(c => c.id === id)),
@@ -101,12 +122,12 @@ export default function InvestCityDirectory({ locale, onNavigate }: Props) {
   };
 
   return (
-    <section className="section reveal visible">
+    <section id="investment-directory" className="section reveal visible">
       <p className="eyebrow">{translate(locale, { en: "Investment Atlas", th: "แอตลาสการลงทุน", zh: "投资图谱" })}</p>
       <h2>{translate(locale, {
-        en: "Every City, One Investment Story",
-        th: "ทุกเมือง เรื่องราวการลงทุนหนึ่งเรื่อง",
-        zh: "每座城市，一个投资故事",
+        en: "Find cities to compare",
+        th: "ค้นหาเมืองเพื่อเปรียบเทียบ",
+        zh: "查找要对比的城市",
       })}</h2>
       <p className="section-intro">
         {translate(locale, {
@@ -141,12 +162,20 @@ export default function InvestCityDirectory({ locale, onNavigate }: Props) {
           </select>
         </label>
       </div>
+      {selectedIds.length > 0 && <div className="investor-shortlist-toolbar">
+        {selectedIds.length >= 2 && <a href={toAppPath(compareLink)} onClick={() => {
+          window.history.replaceState({ ...window.history.state, investmentDirectoryQuery: query }, "");
+        }}>
+          {translate(locale, { en: "Compare selected cities", th: "เปรียบเทียบเมืองที่เลือก", zh: "对比所选城市" })} ({selectedIds.length}) →
+        </a>}
+        {selectedIds.length === 1 && <span role="status">{translate(locale, { en: "Choose one more city", th: "เลือกอีกหนึ่งเมือง", zh: "再选一座城市" })}</span>}
+      </div>}
       <h3 ref={resultsRef} tabIndex={-1} className="investment-atlas-count" style={{ scrollMarginTop: "80px", marginBlock: ".75rem" }} aria-live="polite">{translate(locale, countLabel)}</h3>
 
       {/* Cards */}
       <div className="investment-atlas-results">
         {shown.map(city => (
-          <CityCard key={city.id} city={city} locale={locale} onNavigate={onNavigate} />
+          <CityCard key={city.id} city={city} locale={locale} onNavigate={onNavigate} selected={selectedIds.includes(city.id)} onToggle={() => toggleCity(city.id)} full={selectedIds.length >= MAX_SHORTLIST_CITIES} />
         ))}
       </div>
       {filtered.length > PAGE_SIZE && <nav aria-label={translate(locale, { en: "Investment Atlas pages", th: "หน้าแอตลาสการลงทุน", zh: "投资图谱分页" })} style={{ display: "flex", gap: ".75rem", alignItems: "center", flexWrap: "wrap", marginBlock: "1rem" }}>
@@ -158,26 +187,34 @@ export default function InvestCityDirectory({ locale, onNavigate }: Props) {
       <details className="investment-atlas-featured" style={{ marginTop: "1rem" }}>
         <summary style={{ minHeight: "44px", cursor: "pointer", paddingBlock: ".5rem" }}>{translate(locale, { en: "Featured research stories (4)", th: "เรื่องวิจัยคัดสรร (4 เมือง)", zh: "精选研究故事（4 座城市）" })}</summary>
         <div style={{ display: "grid", alignItems: "start", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "1rem" }}>
-          {spotlight.map(city => <CityCard key={city.id} city={city} locale={locale} onNavigate={onNavigate} featured />)}
+          {spotlight.map(city => <CityCard key={city.id} city={city} locale={locale} onNavigate={onNavigate} selected={selectedIds.includes(city.id)} onToggle={() => toggleCity(city.id)} full={selectedIds.length >= MAX_SHORTLIST_CITIES} featured />)}
         </div>
       </details>
     </section>
   );
 }
 
-function CityCard({ city, locale, onNavigate, featured }: { city: SmartCity; locale: Locale; onNavigate: (path: string) => void; featured?: boolean }) {
+function CityCard({ city, locale, onNavigate, featured, selected, onToggle, full }: {
+  city: SmartCity; locale: Locale; onNavigate: (path: string) => void; featured?: boolean;
+  selected: boolean; onToggle: () => void; full: boolean;
+}) {
   const assessed = city.status !== "registered";
   const pitch = useMemo(() => assessed ? getInvestorPitchForLocale(city, locale) : null, [assessed, city, locale]);
   const identityMeta = [
     getDistinctProvinceName(city, locale),
     assessed ? `SCITI ${city.compositeScore.toFixed(1)}` : translate(locale, { en: "Unassessed", th: "ยังไม่ประเมิน", zh: "待评估" }),
   ].filter(Boolean).join(" · ");
+  const addLabel = translate(locale, { en: "Compare", th: "เทียบ", zh: "对比" });
+  const compareButton = <button type="button" className="filter-chip atlas-compare-toggle" aria-pressed={selected}
+    aria-label={`${addLabel} ${getCityName(city, locale)}`} disabled={full && !selected} onClick={onToggle}>
+    {selected && <span aria-hidden="true">✓ </span>}{addLabel}
+  </button>;
   if (!pitch) return (
     <article data-atlas-city-id={city.id} className="atlas-row">
       <h3 className="atlas-row-name">{getCityName(city, locale)}</h3>
-      <button type="button" className="atlas-row-open" onClick={() => onNavigate(`/city/${city.id}`)}>
+      <div className="atlas-row-actions">{compareButton}<button type="button" className="atlas-row-open" onClick={() => onNavigate(`/city/${city.id}`)}>
         {translate(locale, { en: "Dossier", th: "แฟ้ม", zh: "档案" })} →
-      </button>
+      </button></div>
       <p className="atlas-row-meta">{identityMeta}</p>
     </article>
   );
@@ -253,14 +290,14 @@ function CityCard({ city, locale, onNavigate, featured }: { city: SmartCity; loc
   return (
     <article data-atlas-city-id={city.id} className={featured ? "atlas-row atlas-row-featured" : "atlas-row"}>
       <h3 className="atlas-row-name">{getCityName(city, locale)}</h3>
-      <button
+      <div className="atlas-row-actions">{compareButton}<button
         type="button"
         className="atlas-row-open"
         aria-label={translate(locale, { en: "Open city dossier →", th: "เปิดแฟ้มเมือง →", zh: "打开城市档案 →" })}
         onClick={() => onNavigate(`/city/${city.id}`)}
       >
         {translate(locale, { en: "Dossier", th: "แฟ้ม", zh: "档案" })} →
-      </button>
+      </button></div>
       <p className="atlas-row-meta">{meta}</p>
       <p className="investment-atlas-headline">{headline}</p>
       {featured ? <div className="city-story-body">{story}</div> : (

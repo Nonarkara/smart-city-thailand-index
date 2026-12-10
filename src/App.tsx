@@ -480,7 +480,7 @@ export default function App() {
 
       {/* ─── CONTENT ─── */}
       <main id="main-content" data-page-path={route.path} className={`page-frame ${isDashboardRoute ? "page-frame-dashboard" : ""} ${isCanvasRoute ? "page-frame-canvas" : ""}`} key={getRouteKey(route)}>
-        {!["home","city","canvas","bingo","map","rankings"].includes(route.kind) && <PageMascot kind={route.kind} locale={locale} photo={PAGE_HERO_ASSETS[route.kind as StaticHeroKind] ? <PagePhotoHero route={route} locale={locale} /> : undefined} />}
+        {!["home","city","canvas","bingo","map","rankings","compare"].includes(route.kind) && <PageMascot kind={route.kind} locale={locale} photo={PAGE_HERO_ASSETS[route.kind as StaticHeroKind] ? <PagePhotoHero route={route} locale={locale} /> : undefined} />}
         {isCanvasRoute && <PageMascot kind="canvas" locale={locale} />}
         <ErrorBoundary locale={locale}>
           <Suspense fallback={<PageSkeleton locale={locale} />}>
@@ -513,7 +513,7 @@ export default function App() {
             ) : route.kind === "invest" ? (
               <InvestPage locale={locale} onNavigate={navigate} />
             ) : route.kind === "compare" ? (
-              <ComparePage locale={locale} onNavigate={navigate} />
+              <ComparePage locale={locale} onNavigate={navigate} guide={<PageMascot kind="compare" locale={locale} photo={<PagePhotoHero route={route} locale={locale} />} />} />
             ) : route.kind === "bingo" ? (
               <ScitiBingoPage locale={locale} onNavigate={navigate} />
             ) : route.kind === "baseline" ? (

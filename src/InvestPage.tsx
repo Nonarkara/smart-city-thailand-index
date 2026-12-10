@@ -1,3 +1,5 @@
+import { toAppPath } from "./routing";
+import { shortlistPath, WATER_CITIES } from "./investorShortlist";
 import { translate } from "./cityPresentation";
 import InvestmentExplorer from "./InvestmentExplorer";
 import InvestCityDirectory from "./InvestCityDirectory";
@@ -591,18 +593,22 @@ export default function InvestPage({ locale, onNavigate }: Props) {
       zh: "投资泰国" })}</p>
         <h1 className="hero-title">
           {translate(locale, {
-            en: "Invest Thailand: The Smart City Opportunity",
-            th: "ลงทุนไทย: โอกาสจากเมืองอัจฉริยะ",
-            zh: "投资泰国：智慧城市机遇",
+            en: "Compare places to invest",
+            th: "เปรียบเทียบพื้นที่ลงทุน",
+            zh: "比较投资地点",
           })}
         </h1>
         <p className="hero-strapline">
           {translate(locale, {
-            en: "Data from the SCITI index reveals where the real opportunities are — and where the risks hide.",
-            th: "ข้อมูลจากดัชนี SCITI เผยให้เห็นว่าโอกาสที่แท้จริงอยู่ที่ไหน และความเสี่ยงซ่อนอยู่ตรงไหน",
-            zh: "SCITI指数的数据揭示了真正的机会所在——以及风险隐藏之处。",
+            en: "Build a city shortlist, then check the evidence before booking a site visit.",
+            th: "เลือกเมืองที่สนใจ แล้วตรวจสอบหลักฐานก่อนลงพื้นที่",
+            zh: "选出候选城市，再核查证据并安排实地考察。",
           })}
         </p>
+        <nav className="investor-shortlist-toolbar" aria-label={translate(locale, { en: "Start investment research", th: "เริ่มศึกษาการลงทุน", zh: "开始投资调研" })}>
+          <a href="#investment-directory">{translate(locale, { en: "Choose cities", th: "เลือกเมือง", zh: "选择城市" })} ↓</a>
+          <a href={toAppPath(shortlistPath(WATER_CITIES, true))}>{translate(locale, { en: "Water services brief", th: "สรุปข้อมูลน้ำประปา", zh: "供水简报" })} →</a>
+        </nav>
       </section>
 
       <InvestmentExplorer locale={locale} onNavigate={onNavigate} />
