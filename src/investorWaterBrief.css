@@ -23,10 +23,10 @@
 .investor-water-guide figcaption { align-self: center; }
 .investor-water-guide small { display: block; margin-block-start: 4px; }
 .investor-shortlist-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 8px; }
-.investor-shortlist-toolbar a { text-decoration: underline; text-underline-offset: 3px; }
+.investor-shortlist-toolbar a { display: inline-flex; align-items: center; min-block-size: 44px; text-decoration: underline; text-underline-offset: 3px; }
 .atlas-row-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .atlas-row-actions .atlas-row-open::after { inset-inline: -2px; }
-.atlas-compare-toggle { min-block-size: 32px; }
+.atlas-compare-toggle { min-block-size: 44px; }
 @media (max-width: 420px) {
   .atlas-row-actions { gap: 4px; }
 }
