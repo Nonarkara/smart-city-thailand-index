@@ -68,11 +68,22 @@ try {
   await page.goto(`${origin}/invest`);
   await page.locator('.investment-atlas-results > [data-atlas-city-id]').first().waitFor();
   const allReached = new Set();
+  const unassessedIds = cities.filter(city => city.assessmentStatus === "unassessed").map(city => city.id);
   for (let index = 0; index < Math.ceil(expectedIds.length / 12); index++) {
     const ids = await recordIds();
     assertPageSize(ids.length);
     assert.equal(new Set(ids).size, ids.length, 'duplicate cities within a page');
     ids.forEach(id => { assert.ok(!allReached.has(id), `city repeated across pages: ${id}`); allReached.add(id); });
+    const unassessedRows = await page.locator('.investment-atlas-results > [data-atlas-city-id]').evaluateAll(
+      (rows, ids) => rows.filter(row => ids.includes(row.dataset.atlasCityId)).map(row => ({
+        metadata: row.querySelector('.atlas-row-meta')?.textContent,
+        story: Boolean(row.querySelector('.city-story')),
+      })), unassessedIds);
+    for (const row of unassessedRows) {
+      assert.match(row.metadata, /Unassessed/);
+      assert.doesNotMatch(row.metadata, /SCITI \d|Alpha|Beta|Gamma/);
+      assert.equal(row.story, false, 'unassessed city acquired a scored investment pitch');
+    }
     const next = page.getByRole('button', { name: labels.en.next, exact: true });
     if (index === Math.ceil(expectedIds.length / 12) - 1) assert.ok(await next.isDisabled());
     else { assert.ok(await next.isEnabled()); await next.click(); }
@@ -83,12 +94,15 @@ try {
   await search.fill(lastCity.id);
   assert.deepEqual(await recordIds(), [lastCity.id], 'search failed to recover source last city from a later page');
   await page.screenshot({ path: `${output}/last-city-search.png` });
+  const storyCity = cities.filter(city => city.assessmentStatus !== "unassessed").at(-1);
+  await search.fill(storyCity.id);
+  assert.deepEqual(await recordIds(), [storyCity.id]);
   await page.locator('.investment-atlas-results .city-story summary').click();
   assert.equal(await page.locator('.investment-atlas-results .city-story').getAttribute('open'), '');
   assert.ok(await page.locator('.investment-atlas-results .city-story-body').innerText(), 'full city story not readable');
   await page.screenshot({ path: `${output}/story-expanded.png` });
   await page.locator('.investment-atlas-results button[aria-label="Open city dossier →"]').click();
-  await page.waitForURL(url => url.pathname.replace(/\/$/, '') === `/city/${lastCity.id}`);
+  await page.waitForURL(url => url.pathname.replace(/\/$/, '') === `/city/${storyCity.id}`);
   await page.locator('.dossier-tab-list').waitFor();
   await page.goto(`${origin}/invest`);
   await page.getByRole('button', { name: labels.en.next, exact: true }).click();
