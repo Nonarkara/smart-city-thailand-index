@@ -46,6 +46,7 @@ export default function DiscoverPage({ locale, onNavigate }: Props) {
   // Score each city against preferences — higher = better match
   const ranked = useMemo(() => {
     return cities
+      .filter(city => city.status !== "registered")
       .map(city => ({ city, matchScore: computePreferenceScore(city.scores, prefs, city.compositeScore) }))
       .sort((a, b) => b.matchScore - a.matchScore || b.city.compositeScore - a.city.compositeScore || a.city.id.localeCompare(b.city.id))
       .slice(0, 10);

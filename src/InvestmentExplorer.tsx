@@ -22,7 +22,7 @@ export default function InvestmentExplorer({ locale, onNavigate }: {
   const t = (copy: { en: string; th: string; zh: string }) => translate(locale, copy);
   const [certified, setCertified] = useState(false);
   const [selectedId, setSelectedId] = useState(allCities[0].id);
-  const visible = allCities.filter(city => !certified || city.status === "certified");
+  const visible = allCities.filter(city => certified ? city.status === "certified" : city.status !== "registered");
   const selected = visible.find(city => city.id === selectedId) ?? visible[0];
   const ordered = (Object.keys(labels) as ScoringPillar[]).sort((a, b) => selected.scores[b] - selected.scores[a]);
   const record = ABSORPTION_PROVINCES[resolveProvince(selected.province)];
@@ -31,7 +31,7 @@ export default function InvestmentExplorer({ locale, onNavigate }: {
   const chartLabel = t({ en: "Curated livability and economy scores, each out of 100", th: "คะแนนความน่าอยู่และเศรษฐกิจที่คัดสรร แต่ละด้านเต็ม 100", zh: "经编辑评估的宜居与经济分数，各项满分100" });
   return <section className="section investment-explorer" aria-labelledby="investment-explorer-title">
     <h2 id="investment-explorer-title">{t({ en: "Find a city worth understanding", th: "ค้นหาเมืองที่ควรทำความเข้าใจ", zh: "发现值得深入了解的城市" })}</h2>
-    <p>{t({ en: "Compare curated signals, then examine the evidence. These scores describe editorial assessments; they are not investment returns, readiness ratings or official depa grades.", th: "เปรียบเทียบคะแนนที่คัดสรร แล้วตรวจสอบหลักฐาน คะแนนนี้เป็นการประเมินของผู้จัดทำ ไม่ใช่ผลตอบแทนการลงทุน ระดับความพร้อม หรือเกรดทางการของ depa", zh: "比较经编辑评估的信号，再核查证据。这些分数不代表投资回报、准备程度或depa官方评级。" })}</p>
+    <p>{t({ en: "Compare assessed cities, then examine the evidence. These scores describe editorial assessments; they are not investment returns, readiness ratings or official depa grades.", th: "เปรียบเทียบเมืองที่ประเมินแล้ว จากนั้นตรวจสอบหลักฐาน คะแนนนี้เป็นการประเมินของผู้จัดทำ ไม่ใช่ผลตอบแทนการลงทุน ระดับความพร้อม หรือเกรดทางการของ depa", zh: "比较已评估的城市，再核查证据。这些分数不代表投资回报、准备程度或depa官方评级。" })}</p>
     <div className="investment-explorer-controls">
       <label htmlFor="explorer-city">{t({ en: "Explore city", th: "เลือกเมือง", zh: "选择城市" })}</label>
       <select id="explorer-city" value={selected.id} onChange={event => setSelectedId(event.target.value)}>{visible.map(city => <option value={city.id} key={city.id}>{getCityName(city, locale)}</option>)}</select>

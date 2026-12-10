@@ -15,6 +15,12 @@ describe("InvestmentExplorer", () => {
     expect(onNavigate).toHaveBeenCalledWith(`/city/${city.id}`);
     expect(screen.getByText(/not investment returns/)).toBeTruthy();
   });
+  it("plots only assessed places", () => {
+    const { container } = render(<InvestmentExplorer locale="en" onNavigate={vi.fn()} />);
+    const assessed = allCities.filter(city => city.status !== "registered");
+    expect(container.querySelectorAll("circle")).toHaveLength(assessed.length);
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(assessed.length);
+  });
   it("filters chart, selector and reference table together", () => {
     render(<InvestmentExplorer locale="en" onNavigate={vi.fn()} />);
     fireEvent.click(screen.getByLabelText("Certified cities only"));

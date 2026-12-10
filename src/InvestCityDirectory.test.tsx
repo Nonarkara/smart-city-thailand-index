@@ -34,7 +34,7 @@ describe("Investment Atlas directory", () => {
   it("finds a city outside the initial page and opens its complete story and dossier", () => {
     const onNavigate = vi.fn();
     render(<InvestCityDirectory locale="en" onNavigate={onNavigate} />);
-    const city = allCities.at(-1)!;
+    const city = allCities.filter(city => city.status !== "registered").at(-1)!;
     fireEvent.change(search(), { target: { value: city.id } });
     expect(ids()).toEqual([city.id]);
     const card = results().querySelector("[data-atlas-city-id]") as HTMLElement;
@@ -68,6 +68,16 @@ describe("Investment Atlas directory", () => {
     fireEvent.change(screen.getByLabelText("Tier"), { target: { value: "beta" } });
     expect(ids().every(id => allCities.find(city => city.id === id)?.tier === "beta")).toBe(true);
     expect(screen.getByText(/^1–/)).toBeTruthy();
+  });
+
+  it("keeps registry places searchable without a score, tier or generated pitch", () => {
+    render(<InvestCityDirectory locale="en" onNavigate={vi.fn()} />);
+    fireEvent.change(search(), { target: { value: "reg-amnat-charoen" } });
+    const row = results().querySelector("[data-atlas-city-id]")!;
+    expect(row).toHaveTextContent("Unassessed");
+    expect(row).not.toHaveTextContent(/39\.5|Gamma|Read the full story/);
+    fireEvent.change(screen.getByLabelText("Tier"), { target: { value: "gamma" } });
+    expect(ids()).toEqual([]);
   });
 
   it("accepts Thai and Chinese city and province searches from the same search field", () => {

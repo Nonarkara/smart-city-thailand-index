@@ -149,7 +149,7 @@ export default function CityCanvasPage({ cityId, locale, onNavigate }: Props) {
 
   const targetCities = useMemo(() => {
     if (cityId === "top10") {
-      return [...cities].sort((a, b) => b.compositeScore - a.compositeScore).slice(0, 10);
+      return cities.filter(city => city.assessmentStatus !== "unassessed").sort((a, b) => b.compositeScore - a.compositeScore).slice(0, 10);
     }
     const single = cities.find((c) => c.id === cityId);
     return single ? [single] : [];

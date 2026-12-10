@@ -50,7 +50,7 @@ export default function InvestCityDirectory({ locale, onNavigate }: Props) {
 
   const filtered = useMemo(() => {
     let list = allCities.filter(c => {
-      if (tierFilter !== "all" && c.tier !== tierFilter) return false;
+      if (tierFilter !== "all" && (c.status === "registered" || c.tier !== tierFilter)) return false;
       if (regionFilter !== "all" && c.region !== regionFilter) return false;
       const needle = query.normalize("NFKC").trim().toLowerCase();
       return !needle || [c.id, c.nameEn, c.nameTh, ...(["en", "th", "zh"] as Locale[]).flatMap(language => [getCityName(c, language), getProvinceName(c, language)])]
@@ -59,6 +59,9 @@ export default function InvestCityDirectory({ locale, onNavigate }: Props) {
 
     list = [...list].sort((a, b) => {
       if (sortBy === "name") return getCityName(a, locale).localeCompare(getCityName(b, locale), locale);
+      const assessmentOrder = Number(a.status === "registered") - Number(b.status === "registered");
+      if (assessmentOrder) return assessmentOrder;
+      if (a.status === "registered") return getCityName(a, locale).localeCompare(getCityName(b, locale), locale);
       if (sortBy === "investability") {
         const pa = getInvestorPitchForLocale(a, locale);
         const pb = getInvestorPitchForLocale(b, locale);
@@ -163,8 +166,21 @@ export default function InvestCityDirectory({ locale, onNavigate }: Props) {
 }
 
 function CityCard({ city, locale, onNavigate, featured }: { city: SmartCity; locale: Locale; onNavigate: (path: string) => void; featured?: boolean }) {
-  const pitch = useMemo(() => getInvestorPitchForLocale(city, locale), [city, locale]);
-  const identityMeta = [getDistinctProvinceName(city, locale), city.compositeScore ? `SCITI ${city.compositeScore.toFixed(1)}` : null].filter(Boolean).join(" · ");
+  const assessed = city.status !== "registered";
+  const pitch = useMemo(() => assessed ? getInvestorPitchForLocale(city, locale) : null, [assessed, city, locale]);
+  const identityMeta = [
+    getDistinctProvinceName(city, locale),
+    assessed ? `SCITI ${city.compositeScore.toFixed(1)}` : translate(locale, { en: "Unassessed", th: "ยังไม่ประเมิน", zh: "待评估" }),
+  ].filter(Boolean).join(" · ");
+  if (!pitch) return (
+    <article data-atlas-city-id={city.id} className="atlas-row">
+      <h3 className="atlas-row-name">{getCityName(city, locale)}</h3>
+      <button type="button" className="atlas-row-open" onClick={() => onNavigate(`/city/${city.id}`)}>
+        {translate(locale, { en: "Dossier", th: "แฟ้ม", zh: "档案" })} →
+      </button>
+      <p className="atlas-row-meta">{identityMeta}</p>
+    </article>
+  );
   const repeatedNamePrefix = [getCityName(city, locale), city.nameEn, city.nameTh]
     .flatMap(name => [" — ", " – ", ": ", "："].map(separator => `${name}${separator}`))
     .find(prefix => pitch.headline.startsWith(prefix));

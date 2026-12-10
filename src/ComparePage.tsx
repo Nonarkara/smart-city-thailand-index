@@ -144,12 +144,13 @@ function CityRadar({ city, locale }: { city: SmartCity; locale: Locale }) {
 
 export default function ComparePage({ locale, onNavigate }: Props) {
   const { data: cities } = useCitySummaries();
-  const allCities = cities as SmartCity[];
+  const allCities = cities;
+  const unassessed = translate(locale, { en: "Unassessed", th: "ยังไม่ประเมิน", zh: "待评估" });
 
   // Seed basket with top 3 composite-score cities
   const initialIds = useMemo(
     () =>
-      [...allCities]
+      allCities.filter(city => city.assessmentStatus !== "unassessed")
         .sort((a, b) => b.compositeScore - a.compositeScore)
         .slice(0, 3)
         .map(c => c.id),
@@ -223,10 +224,10 @@ export default function ComparePage({ locale, onNavigate }: Props) {
         </h3>
         <div className="compare-basket-chips">
           {selectedCities.map(city => (
-            <div key={city.id} className={`compare-chip tier-${city.tier}`}>
-              <span className="compare-chip-tier" aria-hidden="true">
+            <div key={city.id} className={city.assessmentStatus === "unassessed" ? "compare-chip" : `compare-chip tier-${city.tier}`}>
+              {city.assessmentStatus !== "unassessed" && <span className="compare-chip-tier" aria-hidden="true">
                 {city.tier === "alpha" ? "\u03B1" : city.tier === "beta" ? "\u03B2" : "\u03B3"}
-              </span>
+              </span>}
               <span className="compare-chip-name">{getCityName(city, locale)}</span>
               <button
                 type="button"
@@ -320,7 +321,7 @@ export default function ComparePage({ locale, onNavigate }: Props) {
                       {LEAGUE_LABELS[locale][c.league]}
                     </span>
                   )}
-                  <span className="compare-picker-score">{c.compositeScore.toFixed(1)}</span>
+                  <span className="compare-picker-score">{c.assessmentStatus === "unassessed" ? unassessed : c.compositeScore.toFixed(1)}</span>
                 </button>
               ))}
             </div>
@@ -348,12 +349,13 @@ export default function ComparePage({ locale, onNavigate }: Props) {
           style={{ "--compare-cols": selectedCities.length } as React.CSSProperties}
         >
           {selectedCities.map(city => {
+            const assessed = city.assessmentStatus !== "unassessed";
             const photo = getCityPhotoAsset(city);
             const topHighlights = city.highlights.slice(0, 3);
             return (
               <article
                 key={city.id}
-                className={`compare-column tier-border-${city.tier}`}
+                className={assessed ? `compare-column tier-border-${city.tier}` : "compare-column"}
               >
                 <button
                   type="button"
@@ -378,9 +380,9 @@ export default function ComparePage({ locale, onNavigate }: Props) {
                   <h3 className="compare-col-name">{getCityName(city, locale)}</h3>
                   {getDistinctProvinceName(city, locale) && <p className="compare-col-province">{getDistinctProvinceName(city, locale)}</p>}
                   <div className="compare-col-badges">
-                    <span className={`compare-tier-badge tier-${city.tier}`}>
+                    {assessed && <span className={`compare-tier-badge tier-${city.tier}`}>
                       {TIER_LABELS[locale][city.tier]}
-                    </span>
+                    </span>}
                     <span className="league-badge">
                       {REGION_LABELS[locale][city.region]}
                     </span>
@@ -390,38 +392,40 @@ export default function ComparePage({ locale, onNavigate }: Props) {
                   </div>
                 </header>
 
-                <div className="compare-col-score">
-                  <span className="compare-col-score-num">{city.compositeScore.toFixed(1)}</span>
-                  <span className="compare-col-score-label">
-                    {translate(locale, { en: "Composite", th: "คะแนนรวม", zh: "综合分" })}
-                  </span>
-                </div>
+                {assessed ? <>
+                  <div className="compare-col-score">
+                    <span className="compare-col-score-num">{city.compositeScore.toFixed(1)}</span>
+                    <span className="compare-col-score-label">
+                      {translate(locale, { en: "Composite", th: "คะแนนรวม", zh: "综合分" })}
+                    </span>
+                  </div>
 
-                <div className="compare-col-radar">
-                  <CityRadar city={city} locale={locale} />
-                </div>
+                  <div className="compare-col-radar">
+                    <CityRadar city={city} locale={locale} />
+                  </div>
 
-                <div className="compare-col-strip">
-                  <PillarStrip city={city} />
-                </div>
+                  <div className="compare-col-strip">
+                    <PillarStrip city={city} />
+                  </div>
 
-                <ul className="compare-col-pillars">
-                  {SCORING_PILLARS.map(pillar => (
-                    <li key={pillar} className="compare-col-pillar-row">
-                      <span
-                        className="compare-col-pillar-dot"
-                        style={{ background: PILLAR_COLORS[pillar] }}
-                        aria-hidden="true"
-                      />
-                      <span className="compare-col-pillar-label">
-                        {PILLAR_LABELS[locale][pillar]}
-                      </span>
-                      <span className="compare-col-pillar-score">
-                        {city.scores[pillar].toFixed(0)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                  <ul className="compare-col-pillars">
+                    {SCORING_PILLARS.map(pillar => (
+                      <li key={pillar} className="compare-col-pillar-row">
+                        <span
+                          className="compare-col-pillar-dot"
+                          style={{ background: PILLAR_COLORS[pillar] }}
+                          aria-hidden="true"
+                        />
+                        <span className="compare-col-pillar-label">
+                          {PILLAR_LABELS[locale][pillar]}
+                        </span>
+                        <span className="compare-col-pillar-score">
+                          {city.scores[pillar].toFixed(0)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </> : <p className="compare-col-score">{unassessed}</p>}
 
                 <div className="compare-col-investment">
                   <p className="compare-col-investment-label">
@@ -450,7 +454,7 @@ export default function ComparePage({ locale, onNavigate }: Props) {
                     </li>
                     <li>
                       <span className="label">
-                        {translate(locale, { en: "FDI inflow", th: "FDI สะสม", zh: "外资流入" })}
+                        {translate(locale, { en: "Investment context (period unverified)", th: "ข้อมูลประกอบการลงทุน (ยังไม่ยืนยันช่วงเวลา)", zh: "投资背景（时期未核实）" })}
                       </span>
                       <span className="value">
                         {city.metrics.fdiInflow ? `฿${city.metrics.fdiInflow.toLocaleString()}M` : "—"}
