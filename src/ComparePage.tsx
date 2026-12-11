@@ -16,6 +16,7 @@ import {
 } from "./cityPresentation";
 import { getCityPhotoAsset } from "./cityMedia";
 import { ResponsiveImage } from "./mediaAssets";
+import { SCITI_DATA_CUTOFF_ISO } from "./methodologySpec";
 import { SCORING_PILLARS } from "./scoring";
 import {
   LEAGUE_LABELS,
@@ -148,7 +149,7 @@ function CityRadar({ city, locale }: { city: SmartCity; locale: Locale }) {
 }
 
 export default function ComparePage({ locale, onNavigate, guide }: Props) {
-  const { data: cities } = useCitySummaries();
+  const { data: cities, error } = useCitySummaries();
   const allCities = cities;
   const unassessed = translate(locale, { en: "Unassessed", th: "ยังไม่ประเมิน", zh: "待评估" });
 
@@ -225,6 +226,11 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
   return <>
     {!showWater && guide}
     <section className="page-hero section compare-page">
+      {error && <p role="status">{translate(locale, {
+        en: "Showing saved research baseline",
+        th: "กำลังแสดงข้อมูลฐานวิจัยที่บันทึกไว้",
+        zh: "正在显示已保存的研究基线",
+      })} · {SCITI_DATA_CUTOFF_ISO.slice(0, 10)}</p>}
       {showWater && <InvestorWaterBrief locale={locale} ids={selectedIds} focus={focus} onFocus={() => setFocus(!focus)} />}
       <div className="compare-dashboard" id="compare-dashboard" hidden={showWater && focus}>
       <p className="eyebrow">

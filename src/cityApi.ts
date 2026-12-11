@@ -1,3 +1,4 @@
+import { isRecord, isWireCity, matchesReleaseIds } from "./cityWire";
 import { useEffect, useState } from "react";
 import { getCityDetail, getCitySummaries, type CityDetailDTO, type CitySummaryDTO, type PublicCity } from "./cityCdp";
 
@@ -10,7 +11,9 @@ type LoadState<T> = {
 const isTestMode = import.meta.env.MODE === "test";
 const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "0.0.0.0"]);
 
-let citySummariesCache = getCitySummaries();
+const bundledCities = getCitySummaries();
+const releaseIds = new Set(bundledCities.map(city => city.id));
+let citySummariesCache = bundledCities;
 const cityDetailCache = new Map<string, CityDetailDTO>();
 let citySummariesRequest: Promise<CitySummaryDTO[]> | null = null;
 const cityDetailRequests = new Map<string, Promise<CityDetailDTO>>();
@@ -45,31 +48,13 @@ export function cityApiFailureIsRetryable(status: number | null): boolean {
   return status === 429 || status >= 500;
 }
 
-// Validate at each transport boundary before a remote response can replace bundled data.
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-const PILLAR_KEYS = ["livability", "economy", "safety", "wellbeing", "environment", "hospitality", "digital"];
-
 export function isCitySummaryPayload(value: unknown): value is PublicCity<CitySummaryDTO> {
-  if (!isRecord(value) || typeof value.id !== "string" || !value.id.trim()) return false;
-  if (typeof value.nameEn !== "string" || typeof value.nameTh !== "string" || typeof value.status !== "string") return false;
-  // The public API sends no score, composite, tier or finance signal for an unassessed city (null together).
-  const unassessedNulls = value.assessmentStatus === "unassessed"
-    && value.tier === null && value.compositeScore === null && value.scores === null && value.financeSignal === null;
-  const scores = value.scores;
-  const assessed = typeof value.tier === "string"
-    && typeof value.compositeScore === "number" && Number.isFinite(value.compositeScore)
-    && isRecord(scores) && PILLAR_KEYS.every(key => typeof scores[key] === "number" && Number.isFinite(scores[key]))
-    && isRecord(value.financeSignal);
-  return (assessed || unassessedNulls)
-    && Array.isArray(value.keyMetrics) && isRecord(value.freshness) && isRecord(value.shortTailoredNote);
+  return isWireCity(value);
 }
 
 export function isCityIndexPayload(value: unknown): value is PublicCity<CitySummaryDTO>[] {
-  return Array.isArray(value) && value.length > 0 && value.every(isCitySummaryPayload)
-    && new Set(value.map(city => city.id)).size === value.length;
+  return Array.isArray(value) && value.length === releaseIds.size && value.every(isCitySummaryPayload)
+    && matchesReleaseIds(value.map(city => city.id), releaseIds);
 }
 
 export function isCityDetailPayload(value: unknown, cityId: string): value is PublicCity<CityDetailDTO> {
@@ -249,7 +234,7 @@ export function useCitySummaries(): LoadState<CitySummaryDTO[]> {
 
     let cancelled = false;
 
-    loadCitySummaries()
+    const refresh = () => loadCitySummaries()
       .then(data => {
         if (cancelled) return;
         setState({ data, loading: false, error: null });
@@ -261,11 +246,14 @@ export function useCitySummaries(): LoadState<CitySummaryDTO[]> {
         setState(current => ({
           ...current,
           loading: false,
-          error: null, // We hide the error because we have a valid fallback
+          error: "fallback",
         }));
       });
 
+    void refresh();
+    window.addEventListener("online", refresh);
     return () => {
+      window.removeEventListener("online", refresh);
       cancelled = true;
     };
   }, []);

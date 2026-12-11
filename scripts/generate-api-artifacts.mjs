@@ -81,6 +81,7 @@ if (!summaries.length) {
   throw new Error("API mirror: city summary list is empty");
 }
 
+writeJson("city-ids.json", summaries.map(city => city.id));
 writeJson("cities.json", envelope(getCitiesApiPayload()));
 writeText("exports/cities-summary.csv", getCitySummariesCsv());
 writeText("exports/city-facts.csv", getCityFactsCsv());

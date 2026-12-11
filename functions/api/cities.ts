@@ -1,3 +1,4 @@
+import { isWireCity, matchesReleaseIds } from "../../src/cityWire";
 import { filterCitySummaries } from "../../src/cityListQuery";
 
 type CitySummary = {
@@ -63,8 +64,12 @@ export async function onRequest(context: PagesContext): Promise<Response> {
 
   try {
     const assetUrl = new URL("/api-static/cities.json", context.request.url);
-    const asset = await context.env.ASSETS.fetch(new Request(assetUrl, { method: "GET" }));
-    if (!asset.ok) {
+    const manifestUrl = new URL("/api-static/city-ids.json", context.request.url);
+    const [asset, manifest] = await Promise.all([
+      context.env.ASSETS.fetch(new Request(assetUrl)),
+      context.env.ASSETS.fetch(new Request(manifestUrl)),
+    ]);
+    if (!asset.ok || !manifest.ok) {
       return json(
         { success: false, error: "City index unavailable", requestId, timestamp },
         502,
@@ -73,23 +78,12 @@ export async function onRequest(context: PagesContext): Promise<Response> {
     }
 
     const payload = await asset.json() as Envelope;
-    // An unassessed city carries no score, composite or tier (null together); an assessed one carries all three.
-    const PILLAR_KEYS = ["livability", "economy", "safety", "wellbeing", "environment", "hospitality", "digital"] as const;
-    const wellFormed = (city: CitySummary) => {
-      if (!city || typeof city.id !== "string" || city.id.trim().length === 0
-        || typeof city.nameEn !== "string" || typeof city.status !== "string") return false;
-      if (city.assessmentStatus === "unassessed") {
-        return city.tier === null && city.compositeScore === null && city.scores === null;
-      }
-      return typeof city.tier === "string" && Number.isFinite(city.compositeScore)
-        && !!city.scores && PILLAR_KEYS.every(key => Number.isFinite(city.scores![key]));
-    };
-    if (!payload || payload.success !== true || !Array.isArray(payload.data)
-      || payload.data.length === 0 || !payload.data.every(wellFormed)) {
+    const ids: unknown = await manifest.json();
+    if (!Array.isArray(ids) || !ids.every(id => typeof id === "string") || new Set(ids).size !== ids.length
+      || !payload || payload.success !== true || !Array.isArray(payload.data)
+      || !payload.data.every(isWireCity)
+      || !matchesReleaseIds(payload.data.map(city => city.id), new Set(ids))) {
       throw new Error("Malformed city index");
-    }
-    if (new Set(payload.data.map(city => city.id)).size !== payload.data.length) {
-      throw new Error("Duplicate city identity");
     }
     const cities = payload.data;
     const url = new URL(context.request.url);

@@ -11,17 +11,20 @@ describe("city API retry policy", () => {
   });
 });
 import { isCityIndexPayload, isCityDetailPayload } from "./cityApi";
-import { getCitySummaries, getCityDetail } from "./cityCdp";
+import { getCitiesApiPayload, getCityDetail } from "./cityCdp";
 import { onRequest } from "../functions/api/cities";
 
 describe("city transport data boundaries", () => {
   it("accepts bundled contracts and rejects malformed indexes", () => {
-    const cities = getCitySummaries();
+    const cities = getCitiesApiPayload();
     expect(isCityIndexPayload(cities)).toBe(true);
-    for (const malformed of [undefined, {}, [], [null], [{ id: "phuket" }], [...cities, cities[0]]]) {
+    for (const malformed of [undefined, {}, [], [null], cities.slice(1), [...cities, cities[0]], [{ ...cities[0], id: "replacement" }, ...cities.slice(1)]]) {
       expect(isCityIndexPayload(malformed)).toBe(false);
     }
-    expect(isCityIndexPayload([{ ...cities[0], scores: { ...cities[0].scores, economy: "90" } }])).toBe(false);
+    for (const invalid of [
+      { metrics: undefined }, { compositeScore: 127 }, { tier: "gamma" },
+      { assessmentStatus: "unassessed" }, { scores: { ...cities[0].scores, economy: "90" } },
+    ]) expect(isCityIndexPayload([{ ...cities[0], ...invalid }, ...cities.slice(1)])).toBe(false);
   });
 
   it("rejects a valid dossier for the wrong city and incomplete dossiers", () => {
@@ -42,7 +45,11 @@ describe("city transport data boundaries", () => {
   });
 
   it("preserves legitimate empty filtered results", async () => {
-    const response = await onRequest({ request: new Request("https://example.org/api/cities?status=registered"), env: { ASSETS: { fetch: async () => Response.json({ success: true, data: getCitySummaries().filter(city => city.status === "certified") }) } } });
+    const response = await onRequest({ request: new Request("https://example.org/api/cities?status=registered&tier=alpha"), env: { ASSETS: { fetch: async request => {
+      const cities = getCitiesApiPayload();
+      return Response.json(String((request as Request).url).endsWith("/city-ids.json")
+        ? cities.map(city => city.id) : { success: true, data: cities });
+    } } } });
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ success: true, data: [] });
   });
