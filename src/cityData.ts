@@ -194,9 +194,9 @@ export const certifiedCities: SmartCity[] = [
     ["economy", "energy", "environment", "governance", "living", "mobility", "people"],
     { livability: 68, economy: 72, safety: 58, wellbeing: 64, environment: 56, hospitality: 62, digital: 62 },
     { population: 710, gppPerCapita: 422000, avgMonthlyIncome: 26800, pm25Annual: 24.1, hospitalBedsPer10k: 18, crimeRatePer100k: 125, greenCoverage: 42, gppGrowthRate: 4.2, pm25Trend: "stable", waterQuality: 58, forestCoverage: 22, fdiInflow: 4200, industryComposition: "manufacturing 52%, services 30%, agriculture 18%", laborForce: 370, roadFatalityRate: 30 },
-    "EEC gateway city with genuine smart infrastructure — and dual climate exposure now precisely quantified. World Bank CCDR 2025 names Chachoengsao as both a priority zone for upper Gulf coastal mud-beach protection AND the EEC province with the largest projected water deficit (897 MCM by 2037, the biggest of the three EEC provinces). The smart flood early warning system is not optional infrastructure here. It is the most important operational system Chachoengsao runs.",
-    "เมืองประตู EEC ที่มีโครงสร้างพื้นฐานอัจฉริยะจริง — และการเปิดรับสภาพภูมิอากาศสองด้านที่ถูกวัดแบบแม่นยำแล้ว ธนาคารโลก CCDR 2025 ระบุฉะเชิงเทราเป็นทั้งพื้นที่ลำดับความสำคัญสำหรับการปกป้องชายฝั่งอ่าวบน และจังหวัด EEC ที่มีการขาดแคลนน้ำมากที่สุด (897 ล้านลบ.ม. ปี 2580)",
-    ["Smart industrial zone management system", "Digital citizen services portal", "Smart flood early warning system — most critical infrastructure in the EEC water-deficit zone", "EEC-connected 5G infrastructure", "World Bank CCDR 2025: Chachoengsao = largest EEC water deficit (897 MCM by 2037) + upper Gulf coastal erosion priority zone"],
+    "An Eastern Economic Corridor city. The World Bank’s 2025 climate report projects a provincial water shortfall of 379 million m³ in 2037 under the average supply scenario (Table 3.2). Ask the water operator about capacity at the proposed site.",
+    "เมืองในเขต EEC รายงานภูมิอากาศธนาคารโลกปี 2568 ตาราง 3.2 คาดว่าจังหวัดจะขาดน้ำ 379 ล้าน ลบ.ม. ในปี 2580 ภายใต้สมมติฐานปริมาณน้ำเฉลี่ย ควรสอบถามผู้ให้บริการถึงกำลังจ่ายน้ำ ณ ที่ตั้งโครงการ",
+    ["Smart industrial zone management system", "Digital citizen services portal", "Smart flood early warning system", "EEC-connected 5G infrastructure", "World Bank CCDR 2025, Table 3.2: projected provincial water shortfall of 379 million m³ in 2037 under the average supply scenario"],
   ),
 
   city(
@@ -451,8 +451,8 @@ export const certifiedCities: SmartCity[] = [
     ["environment", "governance", "living"],
     { livability: 52, economy: 48, safety: 59, wellbeing: 50, environment: 58, hospitality: 55, digital: 38 },
     { population: 22, gppPerCapita: 422000, avgMonthlyIncome: 26800, pm25Annual: 24.1, hospitalBedsPer10k: 18, crimeRatePer100k: 125, greenCoverage: 42, gppGrowthRate: 4.2, pm25Trend: "stable", waterQuality: 58, forestCoverage: 22, fdiInflow: 4200, industryComposition: "manufacturing 52%, services 30%, agriculture 18%", laborForce: 370, roadFatalityRate: 30 },
-    "Small EEC sub-district in Chachoengsao — the EEC province with the largest projected water deficit (897 MCM by 2037). Smart agriculture IoT here has a real mandate beyond productivity: water efficiency in an area facing 60%+ supply gaps is not a differentiator. It is the survival condition.",
-    "ตำบลเล็กใน EEC ฉะเชิงเทรา — จังหวัด EEC ที่มีการขาดแคลนน้ำมากที่สุด (897 ล้านลบ.ม. ปี 2580) IoT เกษตรอัจฉริยะที่นี่มีคำสั่งจริงนอกเหนือจากผลผลิต: ประสิทธิภาพการใช้น้ำในพื้นที่ที่เผชิญกับช่องว่างอุปทาน 60%+ ไม่ใช่ความได้เปรียบ แต่เป็นเงื่อนไขการอยู่รอด",
+    "An EEC subdistrict in Chachoengsao. The World Bank projects a provincial water shortfall under its average supply scenario. Check local irrigation access and dry-season allocation before assessing smart agriculture projects.",
+    "ตำบลในเขต EEC จังหวัดฉะเชิงเทรา ธนาคารโลกคาดการณ์การขาดแคลนน้ำระดับจังหวัดภายใต้สมมติฐานปริมาณน้ำเฉลี่ย ควรตรวจสอบการเข้าถึงชลประทานและการจัดสรรน้ำฤดูแล้งก่อนประเมินโครงการเกษตรอัจฉริยะ",
     ["Smart agriculture IoT pilot — water efficiency mandate in EEC water-deficit zone", "Digital community governance"],
   ),
 

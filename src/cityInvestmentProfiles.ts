@@ -258,9 +258,9 @@ export const CITY_INVESTMENT_PROFILES: CityInvestmentProfile[] = [
       caseUrl: "https://smartcitytoolkit.asean.org/case-study/green-bond-for-wind-farm-development-in-thailand/",
       amount: "GSSS Bond (ASEAN Toolkit's only Thai case study)",
       oneLine: {
-        en: "The ASEAN Toolkit's lone Thai case study. GSSS Bond issuance for wind farm development. Same instrument category Phuket can use for coastal climate infrastructure.",
-        th: "เคสไทยเพียงหนึ่งเดียวใน ASEAN Toolkit การออก GSSS Bond สำหรับพัฒนากังหันลม หมวดเครื่องมือเดียวกันที่ภูเก็ตใช้ได้กับโครงสร้างพื้นฐานชายฝั่งทนภูมิอากาศ",
-        zh: "ASEAN 工具包中唯一的泰国案例。风电开发的 GSSS 债券发行。同类工具，Phuket 可用于海岸气候基础设施。",
+        en: "Thai wind-farm bond precedent. Check the applicable issuer and project criteria for any Phuket coastal proposal.",
+        th: "ตัวอย่างการออกตราสารสำหรับโครงการกังหันลมในไทย โครงการชายฝั่งภูเก็ตควรตรวจเกณฑ์ผู้ออกตราสารและโครงการโดยตรง",
+        zh: "泰国风电债券案例。普吉沿海项目需核实发行人条件和项目资格。",
       },
     },
     climateNote: {
@@ -380,9 +380,9 @@ export const CITY_INVESTMENT_PROFILES: CityInvestmentProfile[] = [
       caseUrl: "https://smartcitytoolkit.asean.org/case-study/first-green-sukuk-in-malaysia/",
       amount: "SRI Sukuk framework (~40% of global sukuk market)",
       oneLine: {
-        en: "The regional sukuk reference. Malaysia's Sustainable and Responsible Investment sukuk framework is the template any southern Thai city can use for shariah-compliant green issuance.",
-        th: "ข้อมูลอ้างอิงสุกุกภูมิภาค กรอบ SRI Sukuk ของมาเลเซียคือแม่แบบที่เมืองไทยภาคใต้ใช้สำหรับการออกพันธบัตรสีเขียวที่เป็นไปตามหลักชารีอะห์ได้",
-        zh: "区域 sukuk 参考。马来西亚的可持续与负责任投资 sukuk 框架是任何南部泰国城市可用于伊斯兰绿色发行的模板。",
+        en: "Malaysian green sukuk precedent. Verify Thai issuance rules and issuer eligibility with the Thai SEC before treating this as a financing option.",
+        th: "ตัวอย่างสุกุกสีเขียวของมาเลเซีย ควรตรวจหลักเกณฑ์การออกและคุณสมบัติผู้ออกกับ ก.ล.ต. ไทยก่อนพิจารณาเป็นทางเลือก",
+        zh: "马来西亚绿色伊斯兰债券案例。考虑融资前，请向泰国证监会核实发行规则和发行人资格。",
       },
     },
   },
