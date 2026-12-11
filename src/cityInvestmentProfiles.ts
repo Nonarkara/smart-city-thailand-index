@@ -149,9 +149,9 @@ export const CITY_INVESTMENT_PROFILES: CityInvestmentProfile[] = [
     primaryTool: "boi-section-31",
     secondaryTool: "adb-acgf",
     oneLiner: {
-      en: "EEC gateway. Tax exemptions and import-duty support depend on eligible activities and the approved promotion certificate; location alone does not establish entitlement. World Bank CCDR 2025 names this the EEC province with the largest water deficit (897 MCM by 2037).",
-      th: "ประตูสู่ EEC การยกเว้นภาษีและอากรขึ้นกับกิจการที่มีสิทธิและบัตรส่งเสริมที่อนุมัติ ทำเลเพียงอย่างเดียวไม่ได้ยืนยันสิทธิ ธนาคารโลก CCDR 2568: จังหวัด EEC ที่ขาดแคลนน้ำมากที่สุด (897 ล้านลบ.ม. ปี 2580)",
-      zh: "EEC门户。税收与进口关税优惠取决于合格业务及获批的投资促进证书；仅凭地点不能确定资格。世银 CCDR 2025 将其列为 EEC 中水缺口最大的府（到2037年缺口8.97亿立方米）。",
+      en: "EEC gateway. Tax exemptions and import-duty support depend on eligible activities and the approved promotion certificate; location alone does not establish entitlement. Verify dry-season service at the proposed site.",
+      th: "ประตูสู่ EEC การยกเว้นภาษีและอากรขึ้นกับกิจการที่มีสิทธิและบัตรส่งเสริมที่อนุมัติ ทำเลเพียงอย่างเดียวไม่ได้ยืนยันสิทธิ ตรวจสอบบริการช่วงฤดูแล้ง ณ ที่ตั้งโครงการ",
+      zh: "EEC门户。税收与进口关税优惠取决于合格业务及获批的投资促进证书；仅凭地点不能确定资格。核实拟选场地在旱季的供水服务。",
     },
     bestFor: {
       en: "EEC-located manufacturing with smart-factory ops, 5G infrastructure that follows the EEC corridor, water-efficiency technology — the deficit is also a market.",
@@ -159,9 +159,9 @@ export const CITY_INVESTMENT_PROFILES: CityInvestmentProfile[] = [
       zh: "EEC 内的智能工厂制造业、沿 EEC 走廊的 5G 基础设施、节水技术 — 缺水本身也是市场。",
     },
     keyRisk: {
-      en: "897 MCM water deficit by 2037 is structural, not cyclical. ADB ACGF and depa fund this; commercial banks do not.",
-      th: "การขาดแคลนน้ำ 897 ล้านลบ.ม. ปี 2580 เป็นเชิงโครงสร้าง ไม่ใช่วัฏจักร ADB ACGF และ depa สนับสนุน ธนาคารพาณิชย์ไม่สนใจ",
-      zh: "到2037年缺口8.97亿立方米是结构性的，不是周期性的。ADB ACGF 和 depa 资助；商业银行不参与。",
+      en: "Ask the water operator for site capacity and an approved works schedule. Confirm ACGF eligibility with ADB and financing terms with the relevant lender.",
+      th: "ขอข้อมูลกำลังให้บริการ ณ ที่ตั้งและแผนงานที่อนุมัติจากผู้ให้บริการน้ำ ตรวจสอบเกณฑ์ ACGF กับ ADB และเงื่อนไขกับผู้ให้กู้",
+      zh: "向供水运营方索取地块供水能力和获批工程计划。向亚行核实 ACGF 资格，并向相关贷款方核实融资条件。",
     },
     comparableCase: {
       country: "Viet Nam",
@@ -176,9 +176,9 @@ export const CITY_INVESTMENT_PROFILES: CityInvestmentProfile[] = [
       },
     },
     climateNote: {
-      en: "World Bank CCDR 2025: 897 MCM deficit by 2037, the largest of the three EEC provinces. Also named as priority for upper Gulf coastal mud-beach protection.",
-      th: "ธนาคารโลก CCDR 2568: ขาดแคลน 897 ล้านลบ.ม. ปี 2580 มากที่สุดใน EEC 3 จังหวัด ระบุเป็นพื้นที่ลำดับความสำคัญสำหรับปกป้องชายฝั่งอ่าวบน",
-      zh: "世银 CCDR 2025：到2037年缺口8.97亿立方米，EEC三府中最大。也列为上 Gulf 沿海泥滩保护重点。",
+      en: "World Bank CCDR 2025, Table 3.2: projected provincial shortfall of 379 million m³ in 2037 under the average water supply scenario.",
+      th: "ธนาคารโลก CCDR 2568 ตาราง 3.2 คาดว่าจังหวัดจะขาดน้ำ 379 ล้าน ลบ.ม. ในปี 2580 ภายใต้สมมติฐานปริมาณน้ำเฉลี่ย",
+      zh: "世银 2025 年 CCDR 表 3.2：按平均供水情景，预计 2037 年全府缺水 3.79 亿立方米。",
     },
   },
   {

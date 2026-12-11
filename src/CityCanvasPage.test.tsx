@@ -27,10 +27,10 @@ describe("printable city worksheet evidence envelope", () => {
     fixtures = [city];
     const { container } = render(<CityCanvasPage cityId={city.id} locale="en" onNavigate={vi.fn()} />);
     const values = [...container.querySelectorAll('.cm-value')].map(el => el.textContent);
-    expect(values).toEqual(["฿0", "—", "฿0/m²", "฿0M"]);
+    expect(values).toEqual(["—", "฿0", "฿0/m²", "฿0M"]);
     expect(screen.getByRole("heading", { name: "Unverified seed estimates" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Legacy research claims · not independently verified" })).toBeTruthy();
-    expect(screen.getByText("FDI seed figure · measure unverified")).toBeTruthy();
+    expect(screen.getByText("Measure and period unverified")).toBeTruthy();
     expect(container.querySelector('.canvas-source-note')).toHaveTextContent("not a financing or service-readiness assessment");
   });
 });

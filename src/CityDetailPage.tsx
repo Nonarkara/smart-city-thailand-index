@@ -1,3 +1,4 @@
+import { investmentMetricDisplay, investmentMetrics } from "./investmentMetrics";
 import { useMemo } from "react";
 import researchSnapshot from "./researchSnapshot.json";
 import CityEvidenceSummary from "./CityEvidenceSummary";
@@ -147,6 +148,7 @@ type FactItem = {
   label: string;
   value: string;
   note?: string;
+  source?: string;
 };
 
 type FactGroup = {
@@ -179,12 +181,6 @@ function formatBahtCompact(value: number): string {
   return `THB ${formatNumber(value, { notation: "compact", maximumFractionDigits: 1 })}`;
 }
 
-function formatFdiMillions(value: number): string {
-  if (value >= 1000) {
-    return `THB ${formatNumber(value / 1000, { maximumFractionDigits: 1 })}B`;
-  }
-  return `THB ${formatNumber(value, { maximumFractionDigits: 0 })}M`;
-}
 
 function formatAreaKm2(value: number): string {
   return `${formatNumber(value, { maximumFractionDigits: value < 10 ? 1 : 0 })} km²`;
@@ -753,7 +749,7 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
     { label: translate(locale, { en: "Green coverage", th: "พื้นที่สีเขียว", zh: "绿地覆盖率" }), available: city.metrics.greenCoverage != null },
     { label: translate(locale, { en: "Water quality", th: "คุณภาพน้ำ", zh: "水质" }), available: city.metrics.waterQuality != null },
     { label: translate(locale, { en: "Forest cover", th: "พื้นที่ป่า", zh: "森林覆盖" }), available: city.metrics.forestCoverage != null },
-    { label: translate(locale, { en: "FDI inflow", th: "FDI", zh: "外商直接投资" }), available: city.metrics.fdiInflow != null },
+    { label: investmentMetrics.fdiInflow.label[locale], available: city.metrics.fdiInflow != null },
   ];
   const availableBasicFields = basicDataFields.filter(field => field.available);
   const missingBasicFields = basicDataFields.filter(field => !field.available);
@@ -902,18 +898,8 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
               value: formatBahtCompact(city.metrics.avgMonthlyIncome),
             }
           : null,
-        city.metrics.gppPerCapita
-          ? {
-              label: translate(locale, { en: "GPP per capita", th: "GPP ต่อหัว", zh: "人均GPP" }),
-              value: formatBahtCompact(city.metrics.gppPerCapita),
-            }
-          : null,
-        city.metrics.landPriceBaht
-          ? {
-              label: translate(locale, { en: "Land appraisal price", th: "ราคาประเมินที่ดิน", zh: "土地评估价" }),
-              value: `฿${city.metrics.landPriceBaht.toLocaleString()}/m²`,
-            }
-          : null,
+        city.metrics.gppPerCapita != null ? investmentMetricDisplay(city, "gppPerCapita", locale) : null,
+        city.metrics.landPriceBaht != null ? investmentMetricDisplay(city, "landPriceBaht", locale) : null,
         city.metrics.gppGrowthRate != null
           ? {
               label: translate(locale, { en: "Growth rate", th: "อัตราเติบโต", zh: "增长率" }),
@@ -926,12 +912,7 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
               value: formatCompactPeople(city.metrics.laborForce),
             }
           : null,
-        city.metrics.fdiInflow != null
-          ? {
-              label: translate(locale, { en: "FDI inflow", th: "FDI", zh: "外商直接投资" }),
-              value: formatFdiMillions(city.metrics.fdiInflow),
-            }
-          : null,
+        city.metrics.fdiInflow != null ? investmentMetricDisplay(city, "fdiInflow", locale) : null,
         {
           label: translate(locale, { en: "Economic DNA", th: "DNA เศรษฐกิจ", zh: "经济DNA" }),
           value: economicDNA,
@@ -1739,7 +1720,7 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
                     <span className="city-factbook-label">{item.label}</span>
                     <div className="city-factbook-value-wrap">
                       <span className="city-factbook-value">{item.value}</span>
-                      {item.note && <span className="city-factbook-note">{item.note}</span>}
+                      {item.note && <span className="city-factbook-note">{item.source ? <a href={item.source}>{item.note} ↗</a> : item.note}</span>}
                     </div>
                   </div>
                 ))}

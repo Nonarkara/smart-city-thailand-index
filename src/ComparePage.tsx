@@ -1,3 +1,4 @@
+import { investmentMetricDisplay, investmentMetricKeys } from "./investmentMetrics";
 // ---------------------------------------------------------------------------
 // ComparePage — side-by-side city basket (up to 5 cities)
 // ---------------------------------------------------------------------------
@@ -466,30 +467,14 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
                     })}
                   </p>
                   <ul className="compare-col-investment-list">
-                    <li>
-                      <span className="label">
-                        {translate(locale, { en: "Land Price", th: "ราคาประเมินที่ดิน", zh: "土地评估价" })}
-                      </span>
-                      <span className="value">
-                        {city.metrics.landPriceBaht ? `฿${city.metrics.landPriceBaht.toLocaleString()}/m²` : "—"}
-                      </span>
-                    </li>
-                    <li>
-                      <span className="label">
-                        {translate(locale, { en: "GPP per capita", th: "GPP ต่อหัว", zh: "人均 GPP" })}
-                      </span>
-                      <span className="value">
-                        {city.metrics.gppPerCapita ? `฿${city.metrics.gppPerCapita.toLocaleString()}` : "—"}
-                      </span>
-                    </li>
-                    <li>
-                      <span className="label">
-                        {translate(locale, { en: "Investment context (period unverified)", th: "ข้อมูลประกอบการลงทุน (ยังไม่ยืนยันช่วงเวลา)", zh: "投资背景（时期未核实）" })}
-                      </span>
-                      <span className="value">
-                        {city.metrics.fdiInflow ? `฿${city.metrics.fdiInflow.toLocaleString()}M` : "—"}
-                      </span>
-                    </li>
+                    {investmentMetricKeys.map(key => {
+                      const metric = investmentMetricDisplay(city, key, locale);
+                      return <li key={key}>
+                        <span className="label">{metric.label}</span>
+                        <span className="value">{metric.value}</span>
+                        {metric.note && <a className="compare-metric-source" href={metric.source}>{metric.note} ↗</a>}
+                      </li>;
+                    })}
                   </ul>
                 </div>
 

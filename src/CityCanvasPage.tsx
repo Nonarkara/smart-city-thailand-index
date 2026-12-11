@@ -1,3 +1,4 @@
+import { investmentMetricDisplay, investmentMetricKeys } from "./investmentMetrics";
 import { useMemo, useEffect } from "react";
 import { useCitySummaries } from "./cityApi";
 import { getCityName, getDistinctProvinceName, translate } from "./cityPresentation";
@@ -58,12 +59,6 @@ function CityCanvasSheet({ city, locale }: { city: SmartCity; locale: Locale }) 
           </h2>
           <div className="canvas-metrics">
             <div className="canvas-metric">
-              <span className="cm-label">{translate(locale, { en: "Provincial GPP / Capita", th: "GPP ต่อหัวระดับจังหวัด", zh: "省级人均GPP" })}</span>
-              <span className="cm-value">
-                {city.metrics.gppPerCapita != null ? `฿${city.metrics.gppPerCapita.toLocaleString(locale)}` : "—"}
-              </span>
-            </div>
-            <div className="canvas-metric">
               <span className="cm-label">{translate(locale, city.id === "phra-ram-4"
                 ? { en: "Population · legacy estimate", th: "ประชากร · ประมาณการเดิม", zh: "人口 · 旧版估计" }
                 : { en: "Population", th: "ประชากร", zh: "人口" })}</span>
@@ -71,18 +66,14 @@ function CityCanvasSheet({ city, locale }: { city: SmartCity; locale: Locale }) 
                 {city.metrics.population != null && city.metrics.population > 0 ? (city.metrics.population * 1000).toLocaleString(locale) : "—"}
               </span>
             </div>
-            <div className="canvas-metric">
-              <span className="cm-label">{translate(locale, { en: "Land Price", th: "ราคาที่ดิน", zh: "土地价格" })}</span>
-              <span className="cm-value">
-                {city.metrics.landPriceBaht != null ? `฿${city.metrics.landPriceBaht.toLocaleString(locale)}/m²` : "—"}
-              </span>
-            </div>
-            <div className="canvas-metric">
-              <span className="cm-label">{translate(locale, { en: "FDI seed figure · measure unverified", th: "ตัวเลข FDI ตั้งต้น · ยังไม่ยืนยันนิยาม", zh: "FDI初始数值 · 口径未核验" })}</span>
-              <span className="cm-value">
-                {city.metrics.fdiInflow != null ? `฿${city.metrics.fdiInflow.toLocaleString(locale)}M` : "—"}
-              </span>
-            </div>
+            {investmentMetricKeys.map(key => {
+              const metric = investmentMetricDisplay(city, key, locale);
+              return <div className="canvas-metric" key={key}>
+                <span className="cm-label">{metric.label}</span>
+                <span className="cm-value">{metric.value}</span>
+                {metric.note && <a className="cm-label" href={metric.source}>{metric.note}</a>}
+              </div>;
+            })}
           </div>
         </div>
 

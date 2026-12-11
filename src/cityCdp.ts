@@ -1,3 +1,5 @@
+import { investmentMetrics, isInvestmentMetric } from "./investmentMetrics.ts";
+import { getLandPriceNote } from "./provincialLandPriceData.ts";
 import { filterCitySummaries } from "./cityListQuery.ts";
 import { getAirQualityUrl, getBOIInvestmentUrl, getCityDataUrl, getOpenDataSearchUrl } from "./cdpData.ts";
 import { cityContexts, type CityContext } from "./cityContext.ts";
@@ -241,6 +243,9 @@ export interface CityResearchExportRow {
   observed_at: string;
   confidence: string;
   version: string;
+  metric_label?: string;
+  period_label?: string;
+  metric_scope?: string;
 }
 
 const VERSION = "2026.04-cdp-v1";
@@ -672,11 +677,10 @@ function citySpecificLesson(city: SmartCity, context?: CityContext): LocalizedTe
 }
 
 function metricLabel(metricKey: string): LocalizedText {
+  if (isInvestmentMetric(metricKey)) return investmentMetrics[metricKey].label;
   switch (metricKey) {
     case "population":
       return localized("Population", "ประชากร", "人口");
-    case "gppPerCapita":
-      return localized("GPP per capita", "GPP ต่อหัว", "人均 GPP");
     case "avgMonthlyIncome":
       return localized("Average monthly income", "รายได้เฉลี่ยต่อเดือน", "月均收入");
     case "pm25Annual":
@@ -695,14 +699,10 @@ function metricLabel(metricKey: string): LocalizedText {
       return localized("Water quality index", "ดัชนีคุณภาพน้ำ", "水质指数");
     case "forestCoverage":
       return localized("Forest coverage", "พื้นที่ป่าไม้", "森林覆盖率");
-    case "fdiInflow":
-      return localized("FDI inflow", "เงินลงทุนจากต่างประเทศ", "外资流入");
     case "industryComposition":
       return localized("Industry mix", "สัดส่วนอุตสาหกรรม", "产业结构");
     case "laborForce":
       return localized("Labor force", "กำลังแรงงาน", "劳动力");
-    case "landPriceBaht":
-      return localized("Land appraisal price", "ราคาประเมินที่ดิน", "土地评估价");
     default:
       return localized(metricKey, metricKey, metricKey);
   }
@@ -793,13 +793,13 @@ function buildMetricObservations(city: SmartCity): CityMetricObservation[] {
           : null,
         metricValueText: typeof value === "string" ? value : formatted.text,
         unit: formatted.unit || null,
-        periodLabel: "Curated seed; original observation period not independently verified",
+        periodLabel: isInvestmentMetric(metricKey) ? investmentMetrics[metricKey].period : "Curated seed; original observation period not independently verified",
         sourceId,
         sourceName: source.name,
-        sourceUrl: source.url,
+        sourceUrl: isInvestmentMetric(metricKey) ? investmentMetrics[metricKey].source : source.url,
         observedAt,
         confidence: city.dataConfidence === "high" ? 0.9 : city.dataConfidence === "medium" ? 0.75 : 0.6,
-        methodNote: metricMethod(metricKey),
+        methodNote: metricKey === "landPriceBaht" ? getLandPriceNote(city.province, "en") : metricMethod(metricKey),
         verifiedAt: DEFAULT_VERIFIED_AT,
         version: VERSION,
       };
@@ -1593,6 +1593,11 @@ function buildExportRows(
     observed_at: item.observedAt,
     confidence: String(item.confidence),
     version: item.version,
+    metric_label: isInvestmentMetric(item.metricKey) ? item.label.en : undefined,
+    period_label: isInvestmentMetric(item.metricKey) ? item.periodLabel : undefined,
+    metric_scope: item.metricKey === "gppPerCapita" ? "provincial output per resident"
+      : item.metricKey === "landPriceBaht" ? getLandPriceNote(city.province, "en")
+      : item.metricKey === "fdiInflow" ? "unverified scope and measure" : undefined,
   }));
 
   const contextRows = contextNotes.map(note => ({
@@ -1842,6 +1847,9 @@ export function getCityFactsCsv(cityId?: string): string {
     confidence_basis: BASELINE_PROVENANCE.confidenceBasis,
     date_basis: BASELINE_PROVENANCE.dateBasis,
     geographic_scope: BASELINE_PROVENANCE.geographicScope,
+    metric_label: row.metric_label ?? "",
+    period_label: row.period_label ?? "",
+    metric_scope: row.metric_scope ?? "",
   })));
 }
 

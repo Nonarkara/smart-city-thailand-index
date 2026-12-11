@@ -16,7 +16,13 @@ describe("research claims stay inside their evidence", () => {
       const detail = getCityDetail(city.id)!;
       for (const row of detail.metricBlocks.flatMap(block => block.observations)) {
         expect(row.provenance.dateBasis).toBe("editorial_defaults_not_observation_or_verification");
-        expect(row.periodLabel).toMatch(/original observation period.*not.*verified/);
+        if (row.metricKey === "landPriceBaht") {
+          expect(row.periodLabel).toBe("Treasury appraisal cycle 2023–2026; curated locality reference");
+        } else if (row.metricKey === "fdiInflow") {
+          expect(row.periodLabel).toBe("Curated seed; original measure and observation period unverified");
+        } else {
+          expect(row.periodLabel).toMatch(/original observation period.*not.*verified/);
+        }
         expect(row.periodLabel).not.toMatch(/^2025 (baseline|annual average)$/);
         if (row.metricKey === "fdiInflow") expect(row.methodNote).toContain("not proof of disbursed FDI");
       }

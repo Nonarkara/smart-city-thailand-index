@@ -15075,3 +15075,14 @@ html[lang="th"] .dashboard-home .home-city-guide .cinematic-hero-title {
 html[lang="th"] .investment-fit-note {
   line-height: 1.6;
 }
+
+.compare-col-investment-list .compare-metric-source {
+  grid-column: 1 / -1;
+  flex-basis: 100%;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  color: var(--2);
+}
+.compare-col-investment-list li:has(.compare-metric-source) {
+  flex-wrap: wrap;
+}

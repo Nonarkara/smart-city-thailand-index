@@ -69,9 +69,9 @@ export default function InvestCityLens({ locale, onNavigate }: Props) {
         </p>
         <p className="asean-toolkit-body">
           {t(locale, {
-            en: "The Toolkit is the official ASEAN-wide resource. FIRST recommends financing instruments based on your project type, stage, and green outcomes. The Thai case study in the Toolkit is a wind-farm GSSS Bond — the same instrument Phuket can use for coastal climate infrastructure.",
-            th: "Toolkit เป็นทรัพยากรอย่างเป็นทางการของอาเซียน FIRST แนะนำเครื่องมือการเงินตามประเภทโครงการ ขั้นตอน และผลลัพธ์ด้านสีเขียว เคสไทยใน Toolkit คือ GSSS Bond กังหันลม — เครื่องมือเดียวกันที่ภูเก็ตใช้ได้กับโครงสร้างพื้นฐานชายฝั่งทนภูมิอากาศ",
-            zh: "该工具包是东盟范围内的官方资源。FIRST 根据您的项目类型、阶段和绿色成果推荐融资工具。工具包中的泰国案例是风电 GSSS 债券 — Phuket 可用于海岸气候基础设施的同一工具。",
+            en: "The Toolkit is the official ASEAN-wide resource. FIRST recommends financing instruments based on your project type, stage, and green outcomes. The Thai case study in the Toolkit is a wind-farm GSSS Bond — a precedent to study when assessing eligibility and issuer capacity for a Phuket coastal project.",
+            th: "Toolkit เป็นทรัพยากรอย่างเป็นทางการของอาเซียน FIRST แนะนำเครื่องมือการเงินตามประเภทโครงการ ขั้นตอน และผลลัพธ์ด้านสีเขียว เคสไทยใน Toolkit คือ GSSS Bond กังหันลม — ตัวอย่างสำหรับศึกษาหลักเกณฑ์และความพร้อมของผู้ออกตราสารในโครงการชายฝั่งภูเก็ต",
+            zh: "该工具包是东盟范围内的官方资源。FIRST 根据您的项目类型、阶段和绿色成果推荐融资工具。工具包中的泰国案例是风电 GSSS 债券 — 可用于研究普吉沿海项目的资格与发行能力。",
           })}
         </p>
         <div className="asean-toolkit-actions">
@@ -99,7 +99,7 @@ export default function InvestCityLens({ locale, onNavigate }: Props) {
               <th>{t(locale, { en: "Province", th: "จังหวัด", zh: "府" })}</th>
               <th>{t(locale, { en: "BOI Zone", th: "เขต BOI", zh: "BOI 区" })}</th>
               <th>{t(locale, { en: "ASCN", th: "ASCN", zh: "ASCN" })}</th>
-              <th>{t(locale, { en: "Best Vehicle", th: "เครื่องมือที่ดีที่สุด", zh: "最佳工具" })}</th>
+              <th>{t(locale, { en: "Instrument to check", th: "เครื่องมือที่ควรตรวจสอบ", zh: "待核实的融资工具" })}</th>
               <th>{t(locale, { en: "Key Risk", th: "ความเสี่ยงหลัก", zh: "主要风险" })}</th>
             </tr>
           </thead>
@@ -121,7 +121,7 @@ export default function InvestCityLens({ locale, onNavigate }: Props) {
                       : <span className="tag-noneec">non-EEC</span>}
                   </td>
                   <td className="cell-ascn" data-label="ASCN">{p.ascnMember ? "✓" : "—"}</td>
-                  <td className="cell-tool" data-label={t(locale, { en: "Best vehicle", th: "เครื่องมือที่ดีที่สุด", zh: "最佳工具" })}>{toolName(locale, p.primaryTool)}</td>
+                  <td className="cell-tool" data-label={t(locale, { en: "Instrument to check", th: "เครื่องมือที่ควรตรวจสอบ", zh: "待核实的融资工具" })}>{toolName(locale, p.primaryTool)}</td>
                   <td className="cell-risk" data-label={t(locale, { en: "Key risk", th: "ความเสี่ยงหลัก", zh: "主要风险" })}>{t(locale, p.keyRisk)}</td>
                 </tr>
               );
@@ -187,7 +187,7 @@ export default function InvestCityLens({ locale, onNavigate }: Props) {
               {p.climateNote && (
                 <div className="city-lens-climate">
                   <span className="city-lens-kicker">{t(locale, { en: "CLIMATE", th: "ภูมิอากาศ", zh: "气候" })}</span>
-                  <p>{t(locale, p.climateNote)}</p>
+                  <p>{t(locale, p.climateNote)} {p.cityId === "chachoengsao" && <a href="https://documents1.worldbank.org/curated/en/099063025043513963/pdf/P507208-2e39fbbd-4d16-4660-a7eb-9c99c88864f0.pdf#page=31">CCDR ↗</a>}</p>
                 </div>
               )}
               <footer className="city-lens-case">
