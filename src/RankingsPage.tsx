@@ -171,9 +171,9 @@ function LensRadar({ lens, locale }: { lens: PresetLens; locale: Locale }) {
       ly: CY + Math.sin(angle) * (R + 10),
     };
   });
-  const outer = PILLAR_ORDER.map((_, i) => {
+  const ring = (radius: number) => PILLAR_ORDER.map((_, i) => {
     const angle = -Math.PI / 2 + (i / n) * Math.PI * 2;
-    return `${CX + Math.cos(angle) * R},${CY + Math.sin(angle) * R}`;
+    return `${CX + Math.cos(angle) * radius},${CY + Math.sin(angle) * radius}`;
   }).join(" ");
   const poly = points.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
 
@@ -186,8 +186,8 @@ function LensRadar({ lens, locale }: { lens: PresetLens; locale: Locale }) {
       role="img"
       aria-label={translate(locale, lens.label)}
     >
-      <polygon className="lens-radar-grid" points={outer} />
-      <polygon className="lens-radar-grid-inner" points={outer} style={{ transform: `scale(0.5) translate(${CX}px, ${CY}px)`, transformOrigin: `${CX}px ${CY}px` }} />
+      <polygon className="lens-radar-grid" points={ring(R)} />
+      <polygon className="lens-radar-grid-inner" points={ring(R / 2)} />
       <polygon className="lens-radar-shape" points={poly} />
       {points.map(p => (
         <circle key={p.pillar} cx={p.x} cy={p.y} r={2} fill={PILLAR_COLORS[p.pillar]} />

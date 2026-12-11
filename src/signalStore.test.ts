@@ -1,5 +1,8 @@
 import { loadSignalSnapshot, submitSignal, summarizeSignals, type SmartCitySignal } from "./signalStore";
 
+// Unit tests exercise fallbacks without writing test signals to a configured backend.
+vi.mock("./supabaseClient", () => ({ supabase: null, hasSupabaseCredentials: false }));
+
 describe("signalStore", () => {
   afterEach(() => {
     vi.restoreAllMocks();

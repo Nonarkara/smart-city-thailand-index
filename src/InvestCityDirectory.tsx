@@ -51,6 +51,8 @@ export default function InvestCityDirectory({ locale, onNavigate }: Props) {
   const [query, setQuery] = useState(saved?.query ?? "");
   const [page, setPage] = useState(saved?.page ?? 0);
   const resultsRef = useRef<HTMLHeadingElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const selectedListRef = useRef<HTMLUListElement>(null);
 
   useLayoutEffect(() => {
     if (!saved) return;
@@ -81,6 +83,11 @@ export default function InvestCityDirectory({ locale, onNavigate }: Props) {
     next.forEach(cityId => url.searchParams.append("city", cityId));
     window.history.replaceState(window.history.state, "", url);
     setSelectedIds(next);
+  };
+
+  const removeSelected = (id: string) => {
+    toggleCity(id);
+    requestAnimationFrame(() => (selectedListRef.current?.querySelector("button") ?? searchRef.current)?.focus());
   };
 
   const compareLink = shortlistPath(selectedIds, isWaterPair(selectedIds), locale);
@@ -153,7 +160,7 @@ export default function InvestCityDirectory({ locale, onNavigate }: Props) {
       <div className="investment-atlas-controls" role="group" aria-label={translate(locale, controlsLabel)} style={{ display: "flex", flexWrap: "wrap", gap: ".5rem .75rem", alignItems: "end", marginBlock: "1rem" }}>
         <label style={{ flex: "1 1 16rem", display: "grid", gap: ".25rem" }}>
           {translate(locale, { en: "Search city or province", th: "ค้นหาเมืองหรือจังหวัด", zh: "搜索城市或府" })}
-          <input type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(0); }} style={{ minHeight: "44px", width: "100%", padding: "0 .5rem", font: "400 var(--text-body) var(--font)", border: "1px solid var(--4)", background: "var(--paper)", color: "var(--ink)" }} />
+          <input ref={searchRef} type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(0); }} style={{ minHeight: "44px", width: "100%", padding: "0 .5rem", font: "400 var(--text-body) var(--font)", border: "1px solid var(--4)", background: "var(--paper)", color: "var(--ink)" }} />
         </label>
         <label style={{ display: "grid", gap: ".25rem" }}>
           {translate(locale, { en: "Tier", th: "ระดับ", zh: "层级" })}
@@ -179,11 +186,11 @@ export default function InvestCityDirectory({ locale, onNavigate }: Props) {
           {translate(locale, { en: "Compare selected cities", th: "เปรียบเทียบเมืองที่เลือก", zh: "对比所选城市" })} ({selectedIds.length}) →
         </a>}
         {selectedIds.length === 1 && <span role="status">{translate(locale, { en: "Choose one more city", th: "เลือกอีกหนึ่งเมือง", zh: "再选一座城市" })}</span>}
-        <ul className="invest-selected" aria-label={translate(locale, { en: "Selected cities", th: "เมืองที่เลือก", zh: "已选城市" })}>
+        <ul ref={selectedListRef} className="invest-selected" aria-label={translate(locale, { en: "Selected cities", th: "เมืองที่เลือก", zh: "已选城市" })}>
           {selectedIds.map(id => {
             const city = allCities.find(record => record.id === id)!;
             const name = getCityName(city, locale);
-            return <li key={id}><button type="button" className="filter-chip" onClick={() => toggleCity(id)}
+            return <li key={id}><button type="button" className="filter-chip" onClick={() => removeSelected(id)}
               aria-label={translate(locale, { en: `Remove ${name}`, th: `นำ ${name} ออก`, zh: `移除 ${name}` })}>{name} ×</button></li>;
           })}
         </ul>

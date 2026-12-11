@@ -185,8 +185,16 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
   const [regionFilter, setRegionFilter] = useState<RegionFilter>("all");
   const addCityRef = useRef<HTMLButtonElement>(null);
   const basketTitleRef = useRef<HTMLHeadingElement>(null);
-  const focusBasketAction = () => requestAnimationFrame(() =>
-    (addCityRef.current ?? basketTitleRef.current)?.focus({ preventScroll: true }));
+  const focusBasketAction = () => requestAnimationFrame(() => {
+    const target = addCityRef.current ?? basketTitleRef.current;
+    if (!target) return;
+    const box = target.getBoundingClientRect();
+    const chromeBottom = document.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0;
+    if (box.top < chromeBottom || box.bottom > window.innerHeight) {
+      target.scrollIntoView({ block: "center", behavior: "instant" });
+    }
+    target.focus({ preventScroll: true });
+  });
   const closePicker = () => {
     setIsAdding(false);
     focusBasketAction();

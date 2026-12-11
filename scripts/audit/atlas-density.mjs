@@ -34,8 +34,15 @@ try {
       await page.evaluate(value => localStorage.setItem('smart-city-thailand-locale', value), locale);
       await page.reload();
       const title = page.getByRole('heading', { name: labels[locale].title, exact: true });
-      await title.scrollIntoViewIfNeeded();
+      await title.waitFor();
       await page.evaluate(() => document.fonts.ready);
+      if (width === 390 || width === 1440) {
+        const search = await page.getByRole('searchbox', { name: labels[locale].search }).boundingBox();
+        const select = await page.locator('.atlas-compare-toggle').first().boundingBox();
+        assert.ok(search.y > 0 && search.y + search.height < height, `${locale}/${width}: search is below the first screen`);
+        assert.ok(select.y > 0 && select.y + select.height < height, `${locale}/${width}: first selection is below the first screen`);
+      }
+      await title.scrollIntoViewIfNeeded();
       await title.evaluate(element => window.scrollBy(0, element.closest('section').getBoundingClientRect().top - 64));
       const geometry = await title.evaluate(element => {
         const section = element.closest('section'), rect = section.getBoundingClientRect();
@@ -130,7 +137,13 @@ try {
     return grid.children.length;
   }, expectedIds.length);
   assert.throws(() => assertPageSize(oversizedCount), /unpaginated Atlas/, 'guard accepted restoration of the unpaginated directory');
-  await page.getByRole('link', { name: /Water services brief/ }).click();
+  await page.getByRole('combobox', { name: 'Region' }).selectOption('south');
+  await page.getByRole('combobox', { name: 'Sort cities' }).selectOption('name');
+  for (const city of ['phuket', 'nakhon-si-thammarat']) {
+    await search.fill(city);
+    await page.locator(`.investment-atlas-results [data-atlas-city-id="${city}"] .atlas-compare-toggle`).click();
+  }
+  await page.getByRole('link', { name: /Compare selected cities/ }).click();
   const headers = page.locator('.investor-water-table th');
   const next = page.locator('.investor-water-next').first();
   await next.waitFor();
@@ -140,6 +153,83 @@ try {
   await page.reload();
   await next.waitFor();
   assert.deepEqual(await headers.allTextContents(), ['Phuket', 'Nakhon Si Thammarat']);
+  await page.goBack();
+  await search.waitFor();
+  assert.equal(await search.inputValue(), 'nakhon-si-thammarat');
+  assert.equal(await page.getByRole('combobox', { name: 'Region' }).inputValue(), 'south');
+  assert.equal(await page.getByRole('combobox', { name: 'Sort cities' }).inputValue(), 'name');
+  await page.locator('.investment-atlas-results [data-atlas-city-id="nakhon-si-thammarat"] .atlas-row-open').click();
+  await page.waitForURL('**/city/nakhon-si-thammarat');
+  await page.goBack();
+  await search.waitFor();
+  assert.equal(await search.inputValue(), 'nakhon-si-thammarat');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'invest-dossier-nakhon-si-thammarat');
+  await page.getByRole('button', { name: 'Remove Phuket Smart City', exact: true }).click();
+  assert.equal(new URL(page.url()).searchParams.getAll('city').length, 1);
+  await page.waitForFunction(() => document.activeElement.matches('.invest-selected button'));
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.activeElement.matches('#investment-directory input'));
+
+  const shared = '/compare/?basket=1&city=nakhon-si-thammarat&city=phuket&topic=water-services&lang=th';
+  const recipient = await browser.newPage();
+  await recipient.goto(origin + shared);
+  await recipient.locator('.investor-water-table th').first().waitFor();
+  assert.deepEqual(await recipient.locator('.investor-water-table th').allTextContents(), ['นครศรีธรรมราช', 'ภูเก็ต']);
+  assert.equal(await recipient.locator('html').getAttribute('lang'), 'th');
+  await recipient.close();
+
+  const checkRadar = async radar => {
+    await radar.waitFor();
+    const measure = () => radar.evaluate(svg => {
+      const outer = svg.querySelector('.lens-radar-grid');
+      const inner = svg.querySelector('.lens-radar-grid-inner');
+      const points = polygon => Array.from(polygon.points, point => point.matrixTransform(polygon.getScreenCTM()));
+      const full = points(outer), half = points(inner);
+      const x = full.reduce((sum, p) => sum + p.x, 0) / full.length;
+      const y = full.reduce((sum, p) => sum + p.y, 0) / full.length;
+      return Math.max(...half.map((p, i) => Math.hypot(p.x - (x + full[i].x) / 2, p.y - (y + full[i].y) / 2)));
+    });
+    assert.ok(await measure() < 1, 'half-radius radar ring moved away from chart centre');
+    await radar.evaluate(svg => {
+      const inner = svg.querySelector('.lens-radar-grid-inner');
+      inner.setAttribute('points', svg.querySelector('.lens-radar-grid').getAttribute('points'));
+      const viewBox = svg.viewBox.baseVal;
+      inner.style.transformOrigin = `${viewBox.width / 2}px ${viewBox.height / 2}px`;
+      inner.style.transform = `scale(0.5) translate(${viewBox.width / 2}px, ${viewBox.height / 2}px)`;
+    });
+    assert.ok(await measure() >= 1, 'radar guard accepted a displaced ring');
+  };
+  await page.goto(origin + shared.replace('lang=th', 'lang=en') + '&view=full');
+  await checkRadar(page.locator('.compare-radar').first());
+  const add = page.getByRole('button', { name: /Add city/ });
+  const addBox = await add.boundingBox();
+  assert.ok(addBox.x >= 0 && addBox.x + addBox.width <= 390, 'Add city slips past the phone viewport');
+  await add.press('Enter');
+  await page.locator('.compare-search').press('Escape');
+  await page.waitForFunction(() => document.activeElement.matches('.compare-chip-add'));
+  await page.goto(origin + '/rankings');
+  await page.locator('.lens-method-details summary').click();
+  await checkRadar(page.locator('.lens-radar').first());
+
+  // A locally intercepted hostname exercises the production fetch path.
+  const faults = await browser.newPage();
+  const probeOrigin = 'https://sciti-release-fixture.test';
+  let broken = true;
+  await faults.route(probeOrigin + '/**', async route => {
+    const url = new URL(route.request().url());
+    if (url.pathname === '/api/cities' || url.pathname === '/api-static/cities.json') {
+      return route.fulfill({ json: { success: true, data: broken ? cities.filter(city => city.id === 'phuket') : cities } });
+    }
+    const response = await route.fetch({ url: origin + url.pathname + url.search });
+    return route.fulfill({ response });
+  });
+  await faults.goto(probeOrigin + shared.replace('lang=th', 'lang=en'));
+  await faults.getByText(/Showing saved research baseline/).waitFor();
+  assert.deepEqual(await faults.locator('.investor-water-table th').allTextContents(), ['Nakhon Si Thammarat', 'Phuket']);
+  broken = false;
+  await faults.evaluate(() => window.dispatchEvent(new Event('online')));
+  await faults.getByText(/Showing saved research baseline/).waitFor({ state: 'hidden' });
+  await faults.close();
   await writeFile(`${output}/geometry.json`, JSON.stringify(results, null, 2));
   console.log(`Atlas verified: ${expectedIds.length} unique source cities reachable; last-city search/story/dossier, filter/sort reset, empty recovery and optional featured reading passed. Unpaginated mutation rejected.`);
 } finally { await browser?.close(); await server?.close(); }
