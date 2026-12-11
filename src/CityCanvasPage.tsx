@@ -1,4 +1,4 @@
-import { investmentMetricDisplay, investmentMetricKeys } from "./investmentMetrics";
+import { investmentMetricDisplay, investmentMetricKeys, investmentMetrics } from "./investmentMetrics";
 import { useMemo, useEffect } from "react";
 import { useCitySummaries } from "./cityApi";
 import { getCityName, getDistinctProvinceName, translate } from "./cityPresentation";
@@ -69,9 +69,11 @@ function CityCanvasSheet({ city, locale }: { city: SmartCity; locale: Locale }) 
             {investmentMetricKeys.map(key => {
               const metric = investmentMetricDisplay(city, key, locale);
               return <div className="canvas-metric" key={key}>
-                <span className="cm-label">{metric.label}</span>
+                <span className="cm-label">
+                  {metric.label}
+                  {metric.note && <a className="cm-source" href={metric.source}>{investmentMetrics[key].note[locale]}</a>}
+                </span>
                 <span className="cm-value">{metric.value}</span>
-                {metric.note && <a className="cm-label" href={metric.source}>{metric.note}</a>}
               </div>;
             })}
           </div>

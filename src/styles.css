@@ -11858,8 +11858,15 @@ body.canvas-print-mode {
 .canvas-metric {
   display: flex;
   justify-content: space-between;
+  gap: 8px;
   border-bottom: 1px solid #ccc;
   padding-bottom: 1mm;
+}
+
+.canvas-metric .cm-source {
+  display: block;
+  font: 400 var(--text-micro)/1.4 var(--font);
+  text-decoration: underline;
 }
 
 .canvas-metric .cm-label {
@@ -11971,6 +11978,7 @@ body.canvas-print-mode {
 
   .canvas-grid { gap: 4mm; }
   .canvas-box { padding: 4mm; }
+  .canvas-metrics { gap: 1.5mm; }
 
   .canvas-footer {
     break-inside: avoid;
