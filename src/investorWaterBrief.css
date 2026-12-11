@@ -3,6 +3,7 @@
 .investor-water-header h1 { margin: 0 0 8px; font-size: var(--text-display); line-height: 1.2; }
 .investor-water-actions { display: flex; flex-wrap: wrap; gap: 4px; }
 .investor-water-actions button { min-block-size: 32px; }
+.compare-share button { min-block-size: 44px; }
 .investor-water-actions button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
 .investor-water-copy-status:empty, .investor-water-return { display: none; }
 .investor-water-copy-field { inline-size: min(100%, 32rem); }

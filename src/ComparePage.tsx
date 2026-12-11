@@ -252,7 +252,7 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
       </p>
       {showWater ? <h2 className="compare-title">{heading}</h2> : <h1 className="compare-title">{heading}</h1>}
       <p className="compare-subtitle">{subhead}</p>
-      {!showWater && selectedIds.length > 0 && <div className="investor-water-actions">
+      {!showWater && selectedIds.length > 0 && <div className="investor-water-actions compare-share">
         <CopyCompareLink key={shareUrl} locale={locale} url={shareUrl} />
       </div>}
 
