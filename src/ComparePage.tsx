@@ -231,12 +231,6 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
     th: "เปรียบเทียบเมืองเคียงข้างกัน",
     zh: "并排比较城市",
   });
-  const subhead = translate(locale, {
-    en: "Build a basket of up to five Thai cities. Hero photo, composite score, seven-pillar radar, and tier — all aligned for a fair read.",
-    th: "เลือกเมืองได้สูงสุดห้าเมืองเพื่อเปรียบเทียบ ภาพหลัก คะแนนรวม เรดาร์เจ็ดเสาหลัก และระดับชั้น จัดเรียงให้อ่านเทียบได้ตรงไปตรงมา",
-    zh: "最多选入五座泰国城市：主图、综合分、七维雷达图与层级一字排开，便于公平对比。",
-  });
-
   return <>
     {!showWater && guide}
     <section className="page-hero section compare-page">
@@ -247,28 +241,32 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
       })} · {SCITI_DATA_CUTOFF_ISO.slice(0, 10)}</p>}
       {showWater && <InvestorWaterBrief locale={locale} ids={selectedIds} focus={focus} onFocus={() => selectCities(selectedIds, focus)} />}
       <div className="compare-dashboard" id="compare-dashboard" hidden={showWater && focus}>
-      <p className="eyebrow">
-        {translate(locale, { en: "Side by side", th: "เทียบเคียง", zh: "并排对比" })}
-      </p>
       {showWater ? <h2 className="compare-title">{heading}</h2> : <h1 className="compare-title">{heading}</h1>}
-      <p className="compare-subtitle">{subhead}</p>
-      {!showWater && selectedIds.length > 0 && <div className="investor-water-actions compare-share">
-        <CopyCompareLink key={shareUrl} locale={locale} url={shareUrl} />
-      </div>}
-
 
       {/* ─── Basket chips ─── */}
       <div className="compare-basket">
-        <h3 className="compare-basket-title" ref={basketTitleRef} tabIndex={-1}>
-          {translate(locale, {
-            en: "Your compare basket",
-            th: "ตะกร้าเปรียบเทียบ",
-            zh: "你的对比篮",
-          })}
-          <span className="compare-basket-count">
-            {selectedCities.length}/{MAX_BASKET}
-          </span>
-        </h3>
+        <div className="compare-basket-heading">
+          <h3 className="compare-basket-title" ref={basketTitleRef} tabIndex={-1}>
+            {translate(locale, {
+              en: "Selected cities",
+              th: "เมืองที่เลือก",
+              zh: "已选城市",
+            })}
+            <span className="compare-basket-count">
+              {selectedCities.length}/{MAX_BASKET}
+            </span>
+          </h3>
+          {selectedIds.length < MAX_BASKET && !isAdding && (
+            <button
+              type="button"
+              ref={addCityRef}
+              className="compare-chip-add"
+              onClick={() => setIsAdding(true)}
+            >
+              + {translate(locale, { en: "Add city", th: "เพิ่มเมือง", zh: "添加城市" })}
+            </button>
+          )}
+        </div>
         <div className="compare-basket-chips">
           {selectedCities.map(city => (
             <div key={city.id} className={city.assessmentStatus === "unassessed" ? "compare-chip" : `compare-chip tier-${city.tier}`}>
@@ -290,16 +288,7 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
               </button>
             </div>
           ))}
-          {selectedIds.length < MAX_BASKET && !isAdding && (
-            <button
-              type="button"
-              ref={addCityRef}
-              className="compare-chip-add"
-              onClick={() => setIsAdding(true)}
-            >
-              + {translate(locale, { en: "Add city", th: "เพิ่มเมือง", zh: "添加城市" })}
-            </button>
-          )}
+
         </div>
 
         {isAdding && (
@@ -378,6 +367,9 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
         )}
       </div>
 
+      {!showWater && selectedIds.length > 0 && <div className="investor-water-actions compare-share">
+        <CopyCompareLink key={shareUrl} locale={locale} url={shareUrl} />
+      </div>}
       {/* ─── Compare grid ─── */}
       {selectedCities.length === 0 ? (
         <div className="compare-empty">

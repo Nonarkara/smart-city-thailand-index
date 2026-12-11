@@ -9860,14 +9860,6 @@ h2, h3, .home-section-title { font-family: var(--font); }
   letter-spacing: -0.02em;
   color: var(--ink);
 }
-.compare-subtitle {
-  margin: 0 0 1.25rem;
-  color: var(--2);
-  font-size: var(--text-body);
-  line-height: 1.55;
-  max-width: 56ch;
-}
-
 /* Basket --------------------------------------------------------------- */
 .compare-basket {
   margin: 1.25rem 0 1.5rem;
@@ -9875,8 +9867,16 @@ h2, h3, .home-section-title { font-family: var(--font); }
   border: 1px solid var(--hairline, var(--4));
   background: var(--surface, transparent);
 }
+.compare-basket-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 8px;
+}
 .compare-basket-title {
-  margin: 0 0 0.75rem;
+  margin: 0;
   font-size: var(--text-micro);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -9900,9 +9900,6 @@ h2, h3, .home-section-title { font-family: var(--font); }
   .compare-basket {
     margin: 0.75rem 0 1rem;
     padding: 0.6rem 0.75rem;
-  }
-  .compare-subtitle {
-    margin-bottom: 0.6rem;
   }
   .compare-chip {
     max-inline-size: 100%;
