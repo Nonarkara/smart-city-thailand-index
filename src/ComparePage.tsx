@@ -1,3 +1,4 @@
+import CopyCompareLink from "./CopyCompareLink";
 import { investmentMetricDisplay, investmentMetricKeys } from "./investmentMetrics";
 // ---------------------------------------------------------------------------
 // ComparePage — side-by-side city basket (up to 5 cities)
@@ -7,7 +8,7 @@ import { investmentMetricDisplay, investmentMetricKeys } from "./investmentMetri
 // uses horizontal scroll-snap one-column-per-city.
 // ---------------------------------------------------------------------------
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useCitySummaries } from "./cityApi";
 import {
   getCityName,
@@ -29,10 +30,11 @@ import {
   type ScoringPillar,
   type SmartCity,
 } from "./types";
+import { toAppPath } from "./routing";
 import { REGION_LABELS, REGIONS_ORDERED, type Region } from "./regions";
 
 import InvestorWaterBrief from "./InvestorWaterBrief";
-import { isWaterPair, MAX_SHORTLIST_CITIES, readShortlist, shortlistParams, WATER_TOPIC } from "./investorShortlist";
+import { isWaterPair, MAX_SHORTLIST_CITIES, readShortlist, shortlistParams, shortlistPath, WATER_TOPIC } from "./investorShortlist";
 
 interface Props {
   locale: Locale;
@@ -97,9 +99,9 @@ function CityRadar({ city, locale }: { city: SmartCity; locale: Locale }) {
       ly: CY + Math.sin(angle) * RING,
     };
   });
-  const outer = SCORING_PILLARS.map((_, i) => {
+  const ring = (radius: number) => SCORING_PILLARS.map((_, i) => {
     const angle = -Math.PI / 2 + (i / n) * Math.PI * 2;
-    return `${CX + Math.cos(angle) * R},${CY + Math.sin(angle) * R}`;
+    return `${CX + Math.cos(angle) * radius},${CY + Math.sin(angle) * radius}`;
   }).join(" ");
   const poly = points.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
 
@@ -112,15 +114,8 @@ function CityRadar({ city, locale }: { city: SmartCity; locale: Locale }) {
       role="img"
       aria-label={getCityName(city, locale)}
     >
-      <polygon className="lens-radar-grid" points={outer} />
-      <polygon
-        className="lens-radar-grid-inner"
-        points={outer}
-        style={{
-          transform: `scale(0.5) translate(${CX}px, ${CY}px)`,
-          transformOrigin: `${CX}px ${CY}px`,
-        }}
-      />
+      <polygon className="lens-radar-grid" points={ring(R)} />
+      <polygon className="lens-radar-grid-inner" points={ring(R / 2)} />
       <polygon className="lens-radar-shape" points={poly} />
       {points.map(p => (
         <circle
@@ -165,12 +160,13 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
   );
   const validIds = useMemo(() => new Set(allCities.map(city => city.id)), [allCities]);
   const [selection, setSelection] = useState(() => window.location.search);
-  const [focus, setFocus] = useState(true);
   const params = new URLSearchParams(selection);
+  const focus = params.get("view") !== "full";
   const waterTopic = params.get("topic") === WATER_TOPIC;
   const selectedIds = params.has("city") || params.has("basket") || waterTopic
     ? readShortlist(params, validIds) : initialIds;
   const showWater = waterTopic && isWaterPair(selectedIds);
+  const shareUrl = new URL(toAppPath(shortlistPath(selectedIds, showWater, locale, !focus)), window.location.origin).href;
 
   useEffect(() => {
     const sync = () => setSelection(window.location.search);
@@ -178,15 +174,23 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
     return () => window.removeEventListener("popstate", sync);
   }, []);
 
-  const selectCities = (ids: string[]) => {
+  const selectCities = (ids: string[], showFull = !focus) => {
     const url = new URL(window.location.href);
-    url.search = shortlistParams(ids, waterTopic).toString();
+    url.search = shortlistParams(ids, waterTopic, locale, showFull).toString();
     window.history.replaceState(window.history.state, "", url);
     setSelection(url.search);
   };
   const [isAdding, setIsAdding] = useState(false);
   const [search, setSearch] = useState("");
   const [regionFilter, setRegionFilter] = useState<RegionFilter>("all");
+  const addCityRef = useRef<HTMLButtonElement>(null);
+  const basketTitleRef = useRef<HTMLHeadingElement>(null);
+  const focusBasketAction = () => requestAnimationFrame(() =>
+    (addCityRef.current ?? basketTitleRef.current)?.focus({ preventScroll: true }));
+  const closePicker = () => {
+    setIsAdding(false);
+    focusBasketAction();
+  };
 
   const selectedCities = selectedIds
     .map(id => allCities.find(c => c.id === id))
@@ -194,13 +198,14 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
 
   const handleRemove = (id: string) => {
     selectCities(selectedIds.filter(pid => pid !== id));
+    focusBasketAction();
   };
 
   const handleAdd = (id: string) => {
     if (selectedIds.includes(id)) return;
     if (selectedIds.length >= MAX_BASKET) return;
     selectCities([...selectedIds, id]);
-    setIsAdding(false);
+    closePicker();
     setSearch("");
   };
 
@@ -232,18 +237,21 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
         th: "กำลังแสดงข้อมูลฐานวิจัยที่บันทึกไว้",
         zh: "正在显示已保存的研究基线",
       })} · {SCITI_DATA_CUTOFF_ISO.slice(0, 10)}</p>}
-      {showWater && <InvestorWaterBrief locale={locale} ids={selectedIds} focus={focus} onFocus={() => setFocus(!focus)} />}
+      {showWater && <InvestorWaterBrief locale={locale} ids={selectedIds} focus={focus} onFocus={() => selectCities(selectedIds, focus)} />}
       <div className="compare-dashboard" id="compare-dashboard" hidden={showWater && focus}>
       <p className="eyebrow">
         {translate(locale, { en: "Side by side", th: "เทียบเคียง", zh: "并排对比" })}
       </p>
       {showWater ? <h2 className="compare-title">{heading}</h2> : <h1 className="compare-title">{heading}</h1>}
       <p className="compare-subtitle">{subhead}</p>
+      {!showWater && selectedIds.length > 0 && <div className="investor-water-actions">
+        <CopyCompareLink key={shareUrl} locale={locale} url={shareUrl} />
+      </div>}
 
 
       {/* ─── Basket chips ─── */}
       <div className="compare-basket">
-        <h3 className="compare-basket-title">
+        <h3 className="compare-basket-title" ref={basketTitleRef} tabIndex={-1}>
           {translate(locale, {
             en: "Your compare basket",
             th: "ตะกร้าเปรียบเทียบ",
@@ -277,6 +285,7 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
           {selectedIds.length < MAX_BASKET && !isAdding && (
             <button
               type="button"
+              ref={addCityRef}
               className="compare-chip-add"
               onClick={() => setIsAdding(true)}
             >
@@ -286,7 +295,7 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
         </div>
 
         {isAdding && (
-          <div className="compare-picker">
+          <div className="compare-picker" onKeyDown={event => { if (event.key === "Escape") closePicker(); }}>
             <div className="compare-picker-controls">
               <input
                 className="compare-search"
@@ -296,6 +305,7 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
                   th: "ค้นหาเมืองหรือจังหวัด...",
                   zh: "搜索城市或府...",
                 })}
+                aria-label={translate(locale, { en: "Search city or province", th: "ค้นหาเมืองหรือจังหวัด", zh: "搜索城市或府" })}
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 autoFocus
@@ -320,7 +330,7 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
               <button
                 type="button"
                 className="compare-picker-close"
-                onClick={() => setIsAdding(false)}
+                onClick={closePicker}
                 aria-label={translate(locale, { en: "Close", th: "ปิด", zh: "关闭" })}
               >
                 &times;

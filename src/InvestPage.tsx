@@ -606,11 +606,11 @@ export default function InvestPage({ locale, onNavigate }: Props) {
           })}
         </p>
         <nav className="investor-shortlist-toolbar" aria-label={translate(locale, { en: "Start investment research", th: "เริ่มศึกษาการลงทุน", zh: "开始投资调研" })}>
-          <a href="#investment-directory">{translate(locale, { en: "Choose cities", th: "เลือกเมือง", zh: "选择城市" })} ↓</a>
           <a href={toAppPath(shortlistPath(WATER_CITIES, true))}>{translate(locale, { en: "Water services brief", th: "สรุปข้อมูลน้ำประปา", zh: "供水简报" })} →</a>
         </nav>
       </section>
 
+      <InvestCityDirectory locale={locale} onNavigate={onNavigate} />
       <InvestmentExplorer locale={locale} onNavigate={onNavigate} />
 
       <details className="research-depth">
@@ -951,7 +951,6 @@ export default function InvestPage({ locale, onNavigate }: Props) {
       </details>
 
       <InvestCityLens locale={locale} onNavigate={onNavigate} />
-      <InvestCityDirectory locale={locale} onNavigate={onNavigate} />
 
       <details className="research-depth">
         <summary>{translate(locale, { en: "Financing mechanisms and risk factors", th: "กลไกการเงินและปัจจัยเสี่ยง", zh: "融资机制与风险因素" })}</summary>

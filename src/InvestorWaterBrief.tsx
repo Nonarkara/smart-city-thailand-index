@@ -1,4 +1,4 @@
-import { useState } from "react";
+import CopyCompareLink from "./CopyCompareLink";
 import { translate } from "./cityPresentation";
 import { shortlistPath, type WATER_CITIES } from "./investorShortlist";
 import { toAppPath } from "./routing";
@@ -50,24 +50,15 @@ export default function InvestorWaterBrief({ locale, ids, focus, onFocus }: {
   focus: boolean;
   onFocus: () => void;
 }) {
-  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "unavailable">("idle");
   const t = (copy: Record<Locale, string>) => translate(locale, copy);
   const selected = ids.map(id => records[id as WaterCityId]);
-  const briefUrl = new URL(toAppPath(shortlistPath(ids, true)), window.location.origin).href;
+  const briefUrl = new URL(toAppPath(shortlistPath(ids, true, locale, !focus)), window.location.origin).href;
   const instructions = t({
     en: "Ask for the service boundary first. Then ask what’s funded.",
     th: "ถามเขตบริการก่อน แล้วค่อยถามว่างานไหนได้งบแล้ว",
     zh: "先问供水服务范围，再问哪些工程已有资金。",
   });
 
-  async function copyLink() {
-    try {
-      await navigator.clipboard.writeText(briefUrl);
-      setCopyStatus("copied");
-    } catch {
-      setCopyStatus("unavailable");
-    }
-  }
 
   return (
     <section className="investor-water-brief" aria-labelledby="investor-water-title">
@@ -77,15 +68,11 @@ export default function InvestorWaterBrief({ locale, ids, focus, onFocus }: {
           <button type="button" className="filter-chip" aria-expanded={!focus} aria-controls="compare-dashboard" onClick={onFocus}>
             {focus ? t({ en: "Full comparison", th: "เปรียบเทียบฉบับเต็ม", zh: "完整对比" }) : t({ en: "Focus on next steps", th: "เน้นขั้นตอนต่อไป", zh: "聚焦下一步" })}
           </button>
-          <button type="button" className="filter-chip" onClick={copyLink}>
-            {t({ en: "Copy link", th: "คัดลอกลิงก์", zh: "复制链接" })}
-          </button>
+          <CopyCompareLink key={briefUrl} locale={locale} url={briefUrl} />
           <button type="button" className="filter-chip" onClick={() => window.print()}>
             {t({ en: "Print brief", th: "พิมพ์สรุป", zh: "打印简报" })}
           </button>
         </div>
-        <span role="status" className="investor-water-copy-status">{copyStatus === "copied" && t({ en: "Link copied", th: "คัดลอกลิงก์แล้ว", zh: "链接已复制" })}</span>
-        {copyStatus === "unavailable" && <input className="investor-water-copy-field" aria-label={t({ en: "Shareable comparison link", th: "ลิงก์เปรียบเทียบสำหรับแชร์", zh: "可分享的对比链接" })} value={briefUrl} readOnly onFocus={event => event.currentTarget.select()} />}
       </header>
       <table className="investor-water-table">
         <thead><tr>{selected.map(record => <th scope="col" key={record.url}>{t(record.name)}</th>)}</tr></thead>

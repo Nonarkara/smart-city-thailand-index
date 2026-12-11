@@ -47,3 +47,8 @@
 .invest-page > .story-hero:has(.investor-shortlist-toolbar) { padding-block-end: 0; }
 .invest-page > .story-hero .investor-shortlist-toolbar { margin-block-end: 0; }
 .invest-page > .story-hero + .investment-explorer { margin-block-start: 8px; }
+
+#investment-directory { padding-block-start: 12px; }
+#investment-directory h2 { margin-block: 0; }
+.invest-selected { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; padding: 0; margin: 0; }
+.invest-selected button { min-block-size: 44px; white-space: normal; text-align: start; }

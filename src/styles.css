@@ -9904,17 +9904,11 @@ h2, h3, .home-section-title { font-family: var(--font); }
   .compare-subtitle {
     margin-bottom: 0.6rem;
   }
-  .compare-basket-chips {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 2px;
-    mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
+  .compare-chip {
+    max-inline-size: 100%;
   }
-  .compare-chip, .compare-chip-add {
-    flex: 0 0 auto;
+  .compare-chip-name {
+    overflow-wrap: anywhere;
   }
 }
 .compare-chip {

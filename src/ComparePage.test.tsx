@@ -42,5 +42,5 @@ it("rejects unknown IDs and preserves an intentionally empty compare basket", ()
   expect(container.querySelectorAll(".compare-column")).toHaveLength(1);
   fireEvent.click(screen.getByRole("button", { name: "Remove Phuket Smart City" }));
   expect(container.querySelectorAll(".compare-column")).toHaveLength(0);
-  expect(window.location.search).toBe("?basket=1");
+  expect(window.location.search).toBe("?basket=1&lang=en");
 });

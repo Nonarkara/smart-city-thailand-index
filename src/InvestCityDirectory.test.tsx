@@ -9,7 +9,10 @@ const results = () => document.querySelector(".investment-atlas-results") as HTM
 const ids = () => [...results().querySelectorAll<HTMLElement>("[data-atlas-city-id]")].map(element => element.dataset.atlasCityId!);
 const search = () => screen.getByLabelText("Search city or province");
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  window.history.replaceState(null, "", "/");
+});
 beforeEach(() => { Element.prototype.scrollIntoView = vi.fn(); });
 
 describe("Investment Atlas directory", () => {

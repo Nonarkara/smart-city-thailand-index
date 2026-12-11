@@ -2,7 +2,7 @@
 // Invest City Directory — data-driven investor value propositions for every city
 // ---------------------------------------------------------------------------
 
-import { useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { allCities } from "./cityData.ts";
 import { getInvestorPitchForLocale } from "./cityInvestorPitch.ts";
 import { getCityName, getDistinctProvinceName, getProvinceName, translate } from "./cityPresentation";
@@ -40,15 +40,36 @@ const cityIds = new Set(allCities.map(city => city.id));
 const SPOTLIGHT_IDS = ["nakhon-si-thammarat", "phuket", "samyan", "chiang-mai-old-town"];
 
 export default function InvestCityDirectory({ locale, onNavigate }: Props) {
-  const [tierFilter, setTierFilter] = useState<FilterTier>("all");
-  const [regionFilter, setRegionFilter] = useState<FilterRegion>("all");
-  const [sortBy, setSortBy] = useState<SortBy>("score");
-  const [query, setQuery] = useState(() => {
-    const saved = window.history.state?.investmentDirectoryQuery;
-    return typeof saved === "string" ? saved : "";
+  const [saved] = useState(() => {
+    const state = window.history.state;
+    return state?.investDirectory as { tier: FilterTier; region: FilterRegion; sort: SortBy; query: string; page: number; scroll: number; focus: string }
+      | undefined;
   });
-  const [page, setPage] = useState(0);
+  const [tierFilter, setTierFilter] = useState<FilterTier>(saved?.tier ?? "all");
+  const [regionFilter, setRegionFilter] = useState<FilterRegion>(saved?.region ?? "all");
+  const [sortBy, setSortBy] = useState<SortBy>(saved?.sort ?? "score");
+  const [query, setQuery] = useState(saved?.query ?? "");
+  const [page, setPage] = useState(saved?.page ?? 0);
   const resultsRef = useRef<HTMLHeadingElement>(null);
+
+  useLayoutEffect(() => {
+    if (!saved) return;
+    const target = document.getElementById(saved.focus);
+    target?.closest("details")?.setAttribute("open", "");
+    (target ?? resultsRef.current)?.focus({ preventScroll: true });
+    if (saved.scroll) window.scrollTo(0, saved.scroll);
+  }, [saved]);
+
+  const remember = (focus: string) => {
+    window.history.replaceState({
+      ...window.history.state,
+      investDirectory: { tier: tierFilter, region: regionFilter, sort: sortBy, query, page, scroll: window.scrollY, focus },
+    }, "");
+  };
+  const openDossier = (path: string, focus: string) => {
+    remember(focus);
+    onNavigate(path);
+  };
 
   const [selectedIds, setSelectedIds] = useState(() => readShortlist(new URLSearchParams(window.location.search), cityIds));
 
@@ -58,11 +79,11 @@ export default function InvestCityDirectory({ locale, onNavigate }: Props) {
     const url = new URL(window.location.href);
     url.searchParams.delete("city");
     next.forEach(cityId => url.searchParams.append("city", cityId));
-    window.history.replaceState({ ...window.history.state, investmentDirectoryQuery: query }, "", url);
+    window.history.replaceState(window.history.state, "", url);
     setSelectedIds(next);
   };
 
-  const compareLink = shortlistPath(selectedIds, isWaterPair(selectedIds));
+  const compareLink = shortlistPath(selectedIds, isWaterPair(selectedIds), locale);
 
   const spotlight = useMemo(
     () => SPOTLIGHT_IDS.flatMap(id => allCities.filter(c => c.id === id)),
@@ -123,20 +144,11 @@ export default function InvestCityDirectory({ locale, onNavigate }: Props) {
 
   return (
     <section id="investment-directory" className="section reveal visible">
-      <p className="eyebrow">{translate(locale, { en: "Investment Atlas", th: "แอตลาสการลงทุน", zh: "投资图谱" })}</p>
       <h2>{translate(locale, {
         en: "Find cities to compare",
         th: "ค้นหาเมืองเพื่อเปรียบเทียบ",
         zh: "查找要对比的城市",
       })}</h2>
-      <p className="section-intro">
-        {translate(locale, {
-          en: "These are curated research proposals, not verified financing offers or forecasts of returns. Project sizes and suggested instruments are indicative. Compare cities here, then verify local demand, operating evidence, costs, and eligibility with the responsible institution.",
-          th: "นี่คือข้อเสนอจากงานวิจัยที่เรียบเรียงไว้ ไม่ใช่ข้อเสนอเงินทุนที่ยืนยันแล้วหรือการพยากรณ์ผลตอบแทน ขนาดโครงการและเครื่องมือที่แนะนำเป็นเพียงแนวทาง ใช้เทียบเมือง แล้วตรวจอุปสงค์ หลักฐานการดำเนินงาน ต้นทุน และสิทธิกับหน่วยงานที่รับผิดชอบ",
-          zh: "这些是编辑整理的研究设想，并非经核实的融资要约或回报预测。项目规模及建议工具仅供参考。比较城市后，请向负责机构核查当地需求、运营证据、成本和资格。",
-        })}
-      </p>
-
       {/* The directory task comes before optional long-form featured reading. */}
       <div className="investment-atlas-controls" role="group" aria-label={translate(locale, controlsLabel)} style={{ display: "flex", flexWrap: "wrap", gap: ".5rem .75rem", alignItems: "end", marginBlock: "1rem" }}>
         <label style={{ flex: "1 1 16rem", display: "grid", gap: ".25rem" }}>
@@ -163,19 +175,25 @@ export default function InvestCityDirectory({ locale, onNavigate }: Props) {
         </label>
       </div>
       {selectedIds.length > 0 && <div className="investor-shortlist-toolbar">
-        {selectedIds.length >= 2 && <a href={toAppPath(compareLink)} onClick={() => {
-          window.history.replaceState({ ...window.history.state, investmentDirectoryQuery: query }, "");
-        }}>
+        {selectedIds.length >= 2 && <a id="invest-compare-selected" href={toAppPath(compareLink)} onClick={() => remember("invest-compare-selected")}>
           {translate(locale, { en: "Compare selected cities", th: "เปรียบเทียบเมืองที่เลือก", zh: "对比所选城市" })} ({selectedIds.length}) →
         </a>}
         {selectedIds.length === 1 && <span role="status">{translate(locale, { en: "Choose one more city", th: "เลือกอีกหนึ่งเมือง", zh: "再选一座城市" })}</span>}
+        <ul className="invest-selected" aria-label={translate(locale, { en: "Selected cities", th: "เมืองที่เลือก", zh: "已选城市" })}>
+          {selectedIds.map(id => {
+            const city = allCities.find(record => record.id === id)!;
+            const name = getCityName(city, locale);
+            return <li key={id}><button type="button" className="filter-chip" onClick={() => toggleCity(id)}
+              aria-label={translate(locale, { en: `Remove ${name}`, th: `นำ ${name} ออก`, zh: `移除 ${name}` })}>{name} ×</button></li>;
+          })}
+        </ul>
       </div>}
       <h3 ref={resultsRef} tabIndex={-1} className="investment-atlas-count" style={{ scrollMarginTop: "80px", marginBlock: ".75rem" }} aria-live="polite">{translate(locale, countLabel)}</h3>
 
       {/* Cards */}
       <div className="investment-atlas-results">
         {shown.map(city => (
-          <CityCard key={city.id} city={city} locale={locale} onNavigate={onNavigate} selected={selectedIds.includes(city.id)} onToggle={() => toggleCity(city.id)} full={selectedIds.length >= MAX_SHORTLIST_CITIES} />
+          <CityCard key={city.id} city={city} locale={locale} onNavigate={openDossier} selected={selectedIds.includes(city.id)} onToggle={() => toggleCity(city.id)} full={selectedIds.length >= MAX_SHORTLIST_CITIES} />
         ))}
       </div>
       {filtered.length > PAGE_SIZE && <nav aria-label={translate(locale, { en: "Investment Atlas pages", th: "หน้าแอตลาสการลงทุน", zh: "投资图谱分页" })} style={{ display: "flex", gap: ".75rem", alignItems: "center", flexWrap: "wrap", marginBlock: "1rem" }}>
@@ -184,10 +202,18 @@ export default function InvestCityDirectory({ locale, onNavigate }: Props) {
         <button type="button" className="ghost-button" disabled={currentPage >= pageCount - 1} onClick={() => changePage(currentPage + 1)}>{translate(locale, { en: "Next cities", th: "เมืองถัดไป", zh: "下一页城市" })}</button>
       </nav>}
       {!filtered.length && <button type="button" className="ghost-button" onClick={() => { setQuery(""); setTierFilter("all"); setRegionFilter("all"); setPage(0); }}>{translate(locale, { en: "Clear search and filters", th: "ล้างคำค้นและตัวกรอง", zh: "清除搜索和筛选" })}</button>}
+      <p className="section-intro">
+        {translate(locale, {
+          en: "These are curated research proposals, not verified financing offers or forecasts of returns. Project sizes and suggested instruments are indicative. Compare cities here, then verify local demand, operating evidence, costs, and eligibility with the responsible institution.",
+          th: "นี่คือข้อเสนอจากงานวิจัยที่เรียบเรียงไว้ ไม่ใช่ข้อเสนอเงินทุนที่ยืนยันแล้วหรือการพยากรณ์ผลตอบแทน ขนาดโครงการและเครื่องมือที่แนะนำเป็นเพียงแนวทาง ใช้เทียบเมือง แล้วตรวจอุปสงค์ หลักฐานการดำเนินงาน ต้นทุน และสิทธิกับหน่วยงานที่รับผิดชอบ",
+          zh: "这些是编辑整理的研究设想，并非经核实的融资要约或回报预测。项目规模及建议工具仅供参考。比较城市后，请向负责机构核查当地需求、运营证据、成本和资格。",
+        })}
+      </p>
+
       <details className="investment-atlas-featured" style={{ marginTop: "1rem" }}>
         <summary style={{ minHeight: "44px", cursor: "pointer", paddingBlock: ".5rem" }}>{translate(locale, { en: "Featured research stories (4)", th: "เรื่องวิจัยคัดสรร (4 เมือง)", zh: "精选研究故事（4 座城市）" })}</summary>
         <div style={{ display: "grid", alignItems: "start", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "1rem" }}>
-          {spotlight.map(city => <CityCard key={city.id} city={city} locale={locale} onNavigate={onNavigate} selected={selectedIds.includes(city.id)} onToggle={() => toggleCity(city.id)} full={selectedIds.length >= MAX_SHORTLIST_CITIES} featured />)}
+          {spotlight.map(city => <CityCard key={city.id} city={city} locale={locale} onNavigate={openDossier} selected={selectedIds.includes(city.id)} onToggle={() => toggleCity(city.id)} full={selectedIds.length >= MAX_SHORTLIST_CITIES} featured />)}
         </div>
       </details>
     </section>
@@ -195,9 +221,10 @@ export default function InvestCityDirectory({ locale, onNavigate }: Props) {
 }
 
 function CityCard({ city, locale, onNavigate, featured, selected, onToggle, full }: {
-  city: SmartCity; locale: Locale; onNavigate: (path: string) => void; featured?: boolean;
+  city: SmartCity; locale: Locale; onNavigate: (path: string, focus: string) => void; featured?: boolean;
   selected: boolean; onToggle: () => void; full: boolean;
 }) {
+  const dossierId = `invest-dossier-${featured ? "featured-" : ""}${city.id}`;
   const assessed = city.status !== "registered";
   const pitch = useMemo(() => assessed ? getInvestorPitchForLocale(city, locale) : null, [assessed, city, locale]);
   const identityMeta = [
@@ -212,7 +239,7 @@ function CityCard({ city, locale, onNavigate, featured, selected, onToggle, full
   if (!pitch) return (
     <article data-atlas-city-id={city.id} className="atlas-row">
       <h3 className="atlas-row-name">{getCityName(city, locale)}</h3>
-      <div className="atlas-row-actions">{compareButton}<button type="button" className="atlas-row-open" onClick={() => onNavigate(`/city/${city.id}`)}>
+      <div className="atlas-row-actions">{compareButton}<button type="button" id={dossierId} className="atlas-row-open" onClick={() => onNavigate(`/city/${city.id}`, dossierId)}>
         {translate(locale, { en: "Dossier", th: "แฟ้ม", zh: "档案" })} →
       </button></div>
       <p className="atlas-row-meta">{identityMeta}</p>
@@ -292,9 +319,9 @@ function CityCard({ city, locale, onNavigate, featured, selected, onToggle, full
       <h3 className="atlas-row-name">{getCityName(city, locale)}</h3>
       <div className="atlas-row-actions">{compareButton}<button
         type="button"
-        className="atlas-row-open"
+        id={dossierId} className="atlas-row-open"
         aria-label={translate(locale, { en: "Open city dossier →", th: "เปิดแฟ้มเมือง →", zh: "打开城市档案 →" })}
-        onClick={() => onNavigate(`/city/${city.id}`)}
+        onClick={() => onNavigate(`/city/${city.id}`, dossierId)}
       >
         {translate(locale, { en: "Dossier", th: "แฟ้ม", zh: "档案" })} →
       </button></div>

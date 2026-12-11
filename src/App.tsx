@@ -1,3 +1,4 @@
+import { readCompareLocale } from "./investorShortlist";
 import { useEffect, lazy, Suspense, useState } from "react";
 import { parseRoute, getRouteKey, isMunicipalContextCity, type Route } from "./routing";
 import { syncDocumentMeta } from "./siteMeta";
@@ -212,7 +213,19 @@ function PagePhotoHero({ route, locale }: { route: Route; locale: Locale }) {
 
 export default function App() {
   const [route, setRoute] = useState<Route>(() => parseRoute(window.location.pathname));
-  const [locale, setLocale] = useState<Locale>(getInitialLocale);
+  const [preferredLocale, setPreferredLocale] = useState<Locale>(getInitialLocale);
+  const [linkedLocale, setLinkedLocale] = useState(() => readCompareLocale(new URL(window.location.href)));
+  const locale = linkedLocale ?? preferredLocale;
+  const setLocale = (value: Locale) => {
+    setPreferredLocale(value);
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, value);
+    if (linkedLocale) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", value);
+      window.history.replaceState(window.history.state, "", url);
+      setLinkedLocale(value);
+    }
+  };
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [topbarScrolled, setTopbarScrolled] = useState(false);
@@ -223,6 +236,7 @@ export default function App() {
   useEffect(() => {
     const sync = () => {
       setRoute(parseRoute(window.location.pathname));
+      setLinkedLocale(readCompareLocale(new URL(window.location.href)));
       setMobileMenuOpen(false);
     };
     window.addEventListener("popstate", sync);
@@ -230,7 +244,6 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
     // Use more specific BCP-47 tags — zh-Hans for Simplified Chinese
     document.documentElement.lang = locale === "zh" ? "zh-Hans" : locale;
   }, [locale]);
@@ -287,11 +300,13 @@ export default function App() {
   const navigate = (path: string) => {
     const base = import.meta.env.BASE_URL || "/";
     const fullPath = path.startsWith(base) ? path : base.replace(/\/$/, "") + path;
-    if (window.location.pathname !== fullPath) {
+    if (window.location.pathname + window.location.search + window.location.hash !== fullPath) {
       window.history.pushState({}, "", fullPath);
     }
     window.scrollTo({ top: 0, behavior: "auto" });
-    setRoute(parseRoute(new URL(fullPath, window.location.origin).pathname));
+    const url = new URL(fullPath, window.location.origin);
+    setRoute(parseRoute(url.pathname));
+    setLinkedLocale(readCompareLocale(url));
     setMobileMenuOpen(false);
   };
 
