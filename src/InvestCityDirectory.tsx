@@ -42,7 +42,7 @@ const SPOTLIGHT_IDS = ["nakhon-si-thammarat", "phuket", "samyan", "chiang-mai-ol
 export default function InvestCityDirectory({ locale, onNavigate }: Props) {
   const [saved] = useState(() => {
     const state = window.history.state;
-    return state?.investDirectory as { tier: FilterTier; region: FilterRegion; sort: SortBy; query: string; page: number; scroll: number; focus: string }
+    return state?.investDirectory as { tier: FilterTier; region: FilterRegion; sort: SortBy; query: string; page: number; scroll: number; focus: string; filtersOpen?: boolean }
       | undefined;
   });
   const [tierFilter, setTierFilter] = useState<FilterTier>(saved?.tier ?? "all");
@@ -65,7 +65,7 @@ export default function InvestCityDirectory({ locale, onNavigate }: Props) {
   const remember = (focus: string) => {
     window.history.replaceState({
       ...window.history.state,
-      investDirectory: { tier: tierFilter, region: regionFilter, sort: sortBy, query, page, scroll: window.scrollY, focus },
+      investDirectory: { tier: tierFilter, region: regionFilter, sort: sortBy, query, page, scroll: window.scrollY, focus, filtersOpen: document.querySelector(".atlas-filters")?.hasAttribute("open") },
     }, "");
   };
   const openDossier = (path: string, focus: string) => {
@@ -162,24 +162,29 @@ export default function InvestCityDirectory({ locale, onNavigate }: Props) {
           {translate(locale, { en: "Search city or province", th: "ค้นหาเมืองหรือจังหวัด", zh: "搜索城市或府" })}
           <input ref={searchRef} type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(0); }} style={{ minHeight: "44px", width: "100%", padding: "0 .5rem", font: "400 var(--text-body) var(--font)", border: "1px solid var(--4)", background: "var(--paper)", color: "var(--ink)" }} />
         </label>
-        <label style={{ display: "grid", gap: ".25rem" }}>
-          {translate(locale, { en: "Tier", th: "ระดับ", zh: "层级" })}
-          <select aria-label={translate(locale, { en: "Tier", th: "ระดับ", zh: "层级" })} value={tierFilter} onChange={event => { setTierFilter(event.target.value as FilterTier); setPage(0); }} style={{ minHeight: "44px", maxWidth: "100%", font: "400 var(--text-body) var(--font)", background: "var(--paper)", color: "var(--ink)", border: "1px solid var(--4)" }}>
-            {TIER_FILTERS.map(tier => <option key={tier} value={tier}>{tier === "all" ? translate(locale, { en: "All tiers", th: "ทุกระดับ", zh: "所有层级" }) : TIER_LABELS[locale][tier]}</option>)}
-          </select>
-        </label>
-        <label style={{ display: "grid", gap: ".25rem" }}>
-          {translate(locale, { en: "Region", th: "ภูมิภาค", zh: "地区" })}
-          <select aria-label={translate(locale, { en: "Region", th: "ภูมิภาค", zh: "地区" })} value={regionFilter} onChange={event => { setRegionFilter(event.target.value as FilterRegion); setPage(0); }} style={{ minHeight: "44px", maxWidth: "100%", font: "400 var(--text-body) var(--font)", background: "var(--paper)", color: "var(--ink)", border: "1px solid var(--4)" }}>
-            {REGION_FILTERS.map(region => <option key={region} value={region}>{translate(locale, REGION_LABELS[region])}</option>)}
-          </select>
-        </label>
-        <label style={{ display: "grid", gap: ".25rem" }}>
-          {translate(locale, { en: "Sort cities", th: "เรียงเมือง", zh: "城市排序" })}
-          <select aria-label={translate(locale, { en: "Sort cities", th: "เรียงเมือง", zh: "城市排序" })} value={sortBy} onChange={event => { setSortBy(event.target.value as SortBy); setPage(0); }} style={{ minHeight: "44px", maxWidth: "100%", font: "400 var(--text-body) var(--font)", background: "var(--paper)", color: "var(--ink)", border: "1px solid var(--4)" }}>
-            {(["score", "investability", "name"] as SortBy[]).map(sort => <option key={sort} value={sort}>{translate(locale, sortOptions[sort])}</option>)}
-          </select>
-        </label>
+        <details className="atlas-filters" open={saved?.filtersOpen}>
+          <summary>{translate(locale, controlsLabel)}</summary>
+          <div className="atlas-filter-fields">
+            <label style={{ display: "grid", gap: ".25rem" }}>
+              {translate(locale, { en: "Tier", th: "ระดับ", zh: "层级" })}
+              <select aria-label={translate(locale, { en: "Tier", th: "ระดับ", zh: "层级" })} value={tierFilter} onChange={event => { setTierFilter(event.target.value as FilterTier); setPage(0); }} style={{ minHeight: "44px", maxWidth: "100%", font: "400 var(--text-body) var(--font)", background: "var(--paper)", color: "var(--ink)", border: "1px solid var(--4)" }}>
+                {TIER_FILTERS.map(tier => <option key={tier} value={tier}>{tier === "all" ? translate(locale, { en: "All tiers", th: "ทุกระดับ", zh: "所有层级" }) : TIER_LABELS[locale][tier]}</option>)}
+              </select>
+            </label>
+            <label style={{ display: "grid", gap: ".25rem" }}>
+              {translate(locale, { en: "Region", th: "ภูมิภาค", zh: "地区" })}
+              <select aria-label={translate(locale, { en: "Region", th: "ภูมิภาค", zh: "地区" })} value={regionFilter} onChange={event => { setRegionFilter(event.target.value as FilterRegion); setPage(0); }} style={{ minHeight: "44px", maxWidth: "100%", font: "400 var(--text-body) var(--font)", background: "var(--paper)", color: "var(--ink)", border: "1px solid var(--4)" }}>
+                {REGION_FILTERS.map(region => <option key={region} value={region}>{translate(locale, REGION_LABELS[region])}</option>)}
+              </select>
+            </label>
+            <label style={{ display: "grid", gap: ".25rem" }}>
+              {translate(locale, { en: "Sort cities", th: "เรียงเมือง", zh: "城市排序" })}
+              <select aria-label={translate(locale, { en: "Sort cities", th: "เรียงเมือง", zh: "城市排序" })} value={sortBy} onChange={event => { setSortBy(event.target.value as SortBy); setPage(0); }} style={{ minHeight: "44px", maxWidth: "100%", font: "400 var(--text-body) var(--font)", background: "var(--paper)", color: "var(--ink)", border: "1px solid var(--4)" }}>
+                {(["score", "investability", "name"] as SortBy[]).map(sort => <option key={sort} value={sort}>{translate(locale, sortOptions[sort])}</option>)}
+              </select>
+            </label>
+          </div>
+        </details>
       </div>
       {selectedIds.length > 0 && <div className="investor-shortlist-toolbar">
         {selectedIds.length >= 2 && <a id="invest-compare-selected" href={toAppPath(compareLink)} onClick={() => remember("invest-compare-selected")}>

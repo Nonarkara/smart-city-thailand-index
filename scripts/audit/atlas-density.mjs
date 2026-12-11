@@ -43,6 +43,7 @@ try {
         assert.ok(select.y > 0 && select.y + select.height < height, `${locale}/${width}: first selection is below the first screen`);
       }
       await title.scrollIntoViewIfNeeded();
+      await page.locator('.atlas-filters summary').click();
       await title.evaluate(element => window.scrollBy(0, element.closest('section').getBoundingClientRect().top - 64));
       const geometry = await title.evaluate(element => {
         const section = element.closest('section'), rect = section.getBoundingClientRect();
@@ -113,6 +114,7 @@ try {
   await page.locator('.dossier-tab-list').waitFor();
   await page.goto(`${origin}/invest`);
   await page.getByRole('button', { name: labels.en.next, exact: true }).click();
+  await page.locator('.atlas-filters summary').click();
   await page.getByLabel('Region', { exact: true }).selectOption('south');
   const south = cities.filter(city => city.region === 'south').map(city => city.id);
   const filteredIds = await recordIds();
@@ -137,6 +139,7 @@ try {
     return grid.children.length;
   }, expectedIds.length);
   assert.throws(() => assertPageSize(oversizedCount), /unpaginated Atlas/, 'guard accepted restoration of the unpaginated directory');
+  if (await page.locator('.atlas-filters').getAttribute('open') === null) await page.locator('.atlas-filters summary').click();
   await page.getByRole('combobox', { name: 'Region' }).selectOption('south');
   await page.getByRole('combobox', { name: 'Sort cities' }).selectOption('name');
   for (const city of ['phuket', 'nakhon-si-thammarat']) {
