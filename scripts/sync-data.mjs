@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync, renameSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdtempSync, readFileSync, renameSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
@@ -176,9 +176,10 @@ export async function syncSheets({
   today = new Date().toISOString().slice(0, 10),
   fetchSheet = fetch,
 } = {}) {
+  weeklyUrl = weeklyUrl?.trim();
+  rankingUrl = rankingUrl?.trim();
   if (!weeklyUrl && !rankingUrl) {
-    console.log("No sheet URLs configured. Kept the published edition.");
-    return [];
+    return { status: "not-configured", checked: [], files: [] };
   }
   const registry = await loadRegistry();
   const existing = file => {
@@ -198,16 +199,31 @@ export async function syncSheets({
   }
   const changed = updates.filter(([, output, previous]) => output !== previous);
   publishFiles(directory, changed);
-  return changed.map(([file]) => file);
+  return {
+    status: changed.length ? "candidate" : "unchanged",
+    checked: [...(weeklyUrl ? ["weekly-digest"] : []), ...(rankingUrl ? ["ranking-overrides"] : [])],
+    files: changed.map(([file]) => file),
+  };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    const files = await syncSheets({
+    const result = await syncSheets({
       weeklyUrl: process.env.WEEKLY_SHEET_URL,
       rankingUrl: process.env.RANKING_SHEET_URL,
     });
-    if (files.length) console.log(`Validated and updated ${files.join(", ")}`);
+    if (result.status === "not-configured") {
+      console.log("Skipped: no sheet URLs configured. Neither input was checked; kept the published edition.");
+    } else {
+      const checked = result.checked.join(", ");
+      const coverage = result.checked.length === 1 ? " The other sheet was not configured." : "";
+      if (result.status === "candidate") {
+        console.log(`Checked ${checked}. Candidate files awaiting review: ${result.files.join(", ")}.${coverage}`);
+      } else {
+        console.log(`Checked ${checked}; unchanged.${coverage}`);
+      }
+    }
+    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `status=${result.status}\n`);
   } catch (error) {
     // Fetch/parsing errors can include source values or URLs. Log only
     // validation failures authored above; keep provider errors out of CI.
