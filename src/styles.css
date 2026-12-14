@@ -15071,8 +15071,13 @@ html[lang="th"] .dashboard-home .home-city-guide .cinematic-hero-title {
    ~23px per line at 14px. 1.6 (22.4px) separates stacked marks from the line
    above; 2.0 plus padding double-spaced a two-line note (measured 60px -> 45px).
    Specificity already beats the base rule, so no !important. */
+/* 2.0, not 1.6: Thai stacks tone marks above the line box, so the ink sits ~3.6px
+   over the top edge of a band that has no headroom of its own. Measured on the
+   collide gate at /city/phuket@th@390 (fires above 1.5px): 1.6 -> 3.6px, 1.7 ->
+   2.6px, 1.8/1.9 -> 1.6px, 2.0 -> clear, and 2.0 is clear for all six note
+   variants at both 390 and 1440. Non-Slop Thai floor is 1.5; it sets no cap. */
 html[lang="th"] .investment-fit-note {
-  line-height: 1.6;
+  line-height: 2.0;
 }
 
 .compare-col-investment-list .compare-metric-source {
