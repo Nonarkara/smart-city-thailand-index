@@ -50,12 +50,39 @@ describe("SCITI sheet validation", () => {
   it("selects the latest dated digest and safely preserves quoted text and a zero score", async () => {
     const ranking = `${header}\nphuket,0,1,2.5,3,4,5,6\n`;
     const weekly = `${weeklyHeader}\n${weeklyRow("2026-11-01")}\n${weeklyRow("2026-11-08")}`;
-    await expect(syncFixture(ranking, weekly)).resolves.toEqual([weeklyFile, rankingFile]);
+    const checked = ["weekly-digest", "ranking-overrides"];
+    await expect(syncFixture(ranking, weekly)).resolves.toEqual({ status: "candidate", checked, files: [weeklyFile, rankingFile] });
     const digest = readFileSync(join(directory, weeklyFile), "utf8");
     expect(digest).toContain('"weekOf": "2026-11-08"');
     expect(digest).toContain(JSON.stringify('Notes on "city data"'));
     expect(readFileSync(join(directory, rankingFile), "utf8")).toContain('"livability": 0');
-    await expect(syncFixture(ranking, weekly)).resolves.toEqual([]);
+    await expect(syncFixture(ranking, weekly)).resolves.toEqual({ status: "unchanged", checked, files: [] });
+  });
+
+  it("reports missing input as skipped without fetching or changing either file", async () => {
+    const fetchSheet = () => { throw new Error("No input should be fetched"); };
+    await expect(syncSheets({ directory, weeklyUrl: "  ", fetchSheet })).resolves.toEqual({
+      status: "not-configured", checked: [], files: [],
+    });
+    expect(readFileSync(join(directory, weeklyFile), "utf8")).toBe(currentWeekly);
+    expect(readFileSync(join(directory, rankingFile), "utf8")).toBe(currentRanking);
+  });
+
+  it("reports only the configured input as checked", async () => {
+    const ranking = `${header}\nphuket,0,1,2,3,4,5,6\n`;
+    await expect(syncFixture(ranking)).resolves.toEqual({ status: "candidate", checked: ["ranking-overrides"], files: [rankingFile] });
+    await expect(syncFixture(ranking)).resolves.toEqual({ status: "unchanged", checked: ["ranking-overrides"], files: [] });
+    expect(readFileSync(join(directory, weeklyFile), "utf8")).toBe(currentWeekly);
+  });
+
+  it("preserves the edition when a configured source is unavailable", async () => {
+    await expect(syncSheets({
+      directory,
+      weeklyUrl: "weekly",
+      fetchSheet: async () => new Response(null, { status: 503 }),
+    })).rejects.toThrow("Weekly digest sheet returned HTTP 503");
+    expect(readFileSync(join(directory, weeklyFile), "utf8")).toBe(currentWeekly);
+    expect(readFileSync(join(directory, rankingFile), "utf8")).toBe(currentRanking);
   });
 
   it.each([

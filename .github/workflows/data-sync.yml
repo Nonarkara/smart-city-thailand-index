@@ -34,19 +34,21 @@ jobs:
         run: npm ci
 
       - name: Run Sync Script
+        id: sync
         env:
           WEEKLY_SHEET_URL: ${{ secrets.WEEKLY_SHEET_URL }}
           RANKING_SHEET_URL: ${{ secrets.RANKING_SHEET_URL }}
         run: npm run sync
 
-      - name: Report data changes for review
+      - name: Report unconfigured sync
+        if: steps.sync.outputs.status == 'not-configured'
+        run: echo "::warning::Sheet check skipped because neither input is configured."
+
+      - name: Validate and report candidate for review
+        if: steps.sync.outputs.status == 'candidate'
         run: |
-          if git status --porcelain | grep -qE "src/dynamicWeeklyData.ts|src/dynamicCityData.ts"; then
-            npm run test:run -- scripts/sync-data.test.mjs
-            npx tsc -b
-            git --no-pager diff --stat -- src/dynamicWeeklyData.ts src/dynamicCityData.ts
-            echo "::error::Sheet data changed. Run npm run sync locally and open a pull request so the change is reviewed."
-            exit 1
-          else
-            echo "No data changes detected."
-          fi
+          npm run test:run -- scripts/sync-data.test.mjs
+          npx tsc -b
+          git --no-pager diff --stat -- src/dynamicWeeklyData.ts src/dynamicCityData.ts
+          echo "::error::Sheet data changed. Run npm run sync locally and open a pull request so the change is reviewed."
+          exit 1
