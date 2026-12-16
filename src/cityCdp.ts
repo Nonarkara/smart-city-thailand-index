@@ -1,4 +1,4 @@
-import { investmentMetrics, isInvestmentMetric } from "./investmentMetrics.ts";
+import { getCitedProvincialGpp, investmentMetrics, isInvestmentMetric } from "./investmentMetrics.ts";
 import { getLandPriceNote } from "./provincialLandPriceData.ts";
 import { filterCitySummaries } from "./cityListQuery.ts";
 import { getAirQualityUrl, getBOIInvestmentUrl, getCityDataUrl, getOpenDataSearchUrl } from "./cdpData.ts";
@@ -65,6 +65,7 @@ export interface CityMetricObservation {
   metricValueText: string | null;
   unit: string | null;
   periodLabel: string;
+  referenceLabel?: LocalizedText;
   sourceId: string;
   sourceName: string;
   sourceUrl: string;
@@ -781,7 +782,9 @@ function buildMetricObservations(city: SmartCity): CityMetricObservation[] {
       const sourceId = METRIC_SOURCE_LOOKUP[metricKey] ?? "field";
       const source = getSource(sourceId);
       const formatted = formatMetricValue(metricKey, value);
-      const observedAt = metricKey === "pm25Annual" ? "2026-03-01T00:00:00.000Z" : DEFAULT_OBSERVED_AT;
+      const citation = metricKey === "gppPerCapita" ? getCitedProvincialGpp(city) : undefined;
+      // An annual observation supplies a reference period, not a day.
+      const observedAt = citation ? "" : metricKey === "pm25Annual" ? "2026-03-01T00:00:00.000Z" : DEFAULT_OBSERVED_AT;
 
       return {
         cityId: city.id,
@@ -792,11 +795,12 @@ function buildMetricObservations(city: SmartCity): CityMetricObservation[] {
           ? value * (metricKey === "population" || metricKey === "laborForce" ? 1000 : 1)
           : null,
         metricValueText: typeof value === "string" ? value : formatted.text,
-        unit: formatted.unit || null,
-        periodLabel: isInvestmentMetric(metricKey) ? investmentMetrics[metricKey].period : "Curated seed; original observation period not independently verified",
+        unit: citation?.unit ?? (formatted.unit || null),
+        periodLabel: citation?.period ?? (isInvestmentMetric(metricKey) ? investmentMetrics[metricKey].period : "Curated seed; original observation period not independently verified"),
+        ...(citation && { referenceLabel: citation.note }),
         sourceId,
         sourceName: source.name,
-        sourceUrl: isInvestmentMetric(metricKey) ? investmentMetrics[metricKey].source : source.url,
+        sourceUrl: citation?.source ?? (isInvestmentMetric(metricKey) ? investmentMetrics[metricKey].source : source.url),
         observedAt,
         confidence: city.dataConfidence === "high" ? 0.9 : city.dataConfidence === "medium" ? 0.75 : 0.6,
         methodNote: metricKey === "landPriceBaht" ? getLandPriceNote(city.province, "en") : metricMethod(metricKey),
@@ -1486,7 +1490,7 @@ function buildKeyMetrics(city: SmartCity, observations: CityMetricObservation[])
       sourceName: item.sourceName,
       sourceUrl: item.sourceUrl,
       provenance: metricProvenance(item.methodNote),
-      referenceLabel: localized("Reference seed · period unverified", "ข้อมูลตั้งต้นอ้างอิง · ยังไม่ยืนยันช่วงเวลา", "参考种子数据 · 观测期未核实"),
+      referenceLabel: item.referenceLabel ?? localized("Reference seed · period unverified", "ข้อมูลตั้งต้นอ้างอิง · ยังไม่ยืนยันช่วงเวลา", "参考种子数据 · 观测期未核实"),
     }));
 }
 

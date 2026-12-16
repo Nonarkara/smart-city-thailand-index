@@ -7,6 +7,7 @@ type LoadState<T> = {
   loading: boolean;
   error: string | null;
 };
+type DetailState = LoadState<CityDetailDTO | undefined> & { fallback?: "bundled" | "last-received" };
 
 const isTestMode = import.meta.env.MODE === "test";
 const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "0.0.0.0"]);
@@ -17,13 +18,6 @@ let citySummariesCache = bundledCities;
 const cityDetailCache = new Map<string, CityDetailDTO>();
 let citySummariesRequest: Promise<CitySummaryDTO[]> | null = null;
 const cityDetailRequests = new Map<string, Promise<CityDetailDTO>>();
-
-citySummariesCache.forEach(city => {
-  const detail = getCityDetail(city.id);
-  if (detail) {
-    cityDetailCache.set(city.id, detail);
-  }
-});
 
 function shouldFetchFromApi(): boolean {
   if (isTestMode || typeof window === "undefined") {
@@ -59,6 +53,10 @@ export function isCityIndexPayload(value: unknown): value is PublicCity<CitySumm
 
 export function isCityDetailPayload(value: unknown, cityId: string): value is PublicCity<CityDetailDTO> {
   return isCitySummaryPayload(value) && value.id === cityId
+    && Array.isArray(value.keyMetrics)
+    && value.keyMetrics.every(metric => isRecord(metric) && typeof metric.key === "string"
+      && typeof metric.value === "string" && typeof metric.sourceId === "string"
+      && isRecord(metric.label) && (["en", "th", "zh"] as const).every(locale => typeof metric.label[locale] === "string"))
     && ["metricBlocks", "contextNotes", "financeRecommendations", "financeInstrumentCatalog", "evidenceItems", "dataRails"]
       .every(key => Array.isArray((value as unknown as Record<string, unknown>)[key]))
     && (value.assessmentStatus === "unassessed"
@@ -94,10 +92,11 @@ export function restoreUnassessed<T extends CitySummaryDTO>(city: PublicCity<T>)
   return restored as unknown as T;
 }
 
-async function fetchJsonOnce<T>(url: string, validate: (value: unknown) => value is T): Promise<T> {
+async function fetchJsonOnce<T>(url: string, validate: (value: unknown) => value is T, signal?: AbortSignal): Promise<T> {
   let response: Response;
   try {
     response = await fetch(url, {
+      signal,
       headers: {
         Accept: "application/json",
       },
@@ -137,7 +136,7 @@ async function fetchJsonOnce<T>(url: string, validate: (value: unknown) => value
   return envelope.data;
 }
 
-async function fetchJson<T>(urls: string[], validate: (value: unknown) => value is T): Promise<T> {
+async function fetchJson<T>(urls: string[], validate: (value: unknown) => value is T, signal?: AbortSignal): Promise<T> {
   let lastError: Error | null = null;
 
   for (const url of urls) {
@@ -145,12 +144,13 @@ async function fetchJson<T>(urls: string[], validate: (value: unknown) => value 
     let backoff = 300;
 
     for (;;) {
+      if (signal?.aborted) throw new CityApiError("Dossier request timed out", false);
       try {
-        return await fetchJsonOnce<T>(url, validate);
+        return await fetchJsonOnce<T>(url, validate, signal);
       } catch (error) {
         lastError = error instanceof Error ? error : new Error("API request failed");
         const retryable = error instanceof CityApiError && error.retryable;
-        if (!retryable || retries <= 0) break;
+        if (signal?.aborted || !retryable || retries <= 0) break;
         retries -= 1;
         await new Promise(resolve => setTimeout(resolve, backoff));
         backoff *= 2;
@@ -200,7 +200,7 @@ async function loadCityDetail(cityId: string): Promise<CityDetailDTO> {
   const request = fetchJson<PublicCity<CityDetailDTO>>([
     `/api/cities/${encodeURIComponent(cityId)}`,
     `/api-static/cities/${encodeURIComponent(cityId)}.json`,
-  ], (value): value is PublicCity<CityDetailDTO> => isCityDetailPayload(value, cityId))
+  ], (value): value is PublicCity<CityDetailDTO> => isCityDetailPayload(value, cityId), AbortSignal.timeout(8_000))
     .then(payload => restoreUnassessed<CityDetailDTO>(payload))
     .then(data => {
       cityDetailCache.set(cityId, data);
@@ -261,38 +261,43 @@ export function useCitySummaries(): LoadState<CitySummaryDTO[]> {
   return state;
 }
 
-export function useCityDetail(cityId: string): LoadState<CityDetailDTO | undefined> {
-  const localDetail = getLocalCityDetail(cityId);
-  const [state, setState] = useState<LoadState<CityDetailDTO | undefined>>({
-    data: localDetail,
+export function useCityDetail(cityId: string): DetailState {
+  const initial = {
+    data: getLocalCityDetail(cityId),
     loading: false,
     error: null,
-  });
+  };
+  const [state, setState] = useState<DetailState & { cityId: string }>({ ...initial, cityId });
 
   useEffect(() => {
     if (!cityId || !shouldFetchFromApi()) return;
 
     let cancelled = false;
 
-    loadCityDetail(cityId)
+    const refresh = () => loadCityDetail(cityId)
       .then(data => {
         if (cancelled) return;
-        setState({ data, loading: false, error: null });
+        setState({ cityId, data, loading: false, error: null });
       })
-      .catch(error => {
+      .catch(() => {
         if (cancelled) return;
-        console.warn(`API failure for city ${cityId}, falling back to local data:`, error.message);
-        setState(current => ({
-          ...current,
+        const lastReceived = cityDetailCache.get(cityId);
+        setState({
+          cityId,
+          data: lastReceived ?? getCityDetail(cityId),
           loading: false,
-          error: null, // Hide error, use local detail
-        }));
+          error: "fallback",
+          fallback: lastReceived ? "last-received" : "bundled",
+        });
       });
 
+    void refresh();
+    window.addEventListener("online", refresh);
     return () => {
       cancelled = true;
+      window.removeEventListener("online", refresh);
     };
   }, [cityId]);
 
-  return state;
+  return state.cityId === cityId ? state : initial;
 }

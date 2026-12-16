@@ -120,6 +120,7 @@ node scripts/audit/page-budget.mjs --serve >"$LOG_DIR/cdpt-budget.log" 2>&1 || {
 node scripts/audit/demo-journey.mjs --serve >"$LOG_DIR/cdpt-demo.log" 2>&1 || { tail -30 "$LOG_DIR/cdpt-demo.log"; die "demo journey: clipped city finder or separated investment evidence"; }
 node scripts/audit/map-journey.mjs --serve >"$LOG_DIR/cdpt-map.log" 2>&1 || { tail -30 "$LOG_DIR/cdpt-map.log"; die "map journey: buried map, inaccessible reference links or unlabelled basemap failure"; }
 node scripts/audit/quick-metric-geometry.mjs --serve >"$LOG_DIR/cdpt-metrics.log" 2>&1 || { tail -30 "$LOG_DIR/cdpt-metrics.log"; die "quick metrics: source qualifications overlap or separate from values"; }
+node scripts/audit/dossier-edition.mjs >"$LOG_DIR/cdpt-dossier-edition.log" 2>&1 || { tail -30 "$LOG_DIR/cdpt-dossier-edition.log"; die "dossier edition: missing fallback disclosure, failed recovery or lost GPP citation"; }
 ok "15 locale/width states preserve all records and readable type; oversized-card mutation rejected"
 
 bold "Preflight — the type law (§11.7: one display statement per page)"

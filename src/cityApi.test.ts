@@ -32,6 +32,8 @@ describe("city transport data boundaries", () => {
     expect(isCityDetailPayload(city, "phuket")).toBe(true);
     expect(isCityDetailPayload(city, "bangkok")).toBe(false);
     expect(isCityDetailPayload({ ...city, metricBlocks: null }, "phuket")).toBe(false);
+    expect(isCityDetailPayload({ ...city, keyMetrics: undefined }, "phuket")).toBe(false);
+    expect(isCityDetailPayload({ ...city, keyMetrics: [{ key: "gppPerCapita", label: null }] }, "phuket")).toBe(false);
     expect(isCityDetailPayload({ ...city, financeProfile: { ...city.financeProfile, cityId: "bangkok" } }, "phuket")).toBe(false);
   });
 

@@ -16,7 +16,10 @@ describe("research claims stay inside their evidence", () => {
       const detail = getCityDetail(city.id)!;
       for (const row of detail.metricBlocks.flatMap(block => block.observations)) {
         expect(row.provenance.dateBasis).toBe("editorial_defaults_not_observation_or_verification");
-        if (row.metricKey === "landPriceBaht") {
+        if (row.metricKey === "gppPerCapita" && ["phuket", "phuket-tinicon", "khon-kaen"].includes(city.id)) {
+          expect(row.periodLabel).toBe("2024 preliminary; current market prices; provincial GPP per person");
+          expect(row.observedAt).toBe("");
+        } else if (row.metricKey === "landPriceBaht") {
           expect(row.periodLabel).toBe("Treasury appraisal cycle 2023–2026; curated locality reference");
         } else if (row.metricKey === "fdiInflow") {
           expect(row.periodLabel).toBe("Curated seed; original measure and observation period unverified");

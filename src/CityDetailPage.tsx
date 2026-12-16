@@ -461,7 +461,7 @@ function ScoreBreakdown({
 }
 
 export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
-  const { data: city, loading } = useCityDetail(cityId);
+  const { data: city, loading, fallback } = useCityDetail(cityId);
 
   const instrumentLookup = useMemo(
     () => new Map(city?.financeInstrumentCatalog.map(item => [item.id, item]) ?? []),
@@ -1104,6 +1104,17 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
       {culturalHero && <p className="city-hero-context section" data-hero-scope="province">
         {translate(locale, { en: "Provincial visual context", th: "ภาพบริบทระดับจังหวัด", zh: "省级视觉背景" })}: {culturalHero.title[locale]} · {culturalHero.author} · <a href={culturalHero.licenseUrl} target="_blank" rel="noopener noreferrer">{culturalHero.license}</a> · <a href={culturalHero.sourceUrl} target="_blank" rel="noopener noreferrer">{translate(locale, { en: "Source", th: "แหล่งภาพ", zh: "来源" })} ↗</a>
       </p>}
+      <div className="section city-dossier-edition" role="status">{fallback && <p data-dossier-fallback={fallback}>
+        {fallback === "last-received" ? translate(locale, {
+          en: "Could not refresh the dossier. Showing the last copy received in this session.",
+          th: "อัปเดตแฟ้มเมืองไม่ได้ กำลังแสดงฉบับล่าสุดที่ได้รับในครั้งนี้",
+          zh: "无法刷新城市档案，现显示本次访问中上次收到的版本。",
+        }) : translate(locale, {
+          en: "Could not refresh the dossier. Showing the edition bundled with this site.",
+          th: "อัปเดตแฟ้มเมืองไม่ได้ กำลังแสดงฉบับที่มาพร้อมเว็บไซต์",
+          zh: "无法刷新城市档案，现显示网站随附的版本。",
+        })}
+      </p>}</div>
       <header className="city-print-identity">
         <p>{cityName}</p>
         <div>{translate(locale, {
@@ -1267,7 +1278,7 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
                 </div>
                 <div className="city-qm-meta">
                 <span className="city-qm-lab">
-                  {metric.sourceUrl && /^https?:\/\//i.test(metric.sourceUrl) ? <a href={metric.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={translate(locale, { en: `Source family: ${metric.sourceName ?? metric.sourceId}`, th: `กลุ่มแหล่งข้อมูล: ${metric.sourceName ?? metric.sourceId}`, zh: `来源类别：${metric.sourceName ?? metric.sourceId}` })}>{metric.sourceId.toUpperCase()}</a> : metric.sourceId.toUpperCase()}
+                  {metric.sourceUrl && /^https?:\/\//i.test(metric.sourceUrl) ? <a href={metric.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={translate(locale, { en: `Source for ${metric.label[locale]}: ${metric.sourceId.toUpperCase()}`, th: `แหล่งข้อมูล${metric.label[locale]}: ${metric.sourceId.toUpperCase()}`, zh: `${metric.label[locale]}来源：${metric.sourceId.toUpperCase()}` })}>{metric.sourceId.toUpperCase()}</a> : metric.sourceId.toUpperCase()}
                   {" · "}{metric.provenance?.[locale] ?? translate(locale, { en: "Scope unverified", th: "ยังไม่ยืนยันขอบเขตพื้นที่", zh: "地理范围未核实" })}
                 </span>
                 <span className="city-qm-lab">{metric.referenceLabel?.[locale] ?? translate(locale, { en: "Reference seed · period unverified", th: "ข้อมูลตั้งต้นอ้างอิง · ยังไม่ยืนยันช่วงเวลา", zh: "参考种子数据 · 观测期未核实" })}</span>

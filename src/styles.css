@@ -13778,6 +13778,8 @@ main .rankings-page .rankings-column > .section + .section { margin-top: 16px; }
 .map-coordinate-note { margin-block: 8px; font: 400 var(--text-body)/1.45 var(--font); max-width: 72ch; color: var(--2); }
 .map-dashboard .map-coordinate-note.section { width: auto; padding: 0; margin: 8px 0; font-size: var(--text-micro); }
 .city-hero-context.section { margin-block: 8px; padding-block: 0; font: 400 var(--text-micro)/1.45 var(--font); overflow-wrap: anywhere; }
+.city-dossier-edition.section { padding-block: 0; }
+.city-dossier-edition p { margin: 4px 0; font: 400 var(--text-micro)/1.45 var(--font); }
 
 /* ─── Field Operations & Delivery Evidence (Homepage) ─── */
 .home-field-ops-section {

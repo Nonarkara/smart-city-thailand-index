@@ -45,6 +45,7 @@ export const RENDERED_RELEASE_GATES = [
   'node scripts/audit/page-budget.mjs --serve', 'node scripts/audit/demo-journey.mjs --serve',
   'node scripts/audit/map-journey.mjs --serve',
   'node scripts/audit/quick-metric-geometry.mjs --serve',
+  'node scripts/audit/dossier-edition.mjs',
   // The first-screen, page-bleed and chrome-cost gate, and the gate that
   // asks whether the page draws DIFFERENT LINES FOR DIFFERENT JOBS.
   'node scripts/audit/msh-audit.mjs --serve', 'node scripts/audit/border-roles.mjs --serve',

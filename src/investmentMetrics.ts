@@ -32,12 +32,32 @@ export function isInvestmentMetric(key: string): key is InvestmentMetricKey {
   return Object.hasOwnProperty.call(investmentMetrics, key);
 }
 
+// NESDC 2024p, provincial output per resident at current market prices.
+// Join on province AND value; a similarly named place or a revised seed
+// does not inherit this citation. These are not municipal measurements.
+const GPP_2024_PER_PERSON = new Map([["Phuket", 439652], ["Khon Kaen", 140255]]);
+const GPP_2024_TABLE = encodeURI("https://www.nesdc.go.th/wp-content/uploads/2026/06/ผลิตภัณฑ์ภาคและจังหวัดแบบปริมาณลูกโซ่-ฉบับ-พ.ศ.-2567-1.pdf#page=45");
+const GPP_2024_REFERENCE = {
+  source: GPP_2024_TABLE,
+  period: "2024 preliminary; current market prices; provincial GPP per person",
+  unit: "THB/person",
+  note: { en: "2024 preliminary · current prices", th: "2567 เบื้องต้น · ราคาประจำปี", zh: "2024 年初步数 · 按现价" },
+} as const;
+
+export function getCitedProvincialGpp(city: Pick<SmartCity, "province" | "metrics" | "status">) {
+  const value = GPP_2024_PER_PERSON.get(city.province);
+  return city.status !== "registered" && value !== undefined && value === city.metrics.gppPerCapita
+    ? GPP_2024_REFERENCE
+    : undefined;
+}
+
 export function investmentMetricDisplay(city: SmartCity, key: InvestmentMetricKey, locale: Locale) {
   const metric = investmentMetrics[key];
+  const citation = key === "gppPerCapita" ? getCitedProvincialGpp(city) : undefined;
   const amount = city.metrics[key];
   const suffix = key === "landPriceBaht" ? "/m²" : key === "fdiInflow" ? "M" : "";
   const note = amount == null ? undefined : key === "landPriceBaht"
     ? `${metric.note[locale]} · ${getLandPriceNote(city.province, locale)}`
-    : metric.note[locale];
-  return { label: metric.label[locale], value: amount == null ? "—" : `฿${amount.toLocaleString(locale)}${suffix}`, note, source: metric.source };
+    : (citation ?? metric).note[locale];
+  return { label: metric.label[locale], value: amount == null ? "—" : `฿${amount.toLocaleString(locale)}${suffix}`, note, source: (citation ?? metric).source };
 }
