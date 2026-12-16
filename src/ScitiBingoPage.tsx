@@ -85,14 +85,7 @@ const POOL: BingoTerm[] = [
   { id:"gov8", dim:"governance", emoji:"🔍", label:{ en:"Transpa­rency Audit", th:"ตรวจสอบโปร่งใส", zh:"透明度审计" }, hint:{ en:"outsiders verify what the city claims", th:"บุคคลภายนอกตรวจสอบคำกล่าวอ้างเมือง", zh:"外部机构核实城市的陈述" } },
 ];
 
-/**
- * Bingo cell colours are graphic-first AND type-bearing: the number stamp
- * sits in --cell-color on the cell face, and the back of a flipped card
- * carries a white label on the same colour. Two of the seven could not do
- * both — #E65100 was 3.56:1 for the stamp and 3.79:1 for the white label,
- * #00838F was 4.25:1 for the stamp. Both are stepped down here so the same
- * colour works as a ground for white and as type on the cell face.
- */
+// Dimension colours identify calls and revealed answers, never a card front.
 const DIM_COLORS: Record<SmartDimension,string> = { environment:"#2E7D32", economy:"#1565C0", mobility:"#6A1B9A", energy:"#A63E00", people:"#00707A", living:"#C62828", governance:"#37474F" };
 const DIM_LABELS: Record<SmartDimension,T3> = { environment:{en:"Environment",th:"สิ่งแวดล้อม",zh:"环境"}, economy:{en:"Economy",th:"เศรษฐกิจ",zh:"经济"}, mobility:{en:"Mobility",th:"การเดินทาง",zh:"出行"}, energy:{en:"Energy",th:"พลังงาน",zh:"能源"}, people:{en:"People",th:"พลเมือง",zh:"市民"}, living:{en:"Living",th:"การดำรงชีวิต",zh:"生活"}, governance:{en:"Governance",th:"การบริหาร",zh:"治理"} };
 const DIMS: SmartDimension[] = ["environment","economy","mobility","energy","people","living","governance"];
@@ -170,6 +163,14 @@ export default function ScitiBingoPage({ locale, onNavigate }: Props) {
   // Feedback bar
   const [feedback,setFeedback]=useState<Feedback|null>(null);
   const fbTimerRef=useRef<ReturnType<typeof setTimeout>|null>(null);
+  const wrongFlipTimerRef=useRef<ReturnType<typeof setTimeout>|null>(null);
+  const clearRoundTimers=useCallback(()=>{
+    if(fbTimerRef.current!==null) clearTimeout(fbTimerRef.current);
+    if(wrongFlipTimerRef.current!==null) clearTimeout(wrongFlipTimerRef.current);
+    fbTimerRef.current=null;
+    wrongFlipTimerRef.current=null;
+  },[]);
+  useEffect(()=>clearRoundTimers,[clearRoundTimers]);
 
   // rAF timer loop
   useEffect(()=>{
@@ -215,16 +216,16 @@ export default function ScitiBingoPage({ locale, onNavigate }: Props) {
   );
 
   const reset=useCallback((newSize?:GridSize)=>{
+    clearRoundTimers();
     const size=newSize??gridSize;
     const ns=Math.floor(Math.random()*1_000_000);
     setSeed(ns); setGridSize(size); setBoard(makeBoard(ns,size));
     setFlippedIds(new Set(size%2===1?["FREE"]:[]));
-    setClickCount(0); setCalledDims([]); setTargetDim(null);
+    setClickCount(0); setCalledDims([]); setTargetDim(null); setAnimatingId(null);
     setWon(false); setGameStarted(false); setElapsed(0);
     startTimeRef.current=null;
     setFeedback(null);
-    if(fbTimerRef.current) clearTimeout(fbTimerRef.current);
-  },[gridSize]);
+  },[gridSize,clearRoundTimers]);
 
   // Board dimensions are external input: clamp in the measurement callback,
   // not in a second effect triggered by state written by the first effect.
@@ -265,7 +266,10 @@ export default function ScitiBingoPage({ locale, onNavigate }: Props) {
       if(checkBingo(next,board,gridSize)) setWon(true);
     } else {
       setAnimatingId(cell.id);
-      setTimeout(()=>setAnimatingId(null),1500);
+      wrongFlipTimerRef.current=setTimeout(()=>{
+        wrongFlipTimerRef.current=null;
+        setAnimatingId(null);
+      },1500);
     }
   },[flippedIds,animatingId,targetDim,board,gridSize,won,showFeedback]);
 
@@ -280,16 +284,14 @@ export default function ScitiBingoPage({ locale, onNavigate }: Props) {
         const isFlipped=flippedIds.has(cell.id);
         const isAnim=animatingId===cell.id;
         const isFree=cell.id==="FREE";
-        const color=DIM_COLORS[cell.dim];
         const showBack=!isFree&&(isFlipped||isAnim);
         const disabled=isFree||!targetDim||isFlipped||Boolean(animatingId)||won;
         const cardNumber=String(index).padStart(2,"0");
         return(
           <button key={cell.id}
             className={`bingo-cell${showBack?" bingo-cell-marked":""}${isFree?" bingo-cell-free":""}${isAnim?" bingo-cell-wrong":""}${!targetDim&&!isFree?" bingo-cell-waiting":""}`}
-            style={{"--cell-color": color} as React.CSSProperties}
-            onClick={()=>handleClick(cell)} aria-pressed={showBack} aria-label={isFree ? t({en:"Free cell",th:"ช่องฟรี",zh:"免费格"}) : `${cardNumber} ${plain(t(cell.label))}`} disabled={disabled}>
-            <div className="bingo-card-front">
+            onClick={()=>handleClick(cell)} aria-pressed={showBack} aria-label={isFree ? t({en:"Free cell",th:"ช่องฟรี",zh:"免费格"}) : `${cardNumber} ${plain(t(cell.label))}${showBack ? ` · Smart ${t(DIM_LABELS[cell.dim])}` : ""}`} disabled={disabled}>
+            <div className="bingo-card-front" aria-hidden={showBack}>
               {isFree?(
                 <div className="bingo-free-content">
                   <span className="bingo-free-stamp">★</span>
@@ -298,14 +300,14 @@ export default function ScitiBingoPage({ locale, onNavigate }: Props) {
               ):(
                 <>
                   <span className="bingo-cell-num">{cardNumber}</span>
-                  <span className="bingo-cell-emoji">{cell.dim[0].toUpperCase()}</span>
+                  <span className="bingo-cell-emoji" aria-hidden="true">{cell.emoji}</span>
                   <span className="bingo-cell-text">{t(cell.label)}</span>
                 </>
               )}
             </div>
             {!isFree&&(
-              <div className="bingo-card-back" style={{background:color}}>
-                <img src={DIM_LOGOS[cell.dim]} alt={`Smart ${t(DIM_LABELS[cell.dim])}`} className="bingo-logo-img" loading="lazy"/>
+              <div className="bingo-card-back" aria-hidden={!showBack} style={{background:DIM_COLORS[cell.dim]}}>
+                <img src={DIM_LOGOS[cell.dim]} alt="" className="bingo-logo-img" loading="lazy"/>
                 <span className="bingo-back-label">Smart {t(DIM_LABELS[cell.dim])}</span>
               </div>
             )}
@@ -402,9 +404,9 @@ export default function ScitiBingoPage({ locale, onNavigate }: Props) {
           {!targetDim&&(
             <p className="bingo-board-hint-top">{t({en:"Choose a Stage Caller dimension first. Cards open after the call.",th:"เลือกมิติจากผู้ประกาศก่อน แล้วการ์ดจึงจะเปิดให้เล่น",zh:"请先选择舞台主持的维度，之后卡片才会打开。"})}</p>
           )}
-          {feedback&&(
+          <div role="status" aria-atomic="true">{feedback&&(
             <div className={`bingo-feedback${feedback.correct?" bingo-feedback-correct":" bingo-feedback-wrong"}`}>
-              <span className="bingo-feedback-icon">{feedback.correct?"✓":"✗"}</span>
+              <span className="bingo-feedback-icon" aria-hidden="true">{feedback.correct?"✓":"✗"}</span>
               <div className="bingo-feedback-body">
                 {feedback.correct?(
                   <><strong>{t(feedback.cell.label)}</strong>{" "}{t({en:`belongs to Smart ${t(DIM_LABELS[feedback.cell.dim])}.`,th:`อยู่ใน Smart ${t(DIM_LABELS[feedback.cell.dim])}`,zh:`属于Smart ${t(DIM_LABELS[feedback.cell.dim])}。`})}{" · "}<span className="bingo-feedback-hint">{t(feedback.cell.hint)}</span></>
@@ -413,7 +415,7 @@ export default function ScitiBingoPage({ locale, onNavigate }: Props) {
                 )}
               </div>
             </div>
-          )}
+          )}</div>
           {grid}
           <p className="bingo-board-hint">{t({en:"Match cards to the moderator's call.",th:"จับคู่การ์ดกับที่ผู้ประกาศบอก",zh:"将卡片与主持人的呼叫匹配。"})}</p>
         </div>

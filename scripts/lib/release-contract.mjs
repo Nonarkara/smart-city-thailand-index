@@ -64,6 +64,7 @@ export const RENDERED_RELEASE_GATES = [
   'node scripts/audit/home-trust.mjs --serve',
   'node scripts/audit/compact-reading.mjs --serve',
   'node scripts/audit/a11y-axe.mjs --serve',
+  'node scripts/audit/bingo-fair-play.mjs --serve',
 ];
 export function checkRenderedValidationRun(run, expectedHead) {
   checkValidationRun(run, expectedHead);

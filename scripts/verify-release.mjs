@@ -51,6 +51,41 @@ for (const name of ['cities-summary.csv', 'city-facts.csv']) {
     )), 'registry-only estimates leaked into the fact export');
   }
 }
+
+// Two published files sit outside the API's honesty layer: the crawler dataset
+// and the 118-city download offered on /, /methodology and /audit. Both are
+// static, and both used to publish the registry's default baseline (39.5 / gamma)
+// as if 69 registered promotion zones had been measured — which ranked
+// wangchan-valley, a real assessed city at 28.5, last of 118. context.md and
+// docs/audits/2026-10-28-city-introductions.md both rule that registered
+// profiles omit the numeric assessment.
+const BASELINE = '39.5';
+function checkUnscored(rows, label, shape) {
+  const unassessed = rows.filter(row => row[shape.status] === 'unassessed');
+  assert.equal(unassessed.length, 69, `${label}: expected 69 unassessed zones`);
+  for (const row of unassessed) {
+    for (const key of shape.blank) {
+      const value = row[key];
+      assert.ok(value === null || value === undefined || value === '',
+        `${label}: ${row.id}.${key} carries a value for a zone that was never assessed`);
+    }
+  }
+}
+const crawlerShape = { status: 'assessmentStatus', blank: ['rank', 'tier', 'compositeScore', 'scores'] };
+const downloadShape = { status: 'assessment_status', blank: ['rank', 'tier', 'composite_score'] };
+const index = JSON.parse(await read('dist/data/cities.json'));
+assert.equal(index.cities.length, 118, 'crawler dataset: city count');
+assert.equal(index.meta.assessedCount, 49, 'crawler dataset: assessed count');
+assert.equal(index.meta.unassessedCount, 69, 'crawler dataset: unassessed count');
+checkUnscored(index.cities, 'dist/data/cities.json', crawlerShape);
+assert.ok(!JSON.stringify(index).includes(BASELINE), 'dist/data/cities.json still publishes the registry baseline');
+checkUnscored((await (await request('/data/cities.json')).json()).cities, '/data/cities.json', crawlerShape);
+const download = await (await request('/downloads/SCITI-2026-cities-dataset.csv', 200, 'text/csv')).text();
+const downloadRows = parse(download, { columns: true, bom: true, skip_empty_lines: true });
+assert.equal(downloadRows.length, 118, 'download: row count');
+checkUnscored(downloadRows, '/downloads/SCITI-2026-cities-dataset.csv', downloadShape);
+assert.ok(!download.includes(BASELINE), 'the 118-city download still publishes the registry baseline');
+
 for (const status of ['certified', 'promotion', 'registered']) {
   const payload = await (await request(`/api/cities?status=${status}&sort=economy`)).json();
   checkCityIndex(payload, expected.filter(city => city.status === status));

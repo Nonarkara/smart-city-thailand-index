@@ -1,6 +1,7 @@
 // scripts/generate-cities-json.mjs
 // Post-build: generates dist/data/cities.json so AI agents and crawlers can
-// access all 118 city scores without running JavaScript.
+// read the index without running JavaScript. 118 records; 49 carry a measured
+// score and 69 are registered promotion zones that have not been assessed.
 // Pattern: same esbuild approach as generate-city-og-pages.mjs
 import esbuild from "esbuild";
 import { writeFileSync, mkdirSync, unlinkSync } from "fs";
@@ -37,30 +38,47 @@ writeFileSync(tmpFile, bundleResult.outputFiles[0].text);
 const { allCities } = await import(pathToFileURL(tmpFile).href);
 unlinkSync(tmpFile);
 
-// Project only the fields that matter for AI/search consumption
-const cities = allCities.map(c => ({
-  id: c.id,
-  nameEn: c.nameEn,
-  nameTh: c.nameTh,
-  province: c.province,
-  provinceTh: c.provinceTh ?? null,
-  region: c.region,
-  tier: c.tier,
-  reality: c.reality,
-  league: c.league ?? null,
-  compositeScore: c.compositeScore,
-  scores: c.scores,
-  dataConfidence: c.dataConfidence ?? null,
-  smartDimensions: c.smartDimensions ?? [],
-  gppPerCapita: c.metrics?.gppPerCapita ?? null,
-  tagline: c.tagline ?? null,
-  taglineTh: c.taglineTh ?? null,
-  rank: null, // filled below after sort
-}));
+// Registered promotion zones carry a default baseline in the raw registry
+// (39.5 / gamma), not a measurement. The API and /api/exports/cities-summary.csv
+// already publish them as null, and /rankings renders them as "—" and
+// "Unassessed". This file exists to be cited, so it must not publish the
+// baseline as if it were a score: context.md and
+// docs/audits/2026-10-28-city-introductions.md both rule on it.
+const isUnassessed = c => c.status === "registered";
 
-// Sort by compositeScore descending and add rank
-cities.sort((a, b) => b.compositeScore - a.compositeScore);
-cities.forEach((c, i) => { c.rank = i + 1; });
+// Project only the fields that matter for AI/search consumption
+const cities = allCities.map(c => {
+  const unassessed = isUnassessed(c);
+  return {
+    id: c.id,
+    nameEn: c.nameEn,
+    nameTh: c.nameTh,
+    province: c.province,
+    provinceTh: c.provinceTh ?? null,
+    region: c.region,
+    tier: unassessed ? null : c.tier,
+    reality: c.reality,
+    league: c.league ?? null,
+    assessmentStatus: unassessed ? "unassessed" : "curated_estimate",
+    compositeScore: unassessed ? null : c.compositeScore,
+    scores: unassessed ? null : c.scores,
+    dataConfidence: c.dataConfidence ?? null,
+    smartDimensions: c.smartDimensions ?? [],
+    gppPerCapita: c.metrics?.gppPerCapita ?? null,
+    tagline: c.tagline ?? null,
+    taglineTh: c.taglineTh ?? null,
+    rank: null, // filled below, assessed only
+  };
+});
+
+// Assessed cities rank 1..n by score descending. Unassessed sort last and
+// carry no rank, matching the rank column on /rankings.
+cities.sort((a, b) => {
+  if (a.compositeScore === null) return b.compositeScore === null ? 0 : 1;
+  if (b.compositeScore === null) return -1;
+  return b.compositeScore - a.compositeScore;
+});
+cities.forEach((c, i) => { if (c.compositeScore !== null) c.rank = i + 1; });
 
 const output = {
   meta: {
@@ -70,6 +88,11 @@ const output = {
     license: "https://creativecommons.org/licenses/by/4.0/",
     creator: "depa — Digital Economy Promotion Agency",
     count: cities.length,
+    assessedCount: cities.filter(c => c.compositeScore !== null).length,
+    unassessedCount: cities.filter(c => c.compositeScore === null).length,
+    assessmentNote:
+      "compositeScore, tier, scores and rank are null for the registered promotion zones depa has not yet assessed. " +
+      "A null is an absence of measurement, not a low score. dataConfidence and the record's own tagline say the same thing.",
     pillars: {
       livability:   { weight: 0.25, key: "livability" },
       economy:      { weight: 0.20, key: "economy" },

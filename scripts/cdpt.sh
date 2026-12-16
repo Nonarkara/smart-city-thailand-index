@@ -164,6 +164,7 @@ ok "every planted defect caught; the clean build quiet"
 # ran and the 44 px rule was unenforced.
 node scripts/audit/tap-targets.mjs --serve >"$LOG_DIR/cdpt-tap.log" 2>&1 || { tail -30 "$LOG_DIR/cdpt-tap.log"; die "tap targets: an interactive control is below the floor the law sets for its class"; }
 node scripts/audit/a11y-axe.mjs --serve >"$LOG_DIR/cdpt-a11y.log" 2>&1 || { tail -30 "$LOG_DIR/cdpt-a11y.log"; die "accessibility: a WCAG 2.2 A/AA violation on an audited page"; }
+node scripts/audit/bingo-fair-play.mjs --serve >"$LOG_DIR/cdpt-bingo.log" 2>&1 || { tail -30 "$LOG_DIR/cdpt-bingo.log"; die "Bingo: leaked category cues or broken card geometry"; }
 node scripts/audit/falsify-tap-targets.mjs >"$LOG_DIR/cdpt-falsify-tap.log" 2>&1 || { tail -30 "$LOG_DIR/cdpt-falsify-tap.log"; die "the tap-target gate no longer discriminates: a planted defect went uncaught"; }
 ok "every interactive target meets its floor; the gate still fires on planted defects"
 

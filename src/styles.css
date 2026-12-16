@@ -10541,13 +10541,12 @@ body:has(.bingo-page) { overflow: hidden; }
 .bingo-grid-6x6 { grid-template-columns: repeat(6, 1fr); }
 .bingo-grid-7x7 { grid-template-columns: repeat(7, 1fr); }
 
-/* ── Cells — board-game card with a dimension color stripe, a number stamp,
-       a generous emoji, and a label. Square tiles, hairline borders, no
+/* ── Cells — neutral face with a number stamp, term emoji and label.
+       Category colour belongs to the reveal. Square tiles, hairline borders, no
        radius, no shadow. The "lift" comes from the 5px gutter between cells,
        not from depth. */
 .bingo-cell {
   border: 1px solid var(--4);
-  border-top: 4px solid var(--cell-color, var(--4));
   padding: 0;
   cursor: pointer;
   position: relative;
@@ -10560,20 +10559,8 @@ body:has(.bingo-page) { overflow: hidden; }
   overflow: hidden;
 }
 .bingo-cell:disabled { cursor: default; opacity: 1; }
-/* The waiting state used to dim the whole card front to opacity .68.
-   * Group opacity multiplies the TEXT as well as the ground, so the
-   * dimension-coloured card number fell from 4.91:1 to 2.75:1 and
-   * every one of the 24 cards failed AA. The dim now lives on the
-   * card's own ground and its label — never on the number, which is
-   * the one thing on the card that has to be read. */
+/* Waiting changes the ground, not the card number's ink. */
 .bingo-cell-waiting .bingo-card-front { background: var(--5); }
-.bingo-cell-waiting .bingo-cell-num {
-  /* The same dimension hue, darkened with the colour-mix() idiom the
-     claim badges already use. It reads as that dimension and clears
-     AA at 6.73:1 on the dimmed face; at full strength it was 4.38:1. */
-  opacity: 1;
-  color: color-mix(in srgb, var(--cell-color, var(--3)) 80%, #000);
-}
 .bingo-cell-waiting .bingo-cell-text { opacity: .68; }
 .bingo-cell-waiting .bingo-cell-emoji { opacity: .68; }
 .bingo-cell:hover:not(.bingo-cell-marked):not(.bingo-cell-free):not(:disabled) .bingo-card-front { background: var(--surface-hover); }
@@ -10590,7 +10577,7 @@ body:has(.bingo-page) { overflow: hidden; }
   justify-content: center;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  transition: transform .45s cubic-bezier(.4,0,.2,1);
+  transition: transform .24s cubic-bezier(.22,1,.36,1);
   overflow: hidden;
 }
 .bingo-card-front {
@@ -10606,10 +10593,13 @@ body:has(.bingo-page) { overflow: hidden; }
 .bingo-cell-marked .bingo-card-back,
 .bingo-cell-wrong .bingo-card-back   { transform: rotateY(0deg); }
 .bingo-cell-wrong .bingo-card-back   { outline: 3px solid #ff4444; outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) {
+  .bingo-card-front, .bingo-card-back { transition: none; }
+}
 
 /* FREE cell — board-game centre stamp */
 .bingo-free-content { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; width: 100%; gap: 2px; }
-.bingo-free-stamp   { font: 800 clamp(1rem, 5vw, 1.6rem) var(--mono); color: var(--cell-color, var(--3)); line-height: 1; letter-spacing: .04em; }
+.bingo-free-stamp   { font: 800 clamp(1rem, 5vw, 1.6rem) var(--mono); color: var(--ink); line-height: 1; letter-spacing: .04em; }
 .bingo-free-label   { font: 700 var(--text-micro) var(--mono); letter-spacing: .12em; color: var(--ink); text-transform: uppercase; margin-top: 2px; }
 
 /* Cell front content — number stamp + emoji + label. Each scales with grid
@@ -10620,7 +10610,7 @@ body:has(.bingo-page) { overflow: hidden; }
   top: clamp(4px, 1.4vw, 8px);
   left: clamp(4px, 1.4vw, 6px);
   font: 700 clamp(0.7rem, 2.4vw, 0.85rem) var(--mono);
-  color: var(--cell-color, var(--3));
+  color: var(--ink);
   letter-spacing: .06em;
   line-height: 1;
   z-index: 2;
@@ -15071,8 +15061,13 @@ html[lang="th"] .dashboard-home .home-city-guide .cinematic-hero-title {
    ~23px per line at 14px. 1.6 (22.4px) separates stacked marks from the line
    above; 2.0 plus padding double-spaced a two-line note (measured 60px -> 45px).
    Specificity already beats the base rule, so no !important. */
+/* 2.0, not 1.6: Thai stacks tone marks above the line box, so the ink sits ~3.6px
+   over the top edge of a band that has no headroom of its own. Measured on the
+   collide gate at /city/phuket@th@390 (fires above 1.5px): 1.6 -> 3.6px, 1.7 ->
+   2.6px, 1.8/1.9 -> 1.6px, 2.0 -> clear, and 2.0 is clear for all six note
+   variants at both 390 and 1440. Non-Slop Thai floor is 1.5; it sets no cap. */
 html[lang="th"] .investment-fit-note {
-  line-height: 1.6;
+  line-height: 2.0;
 }
 
 .compare-col-investment-list .compare-metric-source {

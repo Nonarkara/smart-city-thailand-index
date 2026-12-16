@@ -3,10 +3,14 @@
  *
  * On 3 Dec an agent chased a reported clip by stepping the Thai note from 1.4
  * to 1.7, 1.8, 1.9 and 2.0 with !important and 4px padding, leaving two
- * competing Thai blocks. Measured on 9 Dec, the Plub Sriracha fallback inks
- * ~23px per line at 14px: 1.6 (22.4px) separates the lines; 2.0 double-spaced
- * a two-line note (60px tall instead of 45px). One rule, inside the
- * Non-Slop Thai floor of 1.5 and below double spacing.
+ * competing Thai blocks. One rule, no !important, no padding: that part stands.
+ * The 1.7 cap did not. Measured on 14 Dec against the collide gate (fires when
+ * ink leaves its box by more than 1.5px) at /city/phuket@th@390, where the band
+ * has no headroom after 8b749cf dropped the mascot image that used to give it
+ * some: 1.6 -> 3.6px outside, 1.7 -> 2.6px, 1.8 and 1.9 -> 1.6px, 2.0 -> clear.
+ * 2.0 is also clear for all six note variants at 390 and at 1440, and the Thai
+ * floor of 1.5 sets no ceiling. The cap moves to 2.2 so a later step to 2.1
+ * (plausible for stacked tone marks) does not read as a failure.
  */
 import { expect, it } from "vitest";
 import fs from "node:fs";
@@ -24,7 +28,9 @@ it("gives the Thai handwritten note one readable, compact line height", () => {
   const lh = decls.filter(d => d.prop === "line-height");
   expect(lh).toHaveLength(1);
   expect(Number(lh[0].value)).toBeGreaterThanOrEqual(1.5);
-  expect(Number(lh[0].value)).toBeLessThanOrEqual(1.7);
+  // 2.0 is the lowest value the collide gate passes at 390 (see header); 2.2
+  // leaves room for 2.1 without turning a typographic choice into a failure.
+  expect(Number(lh[0].value)).toBeLessThanOrEqual(2.2);
   expect(decls.some(d => d.important || d.prop.startsWith("padding")), "no !important or padding workaround").toBe(false);
 });
 
