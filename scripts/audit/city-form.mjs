@@ -92,7 +92,8 @@ try {
     await page.locator(".city-form-stage").scrollIntoViewIfNeeded();
     const box = await page.locator(".city-form-stage").boundingBox(), before = await page.evaluate(() => scrollY), touch = await context.newCDPSession(page);
     await touch.send("Input.synthesizeScrollGesture", { x: box.x + 150, y: Math.min(700, box.y + 200), yDistance: -260, speed: 900, gestureSourceType: "touch" });
-    assert.ok((await page.evaluate(() => scrollY)) - before > 120, "the model traps a thumb that wants to scroll the page");
+    // A slow machine reports the scroll late; a trapped thumb never moves the page at all.
+    await page.waitForFunction(from => scrollY - from > 120, before, { timeout: 10_000 }).catch(() => assert.fail("the model traps a thumb that wants to scroll the page"));
     // A fingertip near the middle of a dense town finds a building and says what it is.
     await page.locator(".city-form-stage").scrollIntoViewIfNeeded();
     const now = await page.locator(".city-form-stage").boundingBox();
@@ -139,6 +140,9 @@ try {
     await ready(page);
     await page.close();
   };
-  await Promise.all([holds(), asks(), lenses(390, 844, "th"), lenses(1440, 900, "en"), thumb(), without()]);
+  // Two at a time: every page here is drawn in software on a build machine.
+  await Promise.all([thumb(), asks()]);
+  await Promise.all([lenses(390, 844, "th"), without()]);
+  await Promise.all([lenses(1440, 900, "en"), holds()]);
   console.log("PASS city form: nothing fetched early, six lenses drawn and distinct at 390 and 1440, thumb scrolls, still means still, pause holds, a lost picture returns, no-3D and unplaced fallbacks");
 } finally { await browser?.close(); await server?.close(); }
