@@ -1,6 +1,35 @@
 # SCITI — Smart City Thailand Index
 ## Project Context
 
+## The 3D city tab · 27 December 2026
+
+Every dossier has a second tab, `?section=form&lens=…`: a 2 × 2 km architect's
+model that turns slowly, with labels floating over real places and seven ways to
+look at it (heights, satellite photo, figure-ground, green, Lynch, Hillier, on foot).
+
+**Design read.** A white card model on a studio table. The city is the one
+dominant thing; one number per lens; orange marks only the subject.
+
+**Law.** Each square is centred on a named OpenStreetMap object, never a centroid.
+Three cities have no public location (`tai-yong`, `khao-khun-song`,
+`phuket-tinicon`) and the tab says so. A height is drawn only when somebody
+recorded or measured it; otherwise the outline lies flat. Heights are drawn 2×
+and the page says so. None of it enters the SCITI score.
+
+**Engine.** `src/cityForm/engine.ts`, plain WebGL2, about 6 kB. No map library, no
+key. Nothing loads until the tab opens. Only the photo lens calls an outside
+service (Esri World Imagery).
+
+**Re-bake** (rare: a new city, or a moved anchor in `scripts/city-form/anchors.json`).
+City Hub's own measurers do the work, so its checkout must sit beside this one:
+`measure.mjs --hub <hub> --raw R` · `image.mjs --osm O` · `water.mjs --hub <hub> --water W` ·
+`tiles.py T.json` · `heights.py R H T.json` · `pack.mjs --raw R --heights H --osm O --water W`.
+Every step resumes, and results are committed in `public/data/form/`.
+
+**Guards.** `src/cityFormIntegrity.test.ts` (figures equal what is drawn; a height
+always has a source) and `scripts/audit/city-form.mjs` (each lens shows its own
+subject, a thumb still scrolls the page, fallbacks work).
+
 ## Map task geometry · 4 November 2026
 Design read: locate a legacy city reference point, open its dossier, and see the limits beside that decision. Reference: Vignelli Unigrid map-and-index alignment. Named grid: column, with the map dominant, filters at its edge and regional readouts beside it on desktop. Nong Plub's commissioned guide and photograph disclosure remain after the operating surface; the former repeated introduction/context/title bands must not precede it. Existing palette and intentional typography remain protected (no project STYLE.md is present).
 

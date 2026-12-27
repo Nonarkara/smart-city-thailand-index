@@ -46,6 +46,8 @@ export const RENDERED_RELEASE_GATES = [
   'node scripts/audit/map-journey.mjs --serve',
   'node scripts/audit/quick-metric-geometry.mjs --serve',
   'node scripts/audit/dossier-edition.mjs',
+  // The 3D city tab: every lens draws its own subject, a thumb still scrolls the page.
+  'node scripts/audit/city-form.mjs --serve',
   // The first-screen, page-bleed and chrome-cost gate, and the gate that
   // asks whether the page draws DIFFERENT LINES FOR DIFFERENT JOBS.
   'node scripts/audit/msh-audit.mjs --serve', 'node scripts/audit/border-roles.mjs --serve',

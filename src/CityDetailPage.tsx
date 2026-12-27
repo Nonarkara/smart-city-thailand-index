@@ -1,5 +1,5 @@
 import { investmentMetricDisplay, investmentMetrics } from "./investmentMetrics";
-import { useMemo } from "react";
+import { lazy, Suspense, useMemo } from "react";
 import researchSnapshot from "./researchSnapshot.json";
 import CityEvidenceSummary from "./CityEvidenceSummary";
 import AbsorptionReadout from "./AbsorptionReadout";
@@ -38,6 +38,8 @@ import { allCities } from "./cityData";
 import { getCityFacts } from "./cityFacts";
 import DossierTabs from "./DossierTabs";
 import InvestmentFit from "./InvestmentFit";
+// Its own chunk: the figures come with it, the 3D engine only when the tab is on screen.
+const CityForm = lazy(() => import("./CityForm"));
 
 interface Props {
   cityId: string;
@@ -994,9 +996,9 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
   ];
 
 const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
-  en: ["Overview", "Analysis", "Execution", "Evidence", "Next Steps"],
-  th: ["ภาพรวม", "วิเคราะห์", "ดำเนินการ", "หลักฐาน", "ก้าวต่อไป"],
-  zh: ["概览", "分析", "执行", "证据", "下一步"],
+  en: ["Overview", "3D city", "Analysis", "Execution", "Evidence", "Next Steps"],
+  th: ["ภาพรวม", "เมือง 3 มิติ", "วิเคราะห์", "ดำเนินการ", "หลักฐาน", "ก้าวต่อไป"],
+  zh: ["概览", "3D 城市", "分析", "执行", "证据", "下一步"],
 };
 
 
@@ -1153,6 +1155,9 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
             ← {translate(locale, { en: "Back to rankings", th: "กลับไปอันดับ", zh: "返回排名" })}
           </button>
           
+          <a href="?section=form" data-dossier-tab="form" className="city-form-enter">
+            {translate(locale, { en: "Walk around it in 3D", th: "เดินดูเมืองแบบ 3 มิติ", zh: "三维环视城市" })} →
+          </a>
           <button
             className="btn btn-secondary"
             onClick={() => onNavigate(`/canvas/${cityId}`)}
@@ -1383,7 +1388,13 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
       })()}
         </div>
 
-        {/* ─── TAB 2 · Analysis ─── */}
+        {/* ─── TAB 2 · 3D city ─── */}
+
+        <div className="dossier-tab-content">
+          <Suspense fallback={null}><CityForm key={cityId} cityId={cityId} cityName={cityName} locale={locale} onNavigate={onNavigate} /></Suspense>
+        </div>
+
+        {/* ─── TAB 3 · Analysis ─── */}
 
         <div className="dossier-tab-content">
           {isRegisteredProfile ? pendingAssessment({
@@ -1776,7 +1787,7 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
           </>}
         </div>
 
-        {/* ─── TAB 3 · Execution ─── */}
+        {/* ─── TAB 4 · Execution ─── */}
 
         <div className="dossier-tab-content">
           {isRegisteredProfile ? pendingAssessment({
@@ -1941,7 +1952,7 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
           </>}
         </div>
 
-        {/* ─── TAB 4 · Evidence ─── */}
+        {/* ─── TAB 5 · Evidence ─── */}
 
         <div className="dossier-tab-content">
 
@@ -2063,7 +2074,7 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
       )}
         </div>
 
-        {/* ─── TAB 5 · Next Steps ─── */}
+        {/* ─── TAB 6 · Next Steps ─── */}
 
         <div className="dossier-tab-content">
 

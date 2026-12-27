@@ -61,7 +61,7 @@ it("supports arrow-key navigation with focus following the selected tab",()=>{
 
 it("opens the Evidence section from a copied dossier URL", () => {
   window.history.replaceState(null, "", "/city/phuket/?section=evidence");
-  const labels = ["Overview", "Analysis", "Execution", "Evidence", "Next Steps"];
+  const labels = ["Overview", "3D city", "Analysis", "Execution", "Evidence", "Next Steps"];
   render(<DossierTabs locale="en" labels={labels}>
     {labels.map(label => <p key={label}>{label} content</p>)}
   </DossierTabs>);

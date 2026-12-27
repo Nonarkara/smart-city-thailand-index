@@ -1,0 +1,1152 @@
+{
+ "bang-saray": {
+  "osm": "node/1756929313",
+  "lat": 12.76403,
+  "lng": 100.89122,
+  "name": {
+   "en": "Bang Saray town",
+   "th": "ตัวเมืองบางเสร่",
+   "zh": "邦沙莱镇"
+  }
+ },
+ "chachoengsao": {
+  "osm": "way/334736742",
+  "lat": 13.67335,
+  "lng": 101.06643,
+  "name": {
+   "en": "Wat Sothon Wararam",
+   "th": "วัดโสธรวรารามวรวิหาร",
+   "zh": "梭通寺"
+  }
+ },
+ "chanthaburi": {
+  "osm": "way/303429077",
+  "lat": 12.60924,
+  "lng": 102.11865,
+  "name": {
+   "en": "Cathedral of the Immaculate Conception",
+   "th": "อาสนวิหารพระนางมารีอาปฏิสนธินิรมล",
+   "zh": "圣母无原罪主教座堂"
+  }
+ },
+ "chiang-mai-old-town": {
+  "osm": "way/93413945",
+  "lat": 18.78695,
+  "lng": 98.98657,
+  "name": {
+   "en": "Wat Chedi Luang",
+   "th": "วัดเจดีย์หลวง",
+   "zh": "契迪龙寺"
+  }
+ },
+ "chiang-rai": {
+  "osm": "way/487637817",
+  "lat": 19.90716,
+  "lng": 99.83099,
+  "name": {
+   "en": "Chiang Rai Clock Tower",
+   "th": "หอนาฬิกาเชียงราย",
+   "zh": "清莱钟楼"
+  }
+ },
+ "cmu-smart-city": {
+  "osm": "relation/14520615",
+  "lat": 18.80729,
+  "lng": 98.95045,
+  "name": {
+   "en": "Ang Kaew Reservoir, CMU",
+   "th": "อ่างแก้ว",
+   "zh": "清迈大学静心湖"
+  }
+ },
+ "hat-yai": {
+  "osm": "way/101939902",
+  "lat": 7.00394,
+  "lng": 100.46758,
+  "name": {
+   "en": "Hat Yai Junction",
+   "th": "สถานีรถไฟชุมทางหาดใหญ่",
+   "zh": "合艾火车站"
+  }
+ },
+ "khon-kaen": {
+  "osm": "node/1239476228",
+  "lat": 16.4389,
+  "lng": 102.8362,
+  "name": {
+   "en": "Khon Kaen City Clock Tower",
+   "th": "หอนาฬิกานครขอนแก่น",
+   "zh": "孔敬市钟楼"
+  }
+ },
+ "klong-phadung": {
+  "osm": "relation/18050303",
+  "lat": 13.74067,
+  "lng": 100.517,
+  "name": {
+   "en": "Hua Lamphong Station",
+   "th": "สถานีรถไฟกรุงเทพ",
+   "zh": "曼谷华南蓬火车站"
+  }
+ },
+ "korat": {
+  "osm": "way/549315244",
+  "lat": 14.97473,
+  "lng": 102.09812,
+  "name": {
+   "en": "Thao Suranari Monument",
+   "th": "อนุสาวรีย์ท้าวสุรนารี",
+   "zh": "陶素拉纳里纪念碑"
+  }
+ },
+ "krabi": {
+  "osm": "way/242800862",
+  "lat": 8.06269,
+  "lng": 98.91294,
+  "name": {
+   "en": "Wat Kaew Korawaram",
+   "th": "วัดแก้วโกรวาราม",
+   "zh": "乔戈拉瓦兰寺"
+  }
+ },
+ "lampang": {
+  "osm": "node/1921487077",
+  "lat": 18.28888,
+  "lng": 99.4909,
+  "name": {
+   "en": "Lampang Clock Tower",
+   "th": "หอนาฬิกาลำปาง",
+   "zh": "南邦钟楼"
+  }
+ },
+ "mae-moh": {
+  "osm": "way/1551359202",
+  "lat": 18.2755,
+  "lng": 99.65051,
+  "name": {
+   "en": "Mae Moh District Office",
+   "th": "ที่ว่าการอำเภอแม่เมาะ",
+   "zh": "湄莫县公署"
+  }
+ },
+ "maesai": {
+  "osm": "way/106085064",
+  "lat": 20.42811,
+  "lng": 99.88322,
+  "name": {
+   "en": "Mae Sai District Office",
+   "th": "ที่ว่าการอำเภอแม่สาย",
+   "zh": "美塞县公署"
+  }
+ },
+ "makkasan": {
+  "osm": "relation/16342396",
+  "lat": 13.75099,
+  "lng": 100.56095,
+  "name": {
+   "en": "Makkasan Station",
+   "th": "สถานีมักกะสัน",
+   "zh": "马卡山站"
+  }
+ },
+ "nakhon-si-thammarat": {
+  "osm": "way/1577326779",
+  "lat": 8.41149,
+  "lng": 99.96625,
+  "name": {
+   "en": "Wat Phra Mahathat",
+   "th": "วัดพระมหาธาตุวรมหาวิหาร",
+   "zh": "洛坤玛哈泰寺"
+  }
+ },
+ "nakhonsawan": {
+  "osm": "relation/21395607",
+  "lat": 15.70211,
+  "lng": 100.13392,
+  "name": {
+   "en": "Wat Nakhon Sawan",
+   "th": "วัดนครสวรรค์",
+   "zh": "北榄坡寺"
+  }
+ },
+ "nan": {
+  "osm": "way/246657153",
+  "lat": 18.77424,
+  "lng": 100.77164,
+  "name": {
+   "en": "Wat Phumin",
+   "th": "วัดภูมินทร์",
+   "zh": "普明寺"
+  }
+ },
+ "narathiwat": {
+  "osm": "way/1585448717",
+  "lat": 6.43151,
+  "lng": 101.82279,
+  "name": {
+   "en": "Narathiwat Clock Tower",
+   "th": "หอนาฬิกานราธิวาส",
+   "zh": "那拉提瓦钟楼"
+  }
+ },
+ "nikhom-phatthana": {
+  "osm": "way/1563744425",
+  "lat": 12.83742,
+  "lng": 101.1965,
+  "name": {
+   "en": "Nikhom Phatthana Municipality Office",
+   "th": "สำนักงานเทศบาลเมืองนิคมพัฒนา",
+   "zh": "尼空帕他那市政厅"
+  }
+ },
+ "nonthaburi": {
+  "osm": "way/377171256",
+  "lat": 13.84169,
+  "lng": 100.49229,
+  "name": {
+   "en": "Old Nonthaburi Provincial Hall",
+   "th": "ศาลากลางจังหวัดนนทบุรี (หลังเก่า)",
+   "zh": "暖武里旧府公署"
+  }
+ },
+ "pattani": {
+  "osm": "way/1337106151",
+  "lat": 6.86211,
+  "lng": 101.25507,
+  "name": {
+   "en": "Pattani Central Mosque",
+   "th": "มัสยิดกลางปัตตานี",
+   "zh": "北大年中央清真寺"
+  }
+ },
+ "phangnga": {
+  "osm": "way/1553997731",
+  "lat": 8.44841,
+  "lng": 98.52535,
+  "name": {
+   "en": "Phang Nga Hospital",
+   "th": "โรงพยาบาลพังงา",
+   "zh": "攀牙医院"
+  }
+ },
+ "phichit": {
+  "osm": "way/886692073",
+  "lat": 16.44775,
+  "lng": 100.34654,
+  "name": {
+   "en": "Phichit Railway Station",
+   "th": "สถานีรถไฟพิจิตร",
+   "zh": "披集火车站"
+  }
+ },
+ "phitsanulok-muni": {
+  "osm": "way/1557305304",
+  "lat": 16.82352,
+  "lng": 100.26321,
+  "name": {
+   "en": "Wat Phra Si Rattana Mahathat",
+   "th": "วัดพระศรีรัตนมหาธาตุวรมหาวิหาร",
+   "zh": "彭世洛大舍利寺"
+  }
+ },
+ "phitsanulok-nu": {
+  "osm": "way/486039716",
+  "lat": 16.74271,
+  "lng": 100.19495,
+  "name": {
+   "en": "Naresuan University",
+   "th": "มหาวิทยาลัยนเรศวร",
+   "zh": "纳黎宣大学"
+  }
+ },
+ "phitsanulok-ppao": {
+  "osm": "relation/8836183",
+  "lat": 16.8171,
+  "lng": 100.34118,
+  "name": {
+   "en": "Phitsanulok PAO Office",
+   "th": "องค์การบริหารส่วนจังหวัดพิษณุโลก",
+   "zh": "彭世洛府行政机构"
+  }
+ },
+ "phlapphla": {
+  "osm": "node/8077449684",
+  "lat": 12.59981,
+  "lng": 102.13828,
+  "name": {
+   "en": "Phlapphla Narai town",
+   "th": "ตัวเมืองพลับพลานารายณ์",
+   "zh": "帕拉帕拉那莱镇"
+  }
+ },
+ "phra-ram-4": {
+  "osm": "way/608350816",
+  "lat": 13.7271,
+  "lng": 100.54677,
+  "name": {
+   "en": "One Bangkok",
+   "th": "วัน แบงค็อก",
+   "zh": "One Bangkok"
+  }
+ },
+ "phuket": {
+  "osm": "way/235838574",
+  "lat": 7.88478,
+  "lng": 98.38914,
+  "name": {
+   "en": "Phuket Old Town, Thalang Road",
+   "th": "ถนนถลาง",
+   "zh": "普吉老城他朗路"
+  }
+ },
+ "rattanakosin": {
+  "osm": "way/230010054",
+  "lat": 13.7515,
+  "lng": 100.49266,
+  "name": {
+   "en": "Wat Phra Kaew",
+   "th": "วัดพระศรีรัตนศาสดาราม",
+   "zh": "玉佛寺"
+  }
+ },
+ "rayong": {
+  "osm": "way/168899785",
+  "lat": 12.68284,
+  "lng": 101.27941,
+  "name": {
+   "en": "Wat Pa Pradu",
+   "th": "วัดป่าประดู่",
+   "zh": "帕巴都寺"
+  }
+ },
+ "reg-amnat-charoen": {
+  "osm": "relation/17957123",
+  "lat": 15.90148,
+  "lng": 104.62308,
+  "name": {
+   "en": "Amnat Charoen Provincial Hall",
+   "th": "ศาลากลางจังหวัดอำนาจเจริญ",
+   "zh": "安纳乍能府公署"
+  }
+ },
+ "reg-ang-thong": {
+  "osm": "way/1244099119",
+  "lat": 14.5899,
+  "lng": 100.45634,
+  "name": {
+   "en": "Wat Ang Thong",
+   "th": "วัดอ่างทองวรวิหาร",
+   "zh": "红统寺"
+  }
+ },
+ "reg-ayutthaya": {
+  "osm": "way/197512482",
+  "lat": 14.357,
+  "lng": 100.56752,
+  "name": {
+   "en": "Wat Mahathat",
+   "th": "วัดมหาธาตุ",
+   "zh": "玛哈泰寺"
+  }
+ },
+ "reg-bang-rak": {
+  "osm": "way/1391977396",
+  "lat": 13.72376,
+  "lng": 100.52927,
+  "name": {
+   "en": "Chong Nonsi Station",
+   "th": "สถานีช่องนนทรี",
+   "zh": "冲暖诗站"
+  }
+ },
+ "reg-bang-sue": {
+  "osm": "way/539144057",
+  "lat": 13.80398,
+  "lng": 100.54186,
+  "name": {
+   "en": "Krung Thep Aphiwat Central Terminal",
+   "th": "สถานีกลางกรุงเทพอภิวัฒน์",
+   "zh": "曼谷阿披瓦中央车站"
+  }
+ },
+ "reg-bangkok-noi": {
+  "osm": "relation/10888392",
+  "lat": 13.75782,
+  "lng": 100.48538,
+  "name": {
+   "en": "Siriraj Hospital",
+   "th": "โรงพยาบาลศิริราช",
+   "zh": "诗里拉吉医院"
+  }
+ },
+ "reg-bueng-kan": {
+  "osm": "way/40542225",
+  "lat": 18.36586,
+  "lng": 103.65115,
+  "name": {
+   "en": "Bueng Kan Clock Tower Circle",
+   "th": "วงเวียนหอนาฬิกาบึงกาฬ",
+   "zh": "汶干钟楼环岛"
+  }
+ },
+ "reg-buriram": {
+  "osm": "way/546214350",
+  "lat": 15.00322,
+  "lng": 103.10781,
+  "name": {
+   "en": "Buriram Railway Station",
+   "th": "สถานีรถไฟบุรีรัมย์",
+   "zh": "武里南火车站"
+  }
+ },
+ "reg-chainat": {
+  "osm": "relation/13610841",
+  "lat": 15.18517,
+  "lng": 100.1249,
+  "name": {
+   "en": "Chai Nat Provincial Hall",
+   "th": "ศาลากลางจังหวัดชัยนาท",
+   "zh": "猜纳府公署"
+  }
+ },
+ "reg-chaiyaphum": {
+  "osm": "node/3512350591",
+  "lat": 15.80688,
+  "lng": 102.0315,
+  "name": {
+   "en": "Phraya Lae Monument",
+   "th": "อนุสาวรีย์เจ้าพ่อพญาแล",
+   "zh": "昭坡披耶勒纪念碑"
+  }
+ },
+ "reg-chatuchak": {
+  "osm": "way/37911198",
+  "lat": 13.80027,
+  "lng": 100.55112,
+  "name": {
+   "en": "Chatuchak Weekend Market",
+   "th": "ตลาดนัดจตุจักร",
+   "zh": "乍都乍周末市场"
+  }
+ },
+ "reg-chiang-mai-pao": {
+  "osm": "way/249662758",
+  "lat": 18.78232,
+  "lng": 99.01696,
+  "name": {
+   "en": "Chiang Mai Railway Station",
+   "th": "สถานีรถไฟเชียงใหม่",
+   "zh": "清迈火车站"
+  }
+ },
+ "reg-chon-buri-muni": {
+  "osm": "node/14148430824",
+  "lat": 13.3637,
+  "lng": 100.98845,
+  "name": {
+   "en": "Wat Yai Intharam",
+   "th": "วัดใหญ่อินทาราม",
+   "zh": "大因陀罗寺"
+  }
+ },
+ "reg-chumphon": {
+  "osm": "node/259775569",
+  "lat": 10.50336,
+  "lng": 99.17593,
+  "name": {
+   "en": "Chumphon Railway Station",
+   "th": "สถานีรถไฟชุมพร",
+   "zh": "春蓬火车站"
+  }
+ },
+ "reg-din-daeng": {
+  "osm": "way/1319861882",
+  "lat": 13.76993,
+  "lng": 100.55316,
+  "name": {
+   "en": "Din Daeng District Office",
+   "th": "สำนักงานเขตดินแดง",
+   "zh": "丁当区公署"
+  }
+ },
+ "reg-hua-hin": {
+  "osm": "node/2415640455",
+  "lat": 12.56462,
+  "lng": 99.95517,
+  "name": {
+   "en": "Hua Hin Railway Station",
+   "th": "สถานีรถไฟหัวหิน",
+   "zh": "华欣火车站"
+  }
+ },
+ "reg-kalasin": {
+  "osm": "node/6183268777",
+  "lat": 16.43433,
+  "lng": 103.50356,
+  "name": {
+   "en": "Phraya Chai Sunthon Monument",
+   "th": "อนุสาวรีย์พระยาชัยสุนทร",
+   "zh": "披耶猜顺通纪念碑"
+  }
+ },
+ "reg-kamphaeng-phet": {
+  "osm": "node/12784783296",
+  "lat": 16.48839,
+  "lng": 99.51775,
+  "name": {
+   "en": "Wat Phra Kaeo, Kamphaeng Phet",
+   "th": "วัดพระแก้ว",
+   "zh": "甘烹碧玉佛寺"
+  }
+ },
+ "reg-kanchanaburi": {
+  "osm": "node/528735648",
+  "lat": 14.03421,
+  "lng": 99.52561,
+  "name": {
+   "en": "Kanchanaburi Railway Station",
+   "th": "สถานีรถไฟกาญจนบุรี",
+   "zh": "北碧火车站"
+  }
+ },
+ "reg-krabi-muni": {
+  "osm": "way/1233282847",
+  "lat": 8.08486,
+  "lng": 98.90688,
+  "name": {
+   "en": "Krabi Municipality Office",
+   "th": "สำนักงานเทศบาลเมืองกระบี่",
+   "zh": "甲米市政厅"
+  }
+ },
+ "reg-lampang-pao": {
+  "osm": "way/833468331",
+  "lat": 18.20718,
+  "lng": 99.41592,
+  "name": {
+   "en": "Lampang PAO Office",
+   "th": "องค์การบริหารส่วนจังหวัดลำปาง",
+   "zh": "南邦府行政机构"
+  }
+ },
+ "reg-lamphun": {
+  "osm": "way/361393589",
+  "lat": 18.57737,
+  "lng": 99.00782,
+  "name": {
+   "en": "Wat Phra That Hariphunchai",
+   "th": "วัดพระธาตุหริภุญชัย วรมหาวิหาร",
+   "zh": "哈里奔猜佛塔寺"
+  }
+ },
+ "reg-loei": {
+  "osm": "way/116457285",
+  "lat": 17.4823,
+  "lng": 101.72917,
+  "name": {
+   "en": "Loei Clock Tower",
+   "th": "หอนาฬิกาเลย",
+   "zh": "黎府钟楼"
+  }
+ },
+ "reg-lop-buri": {
+  "osm": "way/1011171287",
+  "lat": 14.80292,
+  "lng": 100.61411,
+  "name": {
+   "en": "Phra Prang Sam Yot",
+   "th": "พระปรางค์สามยอด",
+   "zh": "三峰塔"
+  }
+ },
+ "reg-mae-hong-son": {
+  "osm": "way/761317482",
+  "lat": 19.29794,
+  "lng": 97.96796,
+  "name": {
+   "en": "Wat Chong Kham",
+   "th": "วัดจองคำ",
+   "zh": "宗坎寺"
+  }
+ },
+ "reg-maha-sarakham": {
+  "osm": "node/7476479575",
+  "lat": 16.18506,
+  "lng": 103.30272,
+  "name": {
+   "en": "Maha Sarakham Clock Tower",
+   "th": "หอนาฬิกามหาสารคาม",
+   "zh": "玛哈沙拉堪钟楼"
+  }
+ },
+ "reg-mukdahan": {
+  "osm": "way/1452159194",
+  "lat": 16.54353,
+  "lng": 104.73107,
+  "name": {
+   "en": "Wat Si Mongkhon Tai",
+   "th": "วัดศรีมงคลใต้",
+   "zh": "诗蒙坤泰寺"
+  }
+ },
+ "reg-nakhon-nayok": {
+  "osm": "way/1312834293",
+  "lat": 14.20242,
+  "lng": 101.21551,
+  "name": {
+   "en": "Nakhon Nayok City Pillar",
+   "th": "ศาลหลักเมืองนครนายก",
+   "zh": "坤西育城柱"
+  }
+ },
+ "reg-nakhon-pathom": {
+  "osm": "relation/19449669",
+  "lat": 13.82059,
+  "lng": 100.05986,
+  "name": {
+   "en": "Phra Pathom Chedi",
+   "th": "วัดพระปฐมเจดีย์ราชวรมหาวิหาร",
+   "zh": "佛统大塔寺"
+  }
+ },
+ "reg-nakhon-phanom": {
+  "osm": "way/867191443",
+  "lat": 17.4039,
+  "lng": 104.7878,
+  "name": {
+   "en": "Vietnamese Memorial Clock Tower",
+   "th": "หอนาฬิกาเวียตนามอนุสรณ์",
+   "zh": "越南侨民纪念钟楼"
+  }
+ },
+ "reg-nakhon-sawan-pao": {
+  "osm": "way/374805050",
+  "lat": 15.7013,
+  "lng": 100.12546,
+  "name": {
+   "en": "Utthayan Sawan Park",
+   "th": "อุทยานสวรรค์",
+   "zh": "乐园公园"
+  }
+ },
+ "reg-nakhon-si-pao": {
+  "osm": "way/555248885",
+  "lat": 8.42926,
+  "lng": 99.96254,
+  "name": {
+   "en": "Sanam Na Mueang",
+   "th": "สนามหน้าเมือง",
+   "zh": "洛坤城前广场"
+  }
+ },
+ "reg-narathiwat-muni": {
+  "osm": "node/6531505557",
+  "lat": 6.42686,
+  "lng": 101.82268,
+  "name": {
+   "en": "Narathiwat Municipality Office",
+   "th": "เทศบาลเมืองนราธิวาส",
+   "zh": "那拉提瓦市政厅"
+  }
+ },
+ "reg-nong-bua-lamphu": {
+  "osm": "node/13245532262",
+  "lat": 17.20509,
+  "lng": 102.44247,
+  "name": {
+   "en": "King Naresuan Shrine",
+   "th": "ศาลสมเด็จพระนเรศวรมหาราช",
+   "zh": "纳黎宣大帝祠"
+  }
+ },
+ "reg-nong-khai": {
+  "osm": "way/334828532",
+  "lat": 17.88453,
+  "lng": 102.7575,
+  "name": {
+   "en": "Wat Pho Chai",
+   "th": "วัดโพธิ์ชัย",
+   "zh": "菩猜寺"
+  }
+ },
+ "reg-pathum-thani": {
+  "osm": "node/891273702",
+  "lat": 14.01966,
+  "lng": 100.53422,
+  "name": {
+   "en": "Old Pathum Thani Provincial Hall",
+   "th": "ศาลากลางจังหวัดปทุมธานี (หลังเก่า)",
+   "zh": "巴吞他尼旧府公署"
+  }
+ },
+ "reg-pattani-muni": {
+  "osm": "relation/18335072",
+  "lat": 6.86628,
+  "lng": 101.25101,
+  "name": {
+   "en": "Pattani Municipality Hall",
+   "th": "สำนักงานเทศบาลเมืองปัตตานี",
+   "zh": "北大年市政厅"
+  }
+ },
+ "reg-pattaya": {
+  "osm": "way/311589031",
+  "lat": 12.94922,
+  "lng": 100.8928,
+  "name": {
+   "en": "Pattaya City Hall",
+   "th": "ศาลาว่าการเมืองพัทยา",
+   "zh": "芭提雅市政厅"
+  }
+ },
+ "reg-phatthalung": {
+  "osm": "node/1643213780",
+  "lat": 7.62097,
+  "lng": 100.08565,
+  "name": {
+   "en": "Phatthalung Railway Station",
+   "th": "สถานีรถไฟพัทลุง",
+   "zh": "博他仑火车站"
+  }
+ },
+ "reg-phayao": {
+  "osm": "way/210167222",
+  "lat": 19.1765,
+  "lng": 99.88931,
+  "name": {
+   "en": "Wat Si Khom Kham",
+   "th": "วัดศรีโคมคำ",
+   "zh": "诗空堪寺"
+  }
+ },
+ "reg-phetchabun": {
+  "osm": "way/1456688280",
+  "lat": 16.42078,
+  "lng": 101.15509,
+  "name": {
+   "en": "Wat Mahathat, Phetchabun",
+   "th": "วัดมหาธาตุ",
+   "zh": "碧差汶玛哈泰寺"
+  }
+ },
+ "reg-phetchaburi": {
+  "osm": "way/244790941",
+  "lat": 13.1055,
+  "lng": 99.94687,
+  "name": {
+   "en": "Wat Mahathat, Phetchaburi",
+   "th": "วัดมหาธาตุวรวิหาร",
+   "zh": "碧武里玛哈泰寺"
+  }
+ },
+ "reg-phrae": {
+  "osm": "node/11410724034",
+  "lat": 18.14514,
+  "lng": 100.13703,
+  "name": {
+   "en": "Wat Luang",
+   "th": "วัดหลวง",
+   "zh": "銮寺"
+  }
+ },
+ "reg-phuket-pao": {
+  "osm": "way/753633514",
+  "lat": 7.88999,
+  "lng": 98.39868,
+  "name": {
+   "en": "Phuket PAO Office",
+   "th": "องค์การบริหารส่วนจังหวัดภูเก็ต",
+   "zh": "普吉府行政机构"
+  }
+ },
+ "reg-prachin-buri": {
+  "osm": "node/12161630661",
+  "lat": 14.07086,
+  "lng": 101.3737,
+  "name": {
+   "en": "Prachin Buri Railway Station",
+   "th": "สถานีรถไฟปราจีนบุรี",
+   "zh": "巴真武里火车站"
+  }
+ },
+ "reg-prachuap": {
+  "osm": "node/259771009",
+  "lat": 11.80778,
+  "lng": 99.79374,
+  "name": {
+   "en": "Prachuap Khiri Khan Station",
+   "th": "สถานีรถไฟประจวบคีรีขันธ์",
+   "zh": "巴蜀火车站"
+  }
+ },
+ "reg-ranong": {
+  "osm": "way/1424557213",
+  "lat": 9.96224,
+  "lng": 98.64059,
+  "name": {
+   "en": "Ranong City Pillar",
+   "th": "ศาลหลักเมืองระนอง",
+   "zh": "拉廊城柱"
+  }
+ },
+ "reg-ratchaburi": {
+  "osm": "way/1002285951",
+  "lat": 13.52993,
+  "lng": 99.82379,
+  "name": {
+   "en": "Ratchaburi Railway Station",
+   "th": "สถานีรถไฟราชบุรี",
+   "zh": "叻丕火车站"
+  }
+ },
+ "reg-roi-et": {
+  "osm": "relation/2222833",
+  "lat": 16.05782,
+  "lng": 103.65258,
+  "name": {
+   "en": "Bueng Phlan Chai",
+   "th": "บึงพลาญชัย",
+   "zh": "普兰猜湖"
+  }
+ },
+ "reg-sa-kaeo": {
+  "osm": "way/954347020",
+  "lat": 13.82716,
+  "lng": 102.07512,
+  "name": {
+   "en": "Sa Kaeo Railway Station",
+   "th": "สถานีรถไฟสระแก้ว",
+   "zh": "沙缴火车站"
+  }
+ },
+ "reg-sakon-nakhon": {
+  "osm": "way/494975545",
+  "lat": 17.16469,
+  "lng": 104.1535,
+  "name": {
+   "en": "Wat Phra That Choeng Chum",
+   "th": "วัดพระธาตุเชิงชุมวรวิหาร",
+   "zh": "春菘佛塔寺"
+  }
+ },
+ "reg-samut-sakhon": {
+  "osm": "way/870016908",
+  "lat": 13.54608,
+  "lng": 100.27637,
+  "name": {
+   "en": "Maha Chai Station",
+   "th": "สถานีรถไฟมหาชัย",
+   "zh": "玛哈猜站"
+  }
+ },
+ "reg-samut-songkhram": {
+  "osm": "way/470584978",
+  "lat": 13.40751,
+  "lng": 99.99842,
+  "name": {
+   "en": "Mae Klong Station",
+   "th": "สถานีรถไฟแม่กลอง",
+   "zh": "湄功火车站"
+  }
+ },
+ "reg-saraburi": {
+  "osm": "way/906232407",
+  "lat": 14.52765,
+  "lng": 100.91732,
+  "name": {
+   "en": "Saraburi Railway Station",
+   "th": "สถานีรถไฟสระบุรี",
+   "zh": "沙拉武里火车站"
+  }
+ },
+ "reg-singburi": {
+  "osm": "way/201283469",
+  "lat": 14.89658,
+  "lng": 100.41093,
+  "name": {
+   "en": "Sing Buri Provincial Hall",
+   "th": "ศาลากลางจังหวัดสิงห์บุรี",
+   "zh": "信武里府公署"
+  }
+ },
+ "reg-sisaket": {
+  "osm": "node/9218290523",
+  "lat": 15.11632,
+  "lng": 104.32736,
+  "name": {
+   "en": "Si Sa Ket Railway Station",
+   "th": "สถานีรถไฟศรีสะเกษ",
+   "zh": "四色菊火车站"
+  }
+ },
+ "reg-songkhla-pao": {
+  "osm": "way/492450772",
+  "lat": 7.14177,
+  "lng": 100.57337,
+  "name": {
+   "en": "Songkhla PAO Office",
+   "th": "องค์การบริหารส่วนจังหวัดสงขลา",
+   "zh": "宋卡府行政机构"
+  }
+ },
+ "reg-sri-racha": {
+  "osm": "way/296528242",
+  "lat": 13.17113,
+  "lng": 100.92555,
+  "name": {
+   "en": "Surasak Montri Park",
+   "th": "สวนสุรศักดิ์มนตรี",
+   "zh": "素拉沙蒙迪公园"
+  }
+ },
+ "reg-sukhothai": {
+  "osm": "relation/5905232",
+  "lat": 17.00972,
+  "lng": 99.81807,
+  "name": {
+   "en": "Wat Ratchathani",
+   "th": "วัดราชธานี",
+   "zh": "叻差他尼寺"
+  }
+ },
+ "reg-suphan-buri": {
+  "osm": "way/905335902",
+  "lat": 14.47051,
+  "lng": 100.11805,
+  "name": {
+   "en": "Banharn-Jamsai Tower",
+   "th": "หอคอยบรรหาร-แจ่มใส",
+   "zh": "班汉·詹赛塔"
+  }
+ },
+ "reg-surat-thani": {
+  "osm": "way/167081575",
+  "lat": 9.13919,
+  "lng": 99.3217,
+  "name": {
+   "en": "Surat Thani City Pillar",
+   "th": "ศาลหลักเมืองสุราษฎร์ธานี",
+   "zh": "素叻他尼城柱"
+  }
+ },
+ "reg-surin": {
+  "osm": "way/542167536",
+  "lat": 14.8914,
+  "lng": 103.49402,
+  "name": {
+   "en": "Surin Railway Station",
+   "th": "สถานีรถไฟสุรินทร์",
+   "zh": "素林火车站"
+  }
+ },
+ "reg-trang-muni": {
+  "osm": "node/5267704421",
+  "lat": 7.55677,
+  "lng": 99.60989,
+  "name": {
+   "en": "Trang Clock Tower",
+   "th": "หอนาฬิกาตรัง",
+   "zh": "董里钟楼"
+  }
+ },
+ "reg-trat": {
+  "osm": "way/307353190",
+  "lat": 12.239,
+  "lng": 102.51682,
+  "name": {
+   "en": "Wat Phai Lom",
+   "th": "วัดไผ่ล้อม",
+   "zh": "竹林寺"
+  }
+ },
+ "reg-udon-thani": {
+  "osm": "node/757352767",
+  "lat": 17.40428,
+  "lng": 102.79392,
+  "name": {
+   "en": "Prince Prachak Monument",
+   "th": "อนุสาวรีย์กรมหลวงประจักษ์ศิลปาคม",
+   "zh": "巴乍亲王纪念碑"
+  }
+ },
+ "reg-uthai-thani": {
+  "osm": "way/1485650898",
+  "lat": 15.38437,
+  "lng": 100.03088,
+  "name": {
+   "en": "Wat Uposatharam",
+   "th": "วัดอุโปสถาราม",
+   "zh": "乌博萨塔兰寺"
+  }
+ },
+ "reg-uttaradit": {
+  "osm": "way/1022766894",
+  "lat": 17.62034,
+  "lng": 100.09749,
+  "name": {
+   "en": "Uttaradit Railway Station",
+   "th": "สถานีรถไฟอุตรดิตถ์",
+   "zh": "程逸火车站"
+  }
+ },
+ "reg-yala-pao": {
+  "osm": "node/14425635048",
+  "lat": 6.54793,
+  "lng": 101.28467,
+  "name": {
+   "en": "Yala Clock Tower",
+   "th": "หอนาฬิกายะลา",
+   "zh": "也拉钟楼"
+  }
+ },
+ "reg-yasothon": {
+  "osm": "way/1309209374",
+  "lat": 15.79423,
+  "lng": 104.14216,
+  "name": {
+   "en": "Wat Mahathat, Yasothon",
+   "th": "วัดมหาธาตุ พระอารามหลวง",
+   "zh": "益梭通玛哈泰寺"
+  }
+ },
+ "saensuk": {
+  "osm": "way/263956806",
+  "lat": 13.27659,
+  "lng": 100.92562,
+  "name": {
+   "en": "Burapha University",
+   "th": "มหาวิทยาลัยบูรพา",
+   "zh": "东方大学"
+  }
+ },
+ "samui": {
+  "osm": "way/169779894",
+  "lat": 9.53649,
+  "lng": 99.93635,
+  "name": {
+   "en": "Ko Samui District Office, Nathon",
+   "th": "ที่ว่าการอำเภอเกาะสมุย",
+   "zh": "苏梅县公署（纳通）"
+  }
+ },
+ "samut-prakan": {
+  "osm": "way/544931901",
+  "lat": 13.59821,
+  "lng": 100.59898,
+  "name": {
+   "en": "Samut Prakan City Observatory",
+   "th": "หอชมเมืองสมุทรปราการ",
+   "zh": "北榄城市观景塔"
+  }
+ },
+ "samyan": {
+  "osm": "way/443471833",
+  "lat": 13.73944,
+  "lng": 100.52381,
+  "name": {
+   "en": "Chulalongkorn Centenary Park",
+   "th": "อุทยาน 100 ปี จุฬาลงกรณ์มหาวิทยาลัย",
+   "zh": "朱拉隆功大学百年公园"
+  }
+ },
+ "satun": {
+  "osm": "node/9357239042",
+  "lat": 6.61517,
+  "lng": 100.06558,
+  "name": {
+   "en": "Satun Clock Tower",
+   "th": "หอนาฬิกาสตูล",
+   "zh": "沙敦钟楼"
+  }
+ },
+ "songkhla-city": {
+  "osm": "node/1116453647",
+  "lat": 7.2024,
+  "lng": 100.58894,
+  "name": {
+   "en": "Songkhla National Museum",
+   "th": "พิพิธภัณฑสถานแห่งชาติ สงขลา",
+   "zh": "宋卡国家博物馆"
+  }
+ },
+ "sritrang": {
+  "osm": "way/668543346",
+  "lat": 7.55445,
+  "lng": 99.60461,
+  "name": {
+   "en": "Trang Railway Station",
+   "th": "สถานีรถไฟตรัง",
+   "zh": "董里火车站"
+  }
+ },
+ "tak": {
+  "osm": "node/11515775669",
+  "lat": 16.88583,
+  "lng": 99.12114,
+  "name": {
+   "en": "King Taksin Shrine",
+   "th": "ศาลสมเด็จพระเจ้าตากสินมหาราช",
+   "zh": "达信大帝祠"
+  }
+ },
+ "thep-paraj": {
+  "osm": "node/7934264433",
+  "lat": 13.64803,
+  "lng": 100.99645,
+  "name": {
+   "en": "Thepparat town",
+   "th": "ตัวเมืองเทพราช",
+   "zh": "贴帕叻镇"
+  }
+ },
+ "ubon": {
+  "osm": "way/545744561",
+  "lat": 15.22986,
+  "lng": 104.85753,
+  "name": {
+   "en": "Thung Si Mueang",
+   "th": "ทุ่งศรีเมือง",
+   "zh": "通诗蒙公园"
+  }
+ },
+ "ubon-muni": {
+  "osm": "node/14231266289",
+  "lat": 15.22411,
+  "lng": 104.85823,
+  "name": {
+   "en": "Ubon Ratchathani Municipality Office",
+   "th": "สำนักงานเทศบาลนครอุบลราชธานี",
+   "zh": "乌汶市政厅"
+  }
+ },
+ "umong": {
+  "osm": "node/9178381517",
+  "lat": 18.66577,
+  "lng": 99.03505,
+  "name": {
+   "en": "Umong town",
+   "th": "ตัวเมืองอุโมงค์",
+   "zh": "乌蒙镇"
+  }
+ },
+ "wangchan-valley": {
+  "osm": "way/1582840967",
+  "lat": 13.00059,
+  "lng": 101.44277,
+  "name": {
+   "en": "VISTEC",
+   "th": "สถาบันวิทยสิริเมธี",
+   "zh": "维塔亚西里梅蒂科学技术学院"
+  }
+ },
+ "yala": {
+  "osm": "node/2814747825",
+  "lat": 6.54117,
+  "lng": 101.2804,
+  "name": {
+   "en": "Yala City Pillar",
+   "th": "ศาลหลักเมืองยะลา",
+   "zh": "也拉城柱"
+  }
+ }
+}
