@@ -15103,7 +15103,7 @@ html[lang="th"] .investment-fit-note {
 }
 /* The programme's name stays on one line; the bar gives back 35 px elsewhere. */
 @media (min-width: 901px) and (max-width: 1279px) {
-  .topbar-brand .brand-name { white-space: nowrap; }
+  .topbar-brand .brand-name { white-space: normal; }
   .topbar:not(.topbar-compact) .nav-links .nav-link { font-size: var(--text-micro); }
   .topbar .institutional-logos { gap: 4px; }
   .topbar-actions .locale-segmented-btn { min-width: 34px; padding-inline: 6px; }
