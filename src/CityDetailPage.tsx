@@ -1038,10 +1038,6 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
             sizes="100vw"
             style={{ objectPosition: cityPhoto.objectPosition }}
           />
-          {/* She stands IN this city's photograph, in the clothes this city's
-           * record gives her, cropped by the frame the way a camera crops a
-           * person standing close to it. */}
-          <NongPlubHero outfit={plubOutfit} locale={locale} />
           <div className="city-hero-photo-overlay">
             <div className="city-hero-photo-copy">
               <span className="city-hero-photo-kicker">
@@ -1050,6 +1046,10 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
               <h1 className="city-hero-photo-title">{cityName}</h1>
               <span className="city-hero-photo-subtitle">{heroMeta}</span>
             </div>
+            {/* She stands IN this city's photograph, in the clothes this city's
+              * record gives her, in her own column so she can never reach the
+              * title or the score. */}
+            <NongPlubHero outfit={plubOutfit} locale={locale} />
             <div className="city-hero-photo-score-card" aria-label={translate(locale, { en: "Composite score", th: "คะแนนรวม", zh: "综合得分" })}>
               <span className="city-hero-photo-score-label">{translate(locale, { en: "Curated score", th: "คะแนนคัดสรร", zh: "编辑评估分" })}</span>
               <span className="city-hero-photo-score">{city.status === "registered" ? "—" : city.compositeScore.toFixed(1)}</span>
@@ -1073,7 +1073,6 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
         </div>
       ) : (
         <div className={`city-hero-gradient city-hero-gradient-${city.tier}`}>
-          <NongPlubHero outfit={plubOutfit} locale={locale} />
           <div className="city-hero-photo-overlay city-hero-gradient-overlay">
             <div className="city-hero-photo-copy">
               <span className="city-hero-photo-kicker">
@@ -1082,6 +1081,7 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
               <h1 className="city-hero-photo-title city-hero-gradient-title">{cityName}</h1>
               <span className="city-hero-photo-subtitle">{heroMeta}</span>
             </div>
+            <NongPlubHero outfit={plubOutfit} locale={locale} />
             <div className="city-hero-photo-score-card" aria-label={translate(locale, { en: "Composite score", th: "คะแนนรวม", zh: "综合得分" })}>
               <span className="city-hero-photo-score-label">{translate(locale, { en: "Composite", th: "คะแนนรวม", zh: "综合" })}</span>
               <span className="city-hero-photo-score city-hero-gradient-score">{city.status === "registered" ? "—" : city.compositeScore.toFixed(1)}</span>
