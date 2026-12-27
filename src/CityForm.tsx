@@ -12,6 +12,8 @@ const readLens = (): Lens => {
   return LENSES.find(l => l === asked) ?? "height";
 };
 const wantsStill = () => typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Many places are named on the map in Thai alone; say so, or a phone picks its own looped face. */
+const thai = (words: string) => (/[\u0E00-\u0E7F]/.test(words) ? "th" : undefined);
 type State = "waiting" | "loading" | "ready" | "failed" | "no-3d";
 
 /** One city, seven ways of looking. The square is baked, so opening this tab
@@ -150,16 +152,18 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
   };
 
   // Sideways turns the model; up and down stays with the page on a phone.
-  const drag = useRef<{ id: number; x: number; y: number; far: number } | null>(null);
+  const drag = useRef<{ id: number; x: number; y: number; x0: number; y0: number; far: number; turning: boolean } | null>(null);
   // Turning by hand ends the slow turn, not the walkers or the clock.
   const rest = () => { if (lens !== "syntax" && lens !== "walk") setMoving(false); };
-  const onDown = (e: React.PointerEvent) => { if ((e.target as HTMLElement).closest("button")) return; drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, far: 0 }; };
+  const onDown = (e: React.PointerEvent) => { if ((e.target as HTMLElement).closest("button")) return; drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, far: 0, turning: false }; };
   const onMove = (e: React.PointerEvent) => {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
     const dx = e.clientX - d.x, dy = e.clientY - d.y;
     d.far += Math.abs(dx) + Math.abs(dy); d.x = e.clientX; d.y = e.clientY;
-    if (d.far > 6) { stage.current?.setPointerCapture?.(e.pointerId); model.current?.turnBy(-dx * 0.32, e.pointerType === "mouse" ? dy * 0.22 : 0); rest(); }
+    // A thumb on its way down the page is not turning the model.
+    if (d.far > 6 && (e.pointerType === "mouse" || Math.abs(d.x - d.x0) > 1.5 * Math.abs(d.y - d.y0))) d.turning = true;
+    if (d.turning) { stage.current?.setPointerCapture?.(e.pointerId); model.current?.turnBy(-dx * 0.32, e.pointerType === "mouse" ? dy * 0.22 : 0); rest(); }
   };
   const onUp = (e: React.PointerEvent) => {
     const d = drag.current, box = stage.current?.getBoundingClientRect();
@@ -207,7 +211,7 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
           aria-label={t(`3D model of ${anchor}. ${LENS_READING[lens].en} Arrow keys turn it, plus and minus zoom, Enter names the building in the middle.`, `แบบจำลองสามมิติของ${anchor} ${LENS_READING[lens].th} ใช้ปุ่มลูกศรเพื่อหมุน บวกลบเพื่อซูม Enter เพื่อดูอาคารตรงกลาง`, `${anchor}三维模型。${LENS_READING[lens].zh}方向键旋转，加减键缩放，回车键说明中央的建筑。`)}
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { drag.current = null; }} onKeyDown={onKey}>
           <div className="city-form-floats" ref={floats} aria-hidden="true">
-            {state === "ready" && labels.map((tag, i) => <div key={`${lens}-${i}-${tag.title}`} className={picked && i === 0 ? "is-picked" : undefined}><b>{tag.title}</b><span>{tag.value}</span><i /></div>)}
+            {state === "ready" && labels.map((tag, i) => <div key={`${lens}-${i}-${tag.title}`} className={picked && i === 0 ? "is-picked" : undefined}><b lang={thai(tag.title)}>{tag.title}</b><span lang={thai(tag.value)}>{tag.value}</span><i /></div>)}
           </div>
           <p className="visually-hidden" role="status">{picked ? `${picked.tag.title}, ${picked.tag.value}` : ""}</p>
           {state !== "ready" && <p className="city-form-note" role="status">{
@@ -225,7 +229,7 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
         <div className="city-form-says" aria-live="polite">
           <p className="city-form-finding">
             <strong>{main ? figure(main, record[main], locale) : file ? count : "—"}</strong>
-            {file && <span>{finding(cityId, lens, file, locale)}</span>}
+            {file && <span>{finding(cityId, lens, file, locale).split(/([\u0E00-\u0E7F][\u0E00-\u0E7F ]*)/).map((run, i) => i % 2 ? <span key={i} lang="th">{run}</span> : run)}</span>}
           </p>
           {place3 && order && <figure className="city-form-place">
             <svg viewBox="0 0 230 22" role="img" aria-label={order} preserveAspectRatio="none">

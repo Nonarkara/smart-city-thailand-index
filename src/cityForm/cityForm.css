@@ -78,3 +78,5 @@ html[lang="th"] .city-form-finding strong { line-height: 1.35; }
   .city-form-print caption { text-align: left; font-weight: 650; padding-bottom: 6px; }
   .city-form-print th, .city-form-print td { text-align: left; font-weight: 400; padding: 4px 8px 4px 0; border-top: 1px solid #c5d3df; }
 }
+/* Ahead of the system face, whose Thai is looped on a phone. */
+.city-form [lang="th"] { font-family: "IBM Plex Sans Thai", "Noto Sans Thai", var(--font); }

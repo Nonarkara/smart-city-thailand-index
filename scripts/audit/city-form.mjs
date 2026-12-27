@@ -94,6 +94,11 @@ try {
     await touch.send("Input.synthesizeScrollGesture", { x: box.x + 150, y: Math.min(700, box.y + 200), yDistance: -260, speed: 900, gestureSourceType: "touch" });
     // A slow machine reports the scroll late; a trapped thumb never moves the page at all.
     await page.waitForFunction(from => scrollY - from > 120, before, { timeout: 10_000 }).catch(() => assert.fail("the model traps a thumb that wants to scroll the page"));
+    assert.match(await page.locator(".city-form-tools button").first().innerText(), /❙❙/, "scrolling past the model stopped it");
+    // The first moves of a downward swipe reach the page before the browser claims them.
+    await page.evaluate(() => { const s = document.querySelector(".city-form-stage"), b = s.getBoundingClientRect(), go = (type, dx, dy) => s.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 77, pointerType: "touch", clientX: b.x + 150 + dx, clientY: b.y + 200 + dy })); go("pointerdown", 0, 0); go("pointermove", 1, -8); go("pointermove", 2, -18); go("pointercancel", 2, -18); });
+    await page.waitForTimeout(200);
+    assert.match(await page.locator(".city-form-tools button").first().innerText(), /❙❙/, "scrolling past the model stopped it");
     // A fingertip near the middle of a dense town finds a building and says what it is.
     await page.locator(".city-form-stage").scrollIntoViewIfNeeded();
     const now = await page.locator(".city-form-stage").boundingBox();
