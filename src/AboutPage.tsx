@@ -107,7 +107,7 @@ export default function AboutPage({ locale, onNavigate }: Props) {
       </section>
 
       <section ref={section4Ref} className={`section reveal stagger-4 ${section4Visible ? "visible" : ""}`}>
-        <div className="callout-card" style={{ maxWidth: "65ch", margin: "0 auto", textAlign: "left", padding: "1rem 0" }}>
+        <div className="callout-card" style={{ maxWidth: "65ch", margin: "0 auto", textAlign: "left", padding: "1rem" }}>
           <h2 style={{ fontSize: "var(--text-body)", marginBottom: "1rem" }}>
             {translate(locale, {
               en: "Start with a city. Follow its sources. Keep the unanswered questions visible.",

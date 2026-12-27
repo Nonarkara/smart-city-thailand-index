@@ -748,7 +748,7 @@ export default function ProgramPage({ locale, onNavigate }: Props) {
             zh: "泰国为选择在认证智慧城市中建设的公司、投资者和专业人士构建了完整的激励体系，涵盖税收减免、人才流动、监管灵活性和实操支持，每项都旨在降低首次部署的阻力。"
           })}
         </p>
-        <div className="program-concepts-grid">
+        <div className="program-concepts-grid is-four">
           <div className="program-concept-card">
             <span className="program-concept-num">①</span>
             <h3>{translate(locale, { en: "BOI Tax Benefits", th: "สิทธิประโยชน์ภาษี BOI", zh: "BOI税收优惠" })}</h3>

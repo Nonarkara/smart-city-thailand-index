@@ -997,7 +997,7 @@ export default function InvestPage({ locale, onNavigate }: Props) {
               <div style={{ display: "flex", alignItems: "center", gap: ".5rem" }}>
                 <span style={{
                   font: "700 var(--text-micro) var(--mono)",
-                  color: "var(--teal)",
+                  color: "var(--teal-text)",
                   padding: ".12rem .35rem",
                   background: "var(--teal-glow)",
                   letterSpacing: ".08em",
@@ -1123,9 +1123,9 @@ export default function InvestPage({ locale, onNavigate }: Props) {
         })}</h2>
         <p className="section-intro">
           {translate(locale, {
-            en: "Every number on this page is sourced. Every claim is verifiable. That's the standard.",
-            th: "ทุกตัวเลขในหน้านี้มีที่มา ทุกข้อกล่าวอ้างตรวจสอบได้ นี่คือมาตรฐาน",
-            zh: "本页每个数字都有出处。每项主张都可验证。这是我们的标准。",
+            en: "Where the figures come from. Check the period and place in the original before you rely on one.",
+            th: "ที่มาของตัวเลขในหน้านี้ โปรดตรวจช่วงเวลาและพื้นที่จากต้นฉบับก่อนนำไปใช้",
+            zh: "本页数字的来源。引用前，请先在原始资料中核对时间与地域范围。",
           })}
         </p>
         <div style={{

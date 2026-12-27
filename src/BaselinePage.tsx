@@ -401,7 +401,11 @@ export default function BaselinePage({ locale, onNavigate }: Props) {
           <div className="baseline-table-header" aria-hidden="true">
             <span className="baseline-th-rank">#</span>
             <span className="baseline-th-city">{t(locale, { en: "City / Province", th: "เมือง / จังหวัด", zh: "城市 / 省份" })}</span>
-            <span className="baseline-th-dims">{t(locale, { en: "7 Smart Dimensions (Env · Mob · Liv · Peo · Eng · Eco · Gov)", th: "7 มิติอัจฉริยะ (สิ่งแวดล้อม · เดินทาง · อยู่ดี · พลเมือง · พลังงาน · เศรษฐกิจ · รัฐ)", zh: "7 大维度 (环境 · 出行 · 宜居 · 人才 · 能源 · 经济 · 治理)" })}</span>
+            <span className="baseline-row-dims">{(locale === "th"
+              ? ["สวล.", "เดินทาง", "อยู่ดี", "พลเมือง", "พลังงาน", "ศก.", "บริหาร"]
+              : locale === "zh"
+                ? ["环境", "出行", "生活", "市民", "能源", "经济", "治理"]
+                : ["Env", "Mob", "Liv", "Peo", "Eng", "Eco", "Gov"]).map(name => <span key={name}>{name}</span>)}</span>
             <span className="baseline-th-score">{t(locale, { en: "Score · Cover", th: "คะแนน · ครอบคลุม", zh: "得分 · 覆盖" })}</span>
           </div>
           {visibleScored.length > 0 && (
@@ -487,7 +491,7 @@ export default function BaselinePage({ locale, onNavigate }: Props) {
                   {s.publisher}
                 </a>
                 <span className="baseline-source-title">{s.title}</span>
-                <span className="baseline-source-status" data-status={s.verified}>{s.verified}</span>
+                {!s.verified.startsWith("2") && <span className="baseline-source-status" data-status={s.verified}>{t(locale, { en: "Link did not open when checked", th: "ตรวจแล้วเปิดลิงก์ไม่ได้", zh: "检查时链接无法打开" })}</span>}
               </li>
             ))}
           </ul>

@@ -171,7 +171,7 @@ function buildHeadline(city: SmartCity, standout: [ScoringPillar, number]): Tril
   const en = () => {
     const pillar = PILLAR_LABELS.en[standout[0]].toLowerCase();
     if (city.tier === "alpha") {
-      return `${city.nameEn} — Alpha ${leagueWord(city, "en")} with a ${pillar} edge (${standout[1]}/100).`;
+      return `${city.nameEn} — Alpha ${leagueWord(city, "en")} with ${/^[aeiou]/.test(pillar) ? "an" : "a"} ${pillar} edge (${standout[1]}/100).`;
     }
     if (city.tier === "beta") {
       return `${city.nameEn} — ${regionWord(city.region, "en").replace(/^./, c => c.toUpperCase())} ${leagueWord(city, "en")} where ${pillar} (${standout[1]}/100) leads the investment case.`;

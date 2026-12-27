@@ -165,7 +165,7 @@ export default function StoryPage({ locale, onNavigate }: Props) {
                   <span className="s-metric-label">{translate(locale, s.metricLabel)}</span>
                 </div>
                 <button onClick={() => onNavigate(`/city/${s.id}`)} className="endpoint-link">
-                  {translate(locale, { en: "Real-time Data →", th: "ข้อมูลเรียลไทม์ →", zh: "实时数据 →" })}
+                  {translate(locale, { en: "City record →", th: "แฟ้มข้อมูลเมือง →", zh: "城市档案 →" })}
                 </button>
               </div>
             </div>

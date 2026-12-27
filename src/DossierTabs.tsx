@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Locale } from "./types";
 
 const sectionIds = ["overview", "form", "analysis", "execution", "evidence", "next-steps"];
@@ -7,6 +7,11 @@ interface Props {
   labels: string[];
   children: React.ReactNode[];
   locale: Locale;
+}
+
+function sectionFromUrl() {
+  const section = new URLSearchParams(window.location.search).get("section");
+  return Math.max(0, sectionIds.findIndex(id => id === section));
 }
 
 /**
@@ -29,10 +34,29 @@ interface Props {
  */
 export default function DossierTabs({ labels, children, locale }: Props) {
   const listRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(() => {
-    const section = new URLSearchParams(window.location.search).get("section");
-    return Math.max(0, sectionIds.findIndex(id => id === section));
-  });
+  const [active, setActive] = useState(sectionFromUrl);
+
+  // Back and Forward walk through the tabs the reader opened.
+  useEffect(() => {
+    const sync = () => setActive(sectionFromUrl());
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
+
+  // Deep in one tab, a new one opens at its beginning, not at the same depth.
+  // After the draw: before it, the browser re-anchors to the panel being replaced.
+  const toStart = useRef(false);
+  useLayoutEffect(() => {
+    if (!toStart.current) return;
+    toStart.current = false;
+    listRef.current?.parentElement?.scrollIntoView?.({ block: "start", behavior: "instant" });
+  }, [active]);
+
+  // The strip scrolls sideways on a narrow phone: the open tab is always in it.
+  useEffect(() => {
+    const list = listRef.current, tab = list?.children[active] as HTMLElement | undefined;
+    if (list && tab) list.scrollLeft = tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2;
+  }, [active]);
 
   useEffect(() => {
     const section = new URLSearchParams(window.location.search).get("section");
@@ -42,12 +66,15 @@ export default function DossierTabs({ labels, children, locale }: Props) {
   }, []);
 
   const selectTab = (index: number) => {
+    if (index === active) return;
     setActive(index);
+    const root = listRef.current?.parentElement, list = listRef.current;
+    toStart.current = !!root && !!list && list.getBoundingClientRect().top > root.getBoundingClientRect().top + 1;
     const url = new URL(window.location.href);
     if (index === 0) url.searchParams.delete("section");
     else url.searchParams.set("section", sectionIds[index]);
     if (sectionIds[index] !== "form") url.searchParams.delete("lens");
-    window.history.replaceState(window.history.state, "", url);
+    window.history.pushState(window.history.state, "", url);
   };
 
   // A link elsewhere in the dossier can open a tab: <a href="?section=form" data-dossier-tab="form">
@@ -63,7 +90,7 @@ export default function DossierTabs({ labels, children, locale }: Props) {
     };
     document.addEventListener("click", open);
     return () => document.removeEventListener("click", open);
-  }, []);
+  });
 
   return (
     <div className="dossier-tabs">
