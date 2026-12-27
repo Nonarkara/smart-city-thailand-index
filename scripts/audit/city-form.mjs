@@ -76,6 +76,9 @@ try {
       assert.ok(words.length > 80 && !/undefined|NaN|null/.test(words), `${lens}: ${words}`);
       assert.ok(await page.evaluate(() => [...document.querySelectorAll(".city-form-floats > div")].some(n => n.style.opacity === "1")), `${lens}@${width}: no place is named`);
     }
+    // Page tabs, title and views sit in three rows: the views must not pass for a second row of tabs.
+    const keys = await page.evaluate(() => { const on = getComputedStyle(document.querySelector('.city-form-lenses [aria-pressed="true"]')), off = getComputedStyle(document.querySelector('.city-form-lenses [aria-pressed="false"]')), tab = getComputedStyle(document.querySelector('.dossier-tab[aria-selected="true"]')); return { on: on.backgroundColor, off: off.backgroundColor, tab: tab.backgroundColor, line: on.borderBottomWidth }; });
+    assert.ok(keys.on !== keys.off && keys.on !== keys.tab && keys.line === "0px", `the views look like the page tabs: ${JSON.stringify(keys)}`);
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     assert.ok(wide <= 1, `page is ${wide}px too wide at ${width}`);
     // Still means still.
@@ -90,10 +93,24 @@ try {
     await page.goto(`${origin}/city/korat?section=form`, { waitUntil: "domcontentloaded" });
     await ready(page);
     await page.locator(".city-form-stage").scrollIntoViewIfNeeded();
-    const box = await page.locator(".city-form-stage").boundingBox(), before = await page.evaluate(() => scrollY), touch = await context.newCDPSession(page);
-    await touch.send("Input.synthesizeScrollGesture", { x: box.x + 150, y: Math.min(700, box.y + 200), yDistance: -260, speed: 900, gestureSourceType: "touch" });
-    // A slow machine reports the scroll late; a trapped thumb never moves the page at all.
-    await page.waitForFunction(from => scrollY - from > 120, before, { timeout: 10_000 }).catch(() => assert.fail("the model traps a thumb that wants to scroll the page"));
+    const touch = await context.newCDPSession(page);
+    /** A finger put down on something, drawn 260 px up the glass and lifted: how far did the page go? */
+    const swipe = async on => {
+      await page.locator(on).scrollIntoViewIfNeeded();
+      const b = await page.locator(on).boundingBox(), x = Math.round(b.x + Math.min(150, b.width / 2)), y = Math.round(Math.max(330, Math.min(780, b.y + b.height / 2)));
+      const [from, under] = await page.evaluate(([px, py]) => [scrollY, document.elementFromPoint(px, py)?.closest(".city-form-stage") ? "model" : "page"], [x, y]);
+      const at = dy => [{ x, y: y - dy, id: 1 }];
+      await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: at(0) });
+      for (let dy = 20; dy <= 260; dy += 20) { await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: at(dy) }); await page.waitForTimeout(16); }
+      await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      await page.waitForFunction(was => Math.abs(scrollY - was) > 120, from, { timeout: 6000 }).catch(() => {});
+      return { under, moved: await page.evaluate(was => Math.round(scrollY - was), from), from, x, y, end: await page.evaluate(() => document.documentElement.scrollHeight - innerHeight) };
+    };
+    const model = await swipe(".city-form-stage"), text = await swipe(".city-form-reading");
+    console.log("swipe on the model", model, "on plain text", text);
+    assert.equal(model.under, "model", "the swipe missed the model");
+    assert.ok(model.moved > 120, "the model traps a thumb that wants to scroll the page");
+    await page.locator(".city-form-stage").scrollIntoViewIfNeeded();
     assert.match(await page.locator(".city-form-tools button").first().innerText(), /❙❙/, "scrolling past the model stopped it");
     // The first moves of a downward swipe reach the page before the browser claims them.
     await page.evaluate(() => { const s = document.querySelector(".city-form-stage"), b = s.getBoundingClientRect(), go = (type, dx, dy) => s.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 77, pointerType: "touch", clientX: b.x + 150 + dx, clientY: b.y + 200 + dy })); go("pointerdown", 0, 0); go("pointermove", 1, -8); go("pointermove", 2, -18); go("pointercancel", 2, -18); });

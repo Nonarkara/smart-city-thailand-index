@@ -1,14 +1,17 @@
 /* The model is the main dish; the finding stands beside it, never in a box.
    One accent: orange marks the tallest, the busiest, the first reached and the
-   chosen lens. Sizes are the page's own three. */
+   way in. Sizes are the page's own three. */
 .city-form h3, .city-form-none h3 { margin: 0; font: 650 var(--text-body)/1.4 var(--font); }
 .city-form-none p { max-width: 62ch; margin: .5rem 0 0; }
-.city-form-head { display: grid; gap: .5rem; margin-bottom: .5rem; }
-.city-form-lenses { display: flex; flex-wrap: wrap; gap: 0 1rem; }
-.city-form-lenses button { min-height: 44px; padding: 0; font: 500 var(--text-body)/1.4 var(--font); color: var(--2); border-bottom: 3px solid transparent; }
-.city-form-lenses button:hover { color: var(--ink); border-bottom-color: var(--4); }
-.city-form-lenses button[aria-pressed="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--depa-amber); }
-.city-form-lenses button:focus-visible, .city-form-tools button:focus-visible, .city-form-stage:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+/* Tabs are underlined words and the title is a line of text, so the views are keys:
+   filled, joined to the model they change, the chosen one solid like the language switch. */
+.city-form-head { display: grid; gap: .75rem; }
+.city-form-lenses { display: flex; flex-wrap: wrap; gap: 1px; padding: 1px; background: var(--4); }
+.city-form-lenses button { flex: 1 0 auto; min-height: 44px; padding: 0 .75rem; font: 500 var(--text-body)/1.4 var(--font); color: var(--ink); background: var(--bg); }
+.city-form-lenses button:hover { background: var(--5); }
+.city-form-lenses button[aria-pressed="true"] { font-weight: 700; color: var(--bg); background: var(--ink); }
+.city-form-lenses button:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; }
+.city-form-tools button:focus-visible, .city-form-stage:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
 .city-form-stage { transition: background-color .3s ease-out; position: relative; height: min(100vw, 58svh); min-height: 320px; overflow: hidden; cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; background: var(--surface); }
 .city-form-stage:active { cursor: grabbing; }
@@ -63,15 +66,16 @@ html[lang="th"] .city-form-finding strong { line-height: 1.35; }
 
 @media (min-width: 900px) {
   .city-form-kin a { min-height: 32px; }
-  .city-form-head { grid-template-columns: auto 1fr; align-items: center; gap: 1.5rem; }
-  .city-form-lenses { justify-content: flex-end; gap: 0 1.25rem; }
+  .city-form-head { grid-template-columns: auto 1fr; align-items: center; gap: 1.5rem; margin-bottom: .75rem; }
+  .city-form-lenses { justify-self: end; }
+  .city-form-lenses button { min-height: 36px; }
   .city-form-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1.5rem; align-items: start; }
   .city-form-stage { height: min(68vh, 640px); }
   .city-form-says { padding-top: 0; display: flex; flex-direction: column; min-height: min(68vh, 640px); }
   .city-form-source { margin-top: auto; padding-top: .75rem; }
   .city-form-finding { grid-template-columns: 1fr; gap: .4rem; }
 }
-@media (hover: none) { .city-form-lenses button:hover { border-bottom-color: transparent; } .city-form-lenses button[aria-pressed="true"]:hover { border-bottom-color: var(--depa-amber); } }
+@media (hover: none) { .city-form-lenses button[aria-pressed="false"]:hover { background: var(--bg); } }
 @media print {
   .city-form-head, .city-form-body { display: none !important; }
   .city-form-print { display: table; width: 100%; border-collapse: collapse; }
