@@ -219,7 +219,7 @@ export default function ReferencesPage({ locale }: Props) {
             >
               <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", gap: ".5rem", marginBottom: ".6rem", borderBottom: "1px solid var(--5)", paddingBottom: ".5rem" }}>
                 <span style={{ font: "700 var(--text-body) var(--mono)", color: "var(--ink)" }}>{ev.citation}</span>
-                <span style={{ font: "600 var(--text-micro) var(--mono)", textTransform: "uppercase", letterSpacing: ".05em", color: "var(--teal)" }}>
+                <span style={{ font: "600 var(--text-micro) var(--mono)", textTransform: "uppercase", letterSpacing: ".05em", color: "var(--teal-text)" }}>
                   {t(locale, ev.scope)}
                 </span>
               </div>
@@ -306,10 +306,10 @@ export default function ReferencesPage({ locale }: Props) {
         <div className="photo-credits-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: ".5rem" }}>
           {WIKIMEDIA_PHOTO_CREDITS.map(credit => (
             <div key={credit.cityId} className="photo-credit-card" style={{ border: "1px solid var(--5)", background: "var(--1)", padding: ".7rem", fontSize: "var(--text-micro)", lineHeight: 1.5 }}>
-              <div style={{ font: "700 var(--text-micro) var(--mono)", color: "var(--teal)", textTransform: "uppercase", letterSpacing: ".05em", marginBottom: ".2rem" }}>{credit.cityId}</div>
+              <div style={{ font: "700 var(--text-micro) var(--mono)", color: "var(--teal-text)", textTransform: "uppercase", letterSpacing: ".05em", marginBottom: ".2rem" }}>{credit.cityId}</div>
               <div style={{ fontWeight: 600, marginBottom: ".15rem" }}>{credit.author}</div>
               <div style={{ color: "var(--3)", marginBottom: ".3rem" }}>{credit.license}</div>
-              <a className="credit-source-link" href={credit.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: "var(--text-micro)", color: "var(--teal)" }}>
+              <a className="credit-source-link" href={credit.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: "var(--text-micro)", color: "var(--teal-text)" }}>
                 {t(locale, { en: "Source on Wikimedia", th: "แหล่งที่มา Wikimedia", zh: "Wikimedia 原文件" })} →
               </a>
             </div>

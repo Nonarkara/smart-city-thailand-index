@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
 import DossierTabs from "./DossierTabs";
 
@@ -68,4 +68,15 @@ it("opens the Evidence section from a copied dossier URL", () => {
   expect(screen.getByRole("tab", { name: "Evidence" })).toHaveAttribute("aria-selected", "true");
   fireEvent.click(screen.getByRole("tab", { name: "Overview" }));
   expect(window.location.search).toBe("");
+});
+
+it("Back returns to the previous tab instead of leaving the city", async () => {
+  window.history.replaceState(null, "", "/city/phuket");
+  const labels = ["Overview", "3D city", "Analysis", "Execution", "Evidence", "Next Steps"];
+  render(<DossierTabs locale="en" labels={labels}>{labels.map(label => <p key={label}>{label} content</p>)}</DossierTabs>);
+  fireEvent.click(screen.getByRole("tab", { name: "Execution" }));
+  fireEvent.click(screen.getByRole("tab", { name: "Evidence" }));
+  window.history.back();
+  await waitFor(() => expect(screen.getByRole("tab", { name: "Execution" })).toHaveAttribute("aria-selected", "true"));
+  expect(window.location.search).toBe("?section=execution");
 });

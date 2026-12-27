@@ -574,7 +574,7 @@ export default function App() {
               gutter, and a wrapper gutter on top of it pushed this block 16px
               inboard of every other block on the page. */}
           <section className="newsletter-section" style={{ background: "var(--surface)", borderTop: "1px solid var(--border)", padding: "16px 0", textAlign: "left" }}>
-            <div className="section" style={{ maxWidth: "600px", margin: "0 auto" }}>
+            <div className="section">
               {/* §11.7 — this ran at --text-display (32px) in an <h3>, which put
                   a 32px heading BELOW the 27.2px <h2> sections on every page and
                   inverted the outline. It is a footer utility panel, not a
@@ -623,7 +623,7 @@ export default function App() {
                 <p style={{ fontWeight: 600, color: "var(--ink)", marginBottom: "0.5rem", fontSize: "var(--text-body)" }}>
                   {locale === "th" ? "SCITI (sciti.nonarkara.org) -- แพลตฟอร์มข้อมูลเมืองอัจฉริยะไทย" : locale === "zh" ? "SCITI (sciti.nonarkara.org) —— 泰国智慧城市数据平台" : "SCITI (sciti.nonarkara.org) -- Thailand's smart-city data platform"}
                 </p>
-                <p style={{ fontWeight: 600, color: "var(--teal)", marginBottom: "1rem", fontSize: "var(--text-body)", letterSpacing: "0.05em", textTransform: "uppercase" as const }}>
+                <p style={{ fontWeight: 600, color: "var(--teal-text)", marginBottom: "1rem", fontSize: "var(--text-body)", letterSpacing: "0.05em", textTransform: "uppercase" as const }}>
                   {locale === "th" ? "ข้อมูลเมือง แหล่งอ้างอิง และเครื่องมือเปรียบเทียบ" : locale === "zh" ? "城市档案、来源与比较工具" : "City profiles, sources and comparison tools"}
                 </p>
                 <p style={{ marginBottom: "1rem", color: "var(--3)", lineHeight: "1.6" }}>

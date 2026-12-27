@@ -81,6 +81,60 @@ const gateFailures = [];
 /** Routes that could not be loaded are routes that were not measured. */
 const failedRoutes = [];
 
+/** TEXT FIT — a word is never split across lines and two texts never share
+ *  the same ground. Both shipped on 28 Dec 2026 past every other gate:
+ *  "HOSPITALIT/Y" on Rankings, and metric names printed over their values in
+ *  the Evidence tab. Clamped text (news summaries) is laid out past its box
+ *  but never painted there, so each run is cut to its clipping ancestor. */
+const textFaults = (page) => page.evaluate(() => {
+  const out = new Set(), runs = [], range = document.createRange();
+  const walk = document.createTreeWalker(document.querySelector("main") ?? document.body, NodeFilter.SHOW_TEXT);
+  const name = (e) => `${e.tagName.toLowerCase()}.${String(e.className).split(" ")[0]}`;
+  while (walk.nextNode()) {
+    const node = walk.currentNode, el = node.parentElement, text = node.textContent;
+    if (!text.trim() || !el.checkVisibility({ opacityProperty: true })) continue;
+    if (el.closest("svg, [class*=map], .leaflet-container, .city-form-stage, .city-hero-photo-overlay, [class*=cinematic], .bingo-card-back")) continue;
+    let clip = null;
+    for (let e = el; e && e.tagName !== "MAIN"; e = e.parentElement) if (getComputedStyle(e).overflowY !== "visible") { clip = e.getBoundingClientRect(); break; }
+    for (const m of text.matchAll(/[A-Za-z]{4,}/g)) {
+      range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
+      const parts = [...range.getClientRects()].filter(r => r.width > 1);
+      if (parts.length > 1 && parts.at(-1).top > parts[0].top + 4) out.add(`split word "${m[0]}" in ${name(el)}`);
+    }
+    range.selectNodeContents(node);
+    for (const r of range.getClientRects()) {
+      const top = clip ? Math.max(r.top, clip.top) : r.top, bottom = clip ? Math.min(r.bottom, clip.bottom) : r.bottom;
+      if (r.width > 2 && bottom - top > 4) runs.push({ l: r.left, r: r.right, top, bottom, el, text: text.trim().slice(0, 24) });
+    }
+  }
+  runs.sort((a, b) => a.top - b.top);
+  runs.forEach((a, i) => {
+    for (let j = i + 1; j < runs.length && runs[j].top < a.bottom - 3; j++) {
+      const b = runs[j];
+      if (a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el)) continue;
+      if (Math.min(a.r, b.r) - Math.max(a.l, b.l) > 3 && Math.min(a.bottom, b.bottom) - b.top > Math.min(a.bottom - a.top, b.bottom - b.top) * 0.5)
+        out.add(`"${a.text}" (${name(a.el)}) runs over "${b.text}" (${name(b.el)})`);
+    }
+  });
+  return [...out];
+});
+async function checkFit(page, where) {
+  for (const width of [390, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.waitForTimeout(120);
+    for (const fault of await textFaults(page)) gateFailures.push(`${where} at ${width}px: ${fault}`);
+  }
+}
+/** The check must see both faults before its silence counts. */
+async function proveTextFit() {
+  const page = await ctx.newPage();
+  await page.setContent(`<main><p style="width:40px;overflow-wrap:anywhere">HOSPITALITY</p>
+    <div style="position:relative"><b>Annual PM2.5</b><i style="position:absolute;left:20px;top:0">18.2 ug/m3</i></div></main>`);
+  const seen = (await textFaults(page)).join("\n");
+  await page.close();
+  if (!/split word/.test(seen) || !/runs over/.test(seen)) gateFailures.push(`text-fit self-test did not catch its planted faults: ${seen || "nothing seen"}`);
+}
+
 async function measureRoute(route, attempt = 1) {
   await ensureBrowser();
   const page = await ctx.newPage();
@@ -220,6 +274,7 @@ async function measureRoute(route, attempt = 1) {
     // as a screen of its own — before this, the Analysis tab's three
     // display-size text statements were invisible to this instrument.
     const tabCount = await page.evaluate(() => document.querySelectorAll(".dossier-tab").length);
+    if (!tabCount) await checkFit(page, route);
     for (let t = 0; t < tabCount; t++) {
       await page.evaluate((n) => document.querySelectorAll(".dossier-tab")[n].click(), t);
       await page.waitForTimeout(450);
@@ -243,6 +298,7 @@ async function measureRoute(route, attempt = 1) {
         return { sizes, offenders, display };
       });
       const tabLabel = await page.evaluate((n) => document.querySelectorAll(".dossier-tab")[n].textContent.trim(), t);
+      await checkFit(page, `${route} tab "${tabLabel}"`);
       const tabOff = Object.entries(tab.offenders);
       const tabSizes = Object.keys(tab.sizes).sort((a, b) => b - a);
       console.log(`   TAB "${tabLabel}": sizes ${tabSizes.join("/")} · off-scale ${tabOff.length ? tabOff.map(([s, c]) => `${s}px×${c}`).join(" ") : "0"} · display ${tab.display.length}`);
@@ -290,6 +346,7 @@ async function measureRoute(route, attempt = 1) {
   await page.close().catch(() => {});
 }
 
+await proveTextFit();
 for (const route of ROUTES) {
   await measureRoute(route);
 }
@@ -300,8 +357,8 @@ console.log(`TOTAL display-size statements: ${totalStatements} (one per page is 
 console.log(`ROUTES MEASURED: ${ROUTES.length - failedRoutes.length}/${ROUTES.length}${failedRoutes.length ? " (not measured: " + failedRoutes.join(", ") + ")" : ""}`);
 if (totalOff > 0) gateFailures.push(`${totalOff} application text nodes use an off-scale size (Leaflet widget controls excluded)`);
 if (gateFailures.length) {
-  console.log(`\n✗ GATE FAILED — §11.7, one display statement per page:`);
+  console.log(`\n✗ GATE FAILED — type scale, one display statement per page, or text fit:`);
   for (const f of gateFailures) console.log(`   ${f}`);
   process.exit(1);
 }
-console.log(`\n✓ GATE PASSED — every display-size statement on every route is the page title.`);
+console.log(`\n✓ GATE PASSED — every display-size statement on every route is the page title, and no text is split or overprinted.`);

@@ -57,7 +57,7 @@ const POOL: BingoTerm[] = [
   { id:"enr4", dim:"environment", emoji:"🎯", label:{ en:"Net Zero Target", th:"เป้า Net Zero", zh:"净零目标" }, hint:{ en:"whatever you emit, you must absorb", th:"ปล่อยเท่าไหร่ต้องดูดซับเท่านั้น", zh:"排放多少就要吸收多少" } },
   { id:"enr5", dim:"energy", emoji:"🔋", label:{ en:"Energy Storage 30%", th:"เก็บพลังงาน ≥30%", zh:"储能≥30%" }, hint:{ en:"stores daytime solar for the night", th:"เก็บพลังงานกลางวันไว้ใช้ตอนกลางคืน", zh:"把白天太阳能存起来夜晚用" } },
   { id:"enr6", dim:"energy", emoji:"📊", label:{ en:"Smart Meter 100%", th:"มิเตอร์ 100%", zh:"智能电表100%" }, hint:{ en:"every home tracked in real-time", th:"ทุกบ้านถูกติดตามแบบเรียลไทม์", zh:"每家每户实时监测用电量" } },
-  { id:"enr7", dim:"energy", emoji:"🏘️", label:{ en:"Smart Home/­Building", th:"Smart Home", zh:"智慧楼宇" }, hint:{ en:"buildings manage their own power use", th:"อาคารบริหารการใช้พลังงานตัวเอง", zh:"建筑自主管理自身能耗" } },
+  { id:"enr7", dim:"energy", emoji:"🏘️", label:{ en:"Smart Home/​Building", th:"Smart Home", zh:"智慧楼宇" }, hint:{ en:"buildings manage their own power use", th:"อาคารบริหารการใช้พลังงานตัวเอง", zh:"建筑自主管理自身能耗" } },
   { id:"enr8", dim:"energy", emoji:"🏝️", label:{ en:"Micro-grid 24hr", th:"ไมโครกริด 24 ชม.", zh:"微电网24小时" }, hint:{ en:"city runs off the national grid for a full day", th:"เมืองทำงานโดยไม่พึ่งสายส่งหลักได้ 24 ชม.", zh:"城市可独立运行整整一天" } },
   { id:"ppl1", dim:"people", emoji:"📱", label:{ en:"Digital Literacy", th:"การรู้ดิจิทัล", zh:"数字素养" }, hint:{ en:"everyone can use the internet safely", th:"ทุกคนใช้อินเทอร์เน็ตได้อย่างปลอดภัย", zh:"每个人都能安全使用互联网" } },
   { id:"ppl2", dim:"people", emoji:"📚", label:{ en:"Lifelong Learning", th:"เรียนรู้ตลอดชีวิต", zh:"终身学习" }, hint:{ en:"education doesn't stop after school", th:"การศึกษาไม่จบแค่ในโรงเรียน", zh:"学习不因毕业而停止" } },
@@ -467,9 +467,9 @@ export default function ScitiBingoPage({ locale, onNavigate }: Props) {
         {DIMS.map(dim=>{const called=calledDims.includes(dim);const active=targetDim===dim;return(
           <button key={dim}
             className={`bingo-dim-strip-btn${called?" bingo-dim-strip-called":""}${active?" bingo-dim-strip-active":""}`}
-            style={{background:called?DIM_COLORS[dim]:"transparent",borderColor:DIM_COLORS[dim],opacity:called&&!active?.5:1}}
+            style={{background:called?DIM_COLORS[dim]:undefined,color:called?"#fff":undefined,borderColor:DIM_COLORS[dim],opacity:called&&!active?.5:1}}
             onClick={()=>callDim(dim)} disabled={called||won}>
-            <img src={DIM_LOGOS[dim]} alt={t(DIM_LABELS[dim])} className="bingo-dim-strip-mark" loading="lazy"/>
+            {t(DIM_LABELS[dim])}
           </button>
         );})}
       </div>

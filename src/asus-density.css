@@ -12,9 +12,9 @@
 .asus-city-row > * { min-width: 0; overflow-wrap: anywhere; }
 .asus-city-flag { grid-column: 1; grid-row: 1 / span 2; }
 .asus-city-name { grid-column: 2; grid-row: 1; font-size: var(--text-body); font-weight: 700; }
-.asus-city-focus { grid-column: 3; grid-row: 1 / span 2; font: 500 var(--text-micro)/1.4 var(--mono); color: var(--teal); }
+.asus-city-focus { grid-column: 3; grid-row: 1 / span 2; font: 500 var(--text-micro)/1.4 var(--mono); color: var(--teal-text); }
 .asus-city-country, .asus-city-action { grid-column: 2; grid-row: 2; font: 500 var(--text-micro)/1.4 var(--mono); color: var(--3); }
-.asus-city-action { min-height: 32px; padding: 4px 0; color: var(--teal); background: none; border: 0; text-align: left; cursor: pointer; }
+.asus-city-action { min-height: 32px; padding: 4px 0; color: var(--teal-text); background: none; border: 0; text-align: left; cursor: pointer; }
 .asus-city-action:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 .asus-method-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--5); border-left: 1px solid var(--5); }
 .asus-method-step { min-width: 0; padding: 10px; border-right: 1px solid var(--5); border-bottom: 1px solid var(--5); overflow-wrap: anywhere; }

@@ -595,7 +595,7 @@ export function getMoneyballProfile(city: SmartCity): MoneyballProfile {
 
   // A count of curated signals does not establish market value or returns.
   const edgeCount = edges.filter(e => e.advantage).length;
-  const headline = `${edgeCount} research signals to investigate. Check source dates, geographic scope and local conditions before treating them as an advantage.`;
+  const headline = `${edgeCount} research signal${edgeCount === 1 ? "" : "s"} to investigate. Check source dates, geographic scope and local conditions before treating them as an advantage.`;
   const headlineTh = `มี ${edgeCount} ประเด็นวิจัยให้ศึกษาต่อ ควรตรวจวันที่ ขอบเขตพื้นที่ และสภาพจริงก่อนถือเป็นข้อได้เปรียบ`;
   const headlineZh = `有 ${edgeCount} 项研究信号可深入调查；视作优势前，请核查来源日期、地理范围及本地状况。`;
 

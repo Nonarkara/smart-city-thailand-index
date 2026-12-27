@@ -158,7 +158,7 @@ export default function HomePage({ locale, onNavigate }: Props) {
             <div><dd className="hero-stat-num">{stats.certified}</dd><dt>{t({ en: "depa-designated areas", th: "พื้นที่ประกาศ depa", zh: "depa 指定区域" })}</dt></div>
           </dl>
           <p className="home-strip-edition">
-            {t({ en: "Research baseline", th: "ข้อมูลฐานวิจัย", zh: "研究基线" })} · {SCITI_DATA_CUTOFF_ISO.slice(0, 10)} · <span className="hero-status-note">{t({ en: "Local verification required", th: "ควรตรวจสอบข้อมูลในพื้นที่", zh: "需实地核实" })}</span> · <a href={toAppPath("/methodology")}>{t({ en: "Methodology", th: "ระเบียบวิธี", zh: "研究方法" })}</a>
+            {t({ en: "Research baseline", th: "ข้อมูลฐานวิจัย", zh: "研究基线" })} · {SCITI_DATA_CUTOFF_ISO.slice(0, 10)} · <span className="hero-status-note">{t({ en: "Local verification required", th: "ควรตรวจสอบข้อมูลในพื้นที่", zh: "需实地核实" })}</span> <a href={toAppPath("/methodology")}>· {t({ en: "Methodology", th: "ระเบียบวิธี", zh: "研究方法" })}</a>
           </p>
         </div>
       </section>

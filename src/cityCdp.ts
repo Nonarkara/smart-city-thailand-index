@@ -253,6 +253,20 @@ const VERSION = "2026.04-cdp-v1";
 const DEFAULT_OBSERVED_AT = "2026-04-01T00:00:00.000Z";
 const DEFAULT_VERIFIED_AT = SCITI_DATA_CUTOFF_ISO;
 
+export const INSTRUMENT_NAME_ZH: Record<string, string> = {
+  "ppp-concession": "PPP／特许经营",
+  "municipal-revenue-bond": "市政收益债券",
+  "land-value-capture": "土地增值回收",
+  "green-climate-bond": "绿色／气候债券",
+  "blended-finance": "混合融资",
+  "performance-contract": "绩效合同",
+  "dfi-cofinance": "开发性金融机构联合融资",
+  "technical-assistance-grant": "技术援助赠款",
+  "government-budget": "政府预算／拨款",
+  "pooled-procurement": "联合采购",
+  "asset-recycling": "资产循环利用",
+};
+
 const FINANCE_INSTRUMENTS: FinanceInstrumentSeed[] = [
   {
     id: "ppp-concession",
@@ -486,8 +500,8 @@ type CityDetailBuild = {
   exportRows: CityResearchExportRow[];
 };
 
-function localized(en: string, th: string, zh?: string): LocalizedText {
-  return { en, th: polishThaiText(th), zh: zh ?? en };
+function localized(en: string, th: string, zh: string): LocalizedText {
+  return { en, th: polishThaiText(th), zh };
 }
 
 /** Chinese display name for interpolation into zh copy. */
@@ -1003,10 +1017,10 @@ function buildDeliveryProfile(city: SmartCity, finance: CityFinanceProfile, obse
           ? "รัฐต้องยึดลำดับโครงการ รับความเสี่ยงชั้นแรกในจุดที่จำเป็น และกันไม่ให้เมืองขายฝันเกินจริง"
           : "รัฐต้องจ่ายของพื้นฐานที่น่าเบื่อ วางมาตรฐานการจัดซื้อ และคุ้มครองความต่อเนื่องของบริการ",
       city.tier === "alpha"
-        ? "Government should set corridor logic, hold the contract line, and protect public interest with measurable KPIs."
+        ? "政府应确定走廊开发逻辑，守住合同底线，以可衡量的指标保护公共利益。"
         : city.tier === "beta"
-          ? "Government should anchor the pipeline, de-risk first-loss pieces, and stop the city from overselling."
-          : "Government should fund the boring baseline, standardize procurement, and protect service continuity.",
+          ? "政府应稳住项目储备，承担首损部分的风险，并避免城市过度承诺。"
+          : "政府应为不起眼的基础工作出资，统一采购标准，保障服务连续。",
     ),
     privateRole: localized(
       city.tier === "alpha"
@@ -1020,10 +1034,10 @@ function buildDeliveryProfile(city: SmartCity, finance: CityFinanceProfile, obse
           ? "เอกชนควรร่วมลงทุนแบบเป็นช่วง หลังเมืองพิสูจน์ตัวเลขปฏิบัติการชุดแรกได้แล้ว"
           : "เอกชนควรขายชุดบริการใช้งานจริงพร้อมบำรุงรักษา ไม่ใช่ชุดเทคโนโลยีไว้โชว์",
       city.tier === "alpha"
-        ? "Private capital should bring capex, operating know-how, and revenue discipline where demand is already visible."
+        ? "在需求已经显现之处，民间资本应带来投资、运营经验与收入纪律。"
         : city.tier === "beta"
-          ? "Private capital should co-invest in phases once the city proves first operating metrics."
-          : "Private providers should supply practical service packages and maintenance, not vanity tech stacks.",
+          ? "城市证明首批运营指标后，民间资本再分阶段共同投资。"
+          : "民间供应商应提供实用的服务与维护，而非用来炫耀的技术堆砌。",
     ),
     riskAllocation: localized(
       finance.riskProfile === "low"
@@ -1037,10 +1051,10 @@ function buildDeliveryProfile(city: SmartCity, finance: CityFinanceProfile, obse
           ? "ความเสี่ยงดีมานด์ควรยังอยู่กับรัฐบางส่วนจนกว่าข้อมูลการใช้งานจะนิ่ง ส่วนความเสี่ยงผลงานให้ผู้เดินระบบรับ"
           : "อย่าโยนความเสี่ยงดีมานด์หลักไปฝั่งเอกชน ให้แบ่งเป็นช่วงจนเมืองสร้างความเชื่อมั่นจากข้อมูลได้ก่อน",
       finance.riskProfile === "low"
-        ? "Construction and operating risk can move outward, but policy and land assembly should stay public."
+        ? "建设与运营风险可以外移，政策与土地整合应留在公共部门。"
         : finance.riskProfile === "medium"
-          ? "Keep some demand risk public until usage data settles. Push performance risk to operators."
-          : "Do not dump core demand risk on the private side. Stage the project until the city earns trust with data.",
+          ? "在使用数据稳定之前，部分需求风险由公共部门承担；绩效风险交给运营方。"
+          : "不要把核心需求风险推给民间一方。应分阶段推进，直到城市用数据赢得信任。",
     ),
     contractLens: localized(
       recommendedLeadStep === "business_model"
@@ -1056,14 +1070,14 @@ function buildDeliveryProfile(city: SmartCity, finance: CityFinanceProfile, obse
           ? "ทำสัญญาเรื่องมาตรฐานข้อมูล เวลาระบบพร้อมใช้งาน และการเชื่อมต่อข้ามระบบ ไม่ใช่แค่แดชบอร์ดกับภาพหน้าจอ"
           : recommendedLeadStep === "infrastructure"
             ? "ผูกการจ่ายกับความพร้อมใช้งาน ความยืดหยุ่น และการส่งมอบงานบำรุงรักษา"
-            : "ใช้สัญญาเพื่อจัดลำดับ readiness ไม่ใช่แกล้งทำว่า readiness มีอยู่แล้ว",
+            : "ใช้สัญญาเพื่อจัดลำดับการเตรียมความพร้อม ไม่ใช่ทำเหมือนว่าพร้อมแล้ว",
       recommendedLeadStep === "business_model"
-        ? "Write the operating model before buying hardware. Opex discipline beats shiny procurement."
+        ? "先写运营模式，再买硬件。管好运营开支，胜过光鲜的采购。"
         : recommendedLeadStep === "data_platform"
-          ? "Contract for data standards, uptime, and interoperability. Not just dashboards and screenshots."
+          ? "合同应约定数据标准、可用时间与互联互通，而不只是仪表板和截图。"
           : recommendedLeadStep === "infrastructure"
-            ? "Tie payment to service availability, resilience, and maintenance handover."
-            : "Use contracts to sequence readiness, not to pretend readiness already exists.",
+            ? "付款应与服务可用性、韧性及维护移交挂钩。"
+            : "用合同安排准备工作的次序，不要假装已经准备就绪。",
     ),
     version: VERSION,
   };
@@ -1284,20 +1298,24 @@ function scoreInstruments(
             ? localized(
               `${city.nameEn} has registry standing but no public implementation evidence yet; the finance case should stay at project definition and baseline funding.`,
               `${city.nameTh} มีสถานะในทะเบียน แต่ยังไม่มีหลักฐานสาธารณะด้านการดำเนินงาน จึงควรจำกัดกรอบการเงินไว้ที่การนิยามโครงการและงบตั้งต้น`,
+              `${zhCityName(city)}已列入名录，但尚无公开的实施证据；融资方案应停留在项目界定和前期拨款阶段。`,
             )
             : instrument.id === "government-budget"
             ? localized(
               `${city.nameEn} still needs public risk-bearing for foundational delivery.`,
               `${city.nameTh} ยังต้องให้ภาครัฐรับความเสี่ยงช่วงตั้งต้นเพื่อให้การส่งมอบพื้นฐานเกิดขึ้นจริง`,
+              `${zhCityName(city)}的基础建设仍需由公共部门承担风险。`,
             )
             : instrument.id === "technical-assistance-grant"
               ? localized(
                 `${city.nameEn} needs sharper project definition and procurement readiness before bigger money.`,
                 `${city.nameTh} ต้องนิยามโครงการและเตรียมการจัดซื้อให้คมกว่านี้ก่อนรับเงินก้อนใหญ่`,
+                `${zhCityName(city)}需先明确项目内容、做好采购准备，再争取更大资金。`,
               )
               : localized(
                 `${instrument.name} is a SCITI research lead for ${city.nameEn}. Assess local project evidence before choosing a funding route.`,
                 `${instrument.nameTh} เป็นแนวทางศึกษาต่อของ SCITI สำหรับ${city.nameTh} ควรตรวจหลักฐานโครงการในพื้นที่ก่อนเลือกแหล่งเงินทุน`,
+                `${INSTRUMENT_NAME_ZH[instrument.id]}是 SCITI 为${zhCityName(city)}提出的研究方向。选择融资途径前，请先评估当地项目证据。`,
               ),
         drivers: drivers.slice(0, 3),
         whyNow:
@@ -1305,11 +1323,13 @@ function scoreInstruments(
             ? localized(
               "Because registry status is not deployment evidence; the next cycle should clarify baseline data before capital is sized.",
               "เพราะสถานะในทะเบียนยังไม่ใช่หลักฐานการใช้งานจริง รอบถัดไปควรทำข้อมูลตั้งต้นให้ชัดก่อนกำหนดวงเงิน",
+              "列入名录并不等于已经落地；下一阶段应先厘清基线数据，再确定资金规模。",
             )
             : instrument.id === "green-climate-bond"
             ? localized(
               "Because the environmental problem is visible enough to finance against.",
               "เพราะปัญหาสิ่งแวดล้อมเห็นชัดพอที่จะผูกกับโครงสร้างการเงินได้",
+              "环境问题已足够明确，可据此设计融资方案。",
             )
             : instrument.id === "ppp-concession"
               ? localized(
@@ -1321,40 +1341,48 @@ function scoreInstruments(
                 ? localized(
                   "Because unreadiness is cheaper to fix now than after a failed capital program.",
                   "เพราะแก้ความไม่พร้อมตอนนี้ถูกกว่าปล่อยให้ล้มหลังเริ่มโครงการเงินก้อนใหญ่",
+                  "现在补足准备工作，比资本项目失败后再补救成本更低。",
                 )
                 : localized(
                   "Because the city has enough signal to move from generic planning into tailored execution.",
                   "เพราะเมืองมีสัญญาณพอที่จะขยับจากแผนกว้างๆ ไปสู่การลงมือที่เข้ากับพื้นที่",
+                  "现有信息已足以让城市从笼统规划转向因地制宜的实施。",
                 ),
         nextStep:
           registryOnly
             ? localized(
               "Publish the population boundary, operator, project owner, baseline dataset, and first verifiable implementation milestone before naming a commercial instrument.",
               "ประกาศขอบเขตประชากร ผู้เดินระบบ เจ้าของโครงการ ชุดข้อมูลตั้งต้น และหมุดหมายการดำเนินงานที่ตรวจสอบได้ ก่อนระบุเครื่องมือการเงินเชิงพาณิชย์",
+              "先公布人口边界、运营方、项目业主、基线数据集与首个可核查的实施节点，再指定商业融资工具。",
             )
             : instrument.id === "land-value-capture"
             ? localized(
               "Map the uplift zone, define the public works trigger, and lock the capture rule before land speculation outruns the city.",
               "ทำแผนที่พื้นที่มูลค่าเพิ่ม กำหนดเงื่อนไขงานสาธารณะ และล็อกกติกาจับมูลค่าก่อนการเก็งกำไรที่ดินจะนำหน้าเมือง",
+              "绘制增值区域，明确公共工程触发条件，并在土地投机抢跑之前锁定回收规则。",
             )
             : instrument.id === "municipal-revenue-bond"
               ? localized(
                 "Ring-fence the revenue line, publish three years of collection quality, and prepare a credit story.",
                 "แยกรายได้ที่จะใช้รองรับหนี้ เปิดคุณภาพการจัดเก็บย้อนหลังสามปี และจัดทำเรื่องเล่าเครดิตให้ตรวจสอบได้",
+                "划出专项收入，公布三年征收质量，并准备可核查的信用说明。",
               )
               : instrument.id === "pooled-procurement"
                 ? localized(
                   "Bundle the commodity stack with peer cities and buy maintenance with the hardware.",
                   "รวมซื้อเทคโนโลยีพื้นฐานกับเมืองระดับเดียวกัน และซื้อบริการบำรุงรักษาควบคู่กับฮาร์ดแวร์",
+                  "与同类城市联合采购通用技术，并将维护服务与硬件一并购买。",
                 )
                 : instrument.id === "technical-assistance-grant"
                   ? localized(
                     "Write the feasibility package, data governance note, and procurement scope before applying for capital.",
                     "จัดทำชุดศึกษาความเป็นไปได้ บันทึกธรรมาภิบาลข้อมูล และขอบเขตจัดซื้อก่อนขอเงินลงทุน",
+                    "申请资金前，先完成可行性研究、数据治理说明与采购范围。",
                   )
                   : localized(
                     "Translate the city metrics into a bankable project package with a clear public and private role split.",
                     "แปลงตัวชี้วัดเมืองให้เป็นชุดโครงการที่ตรวจสอบทางการเงินได้ พร้อมแบ่งบทบาทรัฐและเอกชนให้ชัด",
+                    "把城市指标转化为可融资的项目方案，并明确公私分工。",
                   ),
       };
     })
@@ -1500,7 +1528,7 @@ function buildFinanceSignal(city: SmartCity, finance: CityFinanceProfile, recomm
   const leadName = {
     en: lead?.instrumentName ?? "Government Budget / Grant",
     th: leadSeed?.nameTh ?? "งบประมาณ / เงินอุดหนุนภาครัฐ",
-    zh: lead?.instrumentName ?? "Government Budget / Grant",
+    zh: INSTRUMENT_NAME_ZH[lead?.instrumentId ?? "government-budget"],
   };
   const readinessLabel: Record<CityFinanceProfile["deliveryReadiness"], LocalizedText> = {
     advanced: localized("advanced", "ขั้นสูง", "成熟"),

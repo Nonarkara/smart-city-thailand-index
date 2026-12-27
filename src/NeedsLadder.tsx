@@ -35,28 +35,24 @@ type Signal = NeedsLadderProfile["rungs"][number]["signals"][number];
 function sourceFallback(signal: Signal, locale: Locale) {
   if (signal.source === "metrics") {
     return {
-      label: locale === "th" ? "ข้อมูลฐานพร้อมแหล่งอ้างอิง" : locale === "zh" ? "有来源的基线数据" : "Source-linked baseline",
-      href: "/audit",
+      label: locale === "th" ? "ข้อมูลฐาน SCITI" : locale === "zh" ? "SCITI 基线记录" : "SCITI baseline record",
       geography: locale === "th" ? "ข้อมูลตัวแทนระดับจังหวัด" : locale === "zh" ? "府级代理数据" : "provincial proxy",
     };
   }
   if (signal.source === "pillar") {
     return {
       label: locale === "th" ? "การประเมิน SCITI" : locale === "zh" ? "SCITI 评估" : "SCITI assessment",
-      href: "/methodology",
       geography: locale === "th" ? "การประเมินระดับเมือง" : locale === "zh" ? "城市评估" : "city assessment",
     };
   }
   if (signal.source === "geometry") {
     return {
       label: locale === "th" ? "พิกัดเมือง · คำนวณ Haversine" : locale === "zh" ? "城市坐标 · Haversine 推导" : "City coordinates · Haversine-derived",
-      href: "/methodology",
       geography: locale === "th" ? "ค่าที่คำนวณ" : locale === "zh" ? "推导值" : "derived value",
     };
   }
   return {
     label: locale === "th" ? "ข้อมูลภายนอกที่ตรวจสอบแล้ว" : locale === "zh" ? "经核验的外部数据" : "Verified external data",
-    href: undefined,
     geography: locale === "th" ? "ข้อมูลตัวแทนระดับจังหวัด" : locale === "zh" ? "府级代理数据" : "provincial proxy",
   };
 }
@@ -84,6 +80,7 @@ export default function NeedsLadder({ profile, locale, className }: Props) {
           : locale === "zh"
             ? "这是 SCITI 的 0–100 归一化辅助层，并非官方评分。下方明确区分观测数据、评估和推导值，并标注地理范围与年份。"
             : "A normalized 0–100 SCITI overlay, not an official score. Observations, assessments, and derived values are separated below with geography and vintage."}
+        <a className="needs-ladder-sources" href="/references">{locale === "th" ? "แหล่งข้อมูลของทั้งดัชนี →" : locale === "zh" ? "整个指数的数据来源 →" : "Sources for the whole index →"}</a>
       </p>
 
       <ol className="needs-ladder-rungs">
@@ -117,7 +114,7 @@ export default function NeedsLadder({ profile, locale, className }: Props) {
                       </span>
                       {(() => {
                         const fallback = sourceFallback(s, locale);
-                        const href = s.sourceUrl ?? fallback.href;
+                        const href = s.sourceUrl;
                         const sourceLabel = s.sourceLabel ?? fallback.label;
                         const geography = s.geography?.[locale] ?? fallback.geography;
                         return (

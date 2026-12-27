@@ -1,3 +1,4 @@
+import { financeSupportText } from "./financeSupportCopy";
 import { investmentMetricDisplay, investmentMetrics } from "./investmentMetrics";
 import { lazy, Suspense, useMemo } from "react";
 import researchSnapshot from "./researchSnapshot.json";
@@ -16,7 +17,7 @@ import { getCityById } from "./cityData";
 import { getDepaOfficial } from "./depaOfficialData";
 import { getPopulationDensityPerKm2, getResolvedLandAreaKm2, getResolvedPopulationThousand } from "./adminBaselines";
 import { getCityContext } from "./cityContext";
-import { getCityExternalResearchLinks, getCityFactsCsv, getCitySummariesCsv } from "./cityCdp";
+import { INSTRUMENT_NAME_ZH, getCityExternalResearchLinks, getCityFactsCsv, getCitySummariesCsv } from "./cityCdp";
 import { downloadCsv } from "./csvDownload";
 import { useCityDetail } from "./cityApi";
 import { getCityPhotoSet, hasExplicitCityPhotoAsset } from "./cityMedia";
@@ -107,9 +108,9 @@ const DELIVERY_STEP_BY_LEAD_STEP = {
 } as const;
 
 const DATA_CONFIDENCE_LABELS = {
-  high: { en: "High confidence", th: "ความเชื่อมั่นสูง", zh: "高置信度" },
-  medium: { en: "Medium confidence", th: "ความเชื่อมั่นปานกลาง", zh: "中等置信度" },
-  low: { en: "Low confidence", th: "ความเชื่อมั่นต่ำ", zh: "低置信度" },
+  high: { en: "Record coverage: high", th: "ความครบของข้อมูล: สูง", zh: "资料完整度：高" },
+  medium: { en: "Record coverage: medium", th: "ความครบของข้อมูล: ปานกลาง", zh: "资料完整度：中" },
+  low: { en: "Record coverage: low", th: "ความครบของข้อมูล: ต่ำ", zh: "资料完整度：低" },
 } as const;
 
 const FINANCE_STRENGTH_LABELS: Record<"strong" | "moderate" | "thin", Record<Locale, string>> = {
@@ -292,15 +293,6 @@ function statGrade(value: number): string {
   return "E";
 }
 
-function gradeColor(grade: string): string {
-  if (grade === "S") return "#1E8C7F";
-  if (grade === "A") return "#4A9E4A";
-  if (grade === "B") return "#3058C9";
-  if (grade === "C") return "#E8913A";
-  if (grade === "D") return "#D94F4F";
-  return "#9C9183";
-}
-
 function RadarChart({ scores, locale }: { scores: Record<ScoringPillar, number>; locale: Locale }) {
   const cx = 140;
   const cy = 140;
@@ -344,14 +336,14 @@ function RadarChart({ scores, locale }: { scores: Record<ScoringPillar, number>;
   );
 }
 
-function StatBar({ pillar, value, locale }: { pillar: ScoringPillar; value: number; locale: Locale }) {
+function StatBar({ pillar, value, locale, index }: { pillar: ScoringPillar; value: number; locale: Locale; index: number }) {
   const grade = statGrade(value);
   const weight = PILLAR_WEIGHTS[pillar];
 
   return (
     <div className="rpg-stat-row">
       <div className="rpg-stat-color" style={{ background: PILLAR_COLORS[pillar] }} />
-      <div className="rpg-stat-name">{PILLAR_LABELS[locale][pillar]}</div>
+      <div className="rpg-stat-name">{index}. {PILLAR_LABELS[locale][pillar]}</div>
       <div className="rpg-stat-weight">{weight}%</div>
       <div className="rpg-stat-bar-track">
         <div className="rpg-stat-bar-fill" style={{ width: `${value}%`, background: PILLAR_COLORS[pillar] }} />
@@ -360,7 +352,7 @@ function StatBar({ pillar, value, locale }: { pillar: ScoringPillar; value: numb
         <div className="rpg-stat-bar-mark" style={{ left: "75%" }} />
       </div>
       <div className="rpg-stat-value">{value}</div>
-      <div className="rpg-stat-grade" style={{ color: gradeColor(grade) }}>{grade}</div>
+      <div className="rpg-stat-grade">{grade}</div>
     </div>
   );
 }
@@ -679,7 +671,7 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
   const leadInstrumentName = dossier?.leadRecommendation
     ? locale === "th"
       ? (leadInstrument?.nameTh ?? dossier.leadRecommendation.instrumentName)
-      : dossier.leadRecommendation.instrumentName
+      : locale === "zh" ? INSTRUMENT_NAME_ZH[dossier.leadRecommendation.instrumentId] : dossier.leadRecommendation.instrumentName
     : city.financeSignal.leadInstrumentName;
   const isRegisteredProfile = city.status === "registered";
   const pendingAssessment = (copy: { en: string; th: string; zh: string }) => (
@@ -1292,7 +1284,7 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
             ))}
             <div className="city-qm city-qm-confidence">
               <span className={`city-qm-val city-qm-conf-${city.dataConfidence ?? "medium"}`}>{translate(locale, { en: city.dataConfidence ?? "medium", th: { high: "สูง", medium: "ปานกลาง", low: "ต่ำ" }[city.dataConfidence ?? "medium"], zh: { high: "高", medium: "中", low: "低" }[city.dataConfidence ?? "medium"] })}</span>
-              <span className="city-qm-lab">{translate(locale, { en: "Data confidence", th: "ความเชื่อมั่นข้อมูล", zh: "数据置信度" })}</span>
+              <span className="city-qm-lab">{translate(locale, { en: "Record coverage", th: "ความครบของข้อมูล", zh: "资料完整度" })}</span>
             </div>
           </div>
         </div>
@@ -1420,7 +1412,7 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
                   <span className={`city-dossier-chip city-dossier-chip-${city.reality}`}>{getCityRealityLabel(city.reality, locale)}</span>
                   <span className="city-dossier-chip city-dossier-chip-tier">{tierSymbol} {TIER_LABELS[locale][city.tier]}</span>
                   <span className={`city-dossier-chip city-dossier-chip-confidence city-dossier-chip-confidence-${dossier.confidence}`}>
-                    {translate(locale, { en: "Coverage", th: "ความครอบคลุม", zh: "覆盖度" })}: {dossier.confidenceLabel}
+                    {dossier.confidenceLabel}
                   </span>
                 </div>
                 <p className="city-dossier-thesis">{dossier.operatingSummary}</p>
@@ -1450,7 +1442,7 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
                     <span className="record-value">{city.evidenceItems.length}</span>
                   </div>
                   <div className="record-item">
-                    <span className="record-label">{translate(locale, { en: "Research grade", th: "สถานะวิจัย", zh: "研究级状态" })}</span>
+                    <span className="record-label">{translate(locale, { en: "CSV export", th: "ส่งออก CSV", zh: "CSV 导出" })}</span>
                     <span className="record-value">
                       {city.exportReady
                         ? translate(locale, { en: "Ready", th: "พร้อม", zh: "就绪" })
@@ -1494,7 +1486,7 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
 
       {(() => {
         const moneyball = getMoneyballProfile(city);
-        const topEdges = moneyball.edges.filter(e => e.advantage).slice(0, 3);
+        const topEdges = moneyball.edges.filter(e => e.advantage);
         if (topEdges.length === 0) return null;
         return (
           <section className="section reveal visible moneyball-band">
@@ -1540,18 +1532,19 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
             <RadarChart scores={city.scores} locale={locale} />
             <div className="rpg-overall-grade">
               <span className="rpg-grade-label">
-                {translate(locale, { en: "Rank", th: "ระดับ", zh: "评级" })}
+                {translate(locale, { en: "Grade", th: "เกรด", zh: "评级" })}
               </span>
-              <span className="rpg-grade-letter" style={{ color: gradeColor(overallGrade) }}>
+              <span className="rpg-grade-letter">
                 {overallGrade}
               </span>
             </div>
           </div>
 
           <div className="rpg-stats-panel">
-            {SCORING_PILLARS.map(pillar => (
-              <StatBar key={pillar} pillar={pillar} value={city.scores[pillar]} locale={locale} />
+            {SCORING_PILLARS.map((pillar, i) => (
+              <StatBar key={pillar} index={i + 1} pillar={pillar} value={city.scores[pillar]} locale={locale} />
             ))}
+            <p className="rpg-grade-key">S 85+ · A 75+ · B 65+ · C 50+ · D 35+ · E &lt;35</p>
           </div>
         </div>
 
@@ -1618,7 +1611,7 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
                     <span className="dev-score-label">
                       {locale === "zh" ? developability.investabilityLabelZh : locale === "th" ? developability.investabilityLabelTh : developability.investabilityLabel}
                     </span>
-                    <span className="dev-score-delta dev-score-delta-pos" style={{ background: "rgba(232, 145, 58, 0.08)", color: "var(--gold-text)", marginTop: "0.25rem", whiteSpace: "normal" }}>
+                    <span className="dev-score-delta dev-score-delta-pos" style={{ color: "var(--gold-text)", marginTop: "0.25rem", whiteSpace: "normal" }}>
                       {translate(locale, {
                         en: `Land: ฿${developability.landPriceBaht?.toLocaleString()}/m²`,
                         th: `ที่ดิน: ฿${developability.landPriceBaht?.toLocaleString()}/ม.²`,
@@ -1925,7 +1918,7 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
                       ? translate(locale, { en: "Secondary mechanism", th: "กลไกรอง", zh: "次机制" })
                       : translate(locale, { en: "Watchlist", th: "เฝ้าดู", zh: "观察名单" })}
                 </div>
-                <h3 className="finance-card-title">{locale === "th" ? (instrument?.nameTh ?? recommendation.instrumentName) : recommendation.instrumentName}</h3>
+                <h3 className="finance-card-title">{locale === "th" ? (instrument?.nameTh ?? recommendation.instrumentName) : locale === "zh" ? INSTRUMENT_NAME_ZH[recommendation.instrumentId] : recommendation.instrumentName}</h3>
                 <p className="finance-card-body">{instrument?.desc[locale] ?? recommendation.reasonSummary[locale]}</p>
                 <p className="finance-card-body finance-card-consideration">{recommendation.reasonSummary[locale]}</p>
                 <div className="finance-card-meta">
@@ -1939,8 +1932,8 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
                 <div className="record-grid" style={{ marginTop: "1rem" }}>
                   {recommendation.supports.map(support => (
                     <div key={support.id} className="record-item">
-                      <span className="record-label">{support.supportType === "metric" ? (support.metricLabel ?? support.metricKey) : translate(locale, { en: "Evidence", th: "หลักฐาน", zh: "证据" })}</span>
-                      <span className="record-value">{support.summary}</span>
+                      <span className="record-label">{support.supportType === "metric" ? (city.metricBlocks.flatMap(block => block.observations).find(o => o.metricKey === support.metricKey)?.label[locale] ?? support.metricLabel ?? support.metricKey) : translate(locale, { en: "Evidence", th: "หลักฐาน", zh: "证据" })}</span>
+                      <span className="record-value">{financeSupportText(support.summary, locale)}</span>
                     </div>
                   ))}
                 </div>
@@ -1999,7 +1992,7 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
               <div className="data-rail-label">{rail.label[locale]}</div>
               <p className="data-rail-body">{rail.description[locale]}</p>
               <a href={rail.sourceUrl} target={rail.sourceUrl.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">
-                {rail.sourceUrl}
+                {rail.sourceUrl.startsWith("http") ? `${new URL(rail.sourceUrl).hostname.replace(/^www\./, "")} ↗` : "CSV ↓"}
               </a>
             </div>
           ))}
@@ -2024,11 +2017,11 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
 
       <section className="section city-print-hide">
         <p className="eyebrow">{translate(locale, { en: "Legacy research claims", th: "ข้อกล่าวอ้างจากงานวิจัยเดิม", zh: "既有研究陈述" })}</p>
-        <h2>{locale === "th" ? "ยังไม่ได้ตรวจสอบยืนยันอย่างอิสระ" : locale === "zh" ? "尚未经独立核验" : "Not independently verified"}</h2>
+        <h2>{locale === "th" ? "ยังไม่ได้ตรวจสอบยืนยันอย่างอิสระ · บันทึกต้นฉบับภาษาอังกฤษ" : locale === "zh" ? "尚未经独立核验 · 原始记录为英文" : "Not independently verified"}</h2>
         <ul className="highlights-list">
           {city.highlights.length > 0
             ? city.highlights.map((highlight, index) => (
-                <li key={index} className="highlight-item">{highlight}</li>
+                <li key={index} className="highlight-item" lang="en">{highlight}</li>
               ))
             : (
                 <li className="highlight-item highlight-item-empty">

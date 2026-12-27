@@ -42,15 +42,16 @@ try {
       assert.ok(!(await page.locator("main h1").textContent()).includes(other.data.nameEn), "Wrong dossier displaced the requested city");
       const box = await note.boundingBox();
       assert.ok(box && box.height <= 48 && box.x >= 0 && box.x + box.width <= width + 1, `${locale}: fallback note inflated or overflowed`);
-      const readingEdge = await page.locator(".dossier-tab-list").evaluate(rail =>
-        rail.getBoundingClientRect().left + parseFloat(getComputedStyle(rail).paddingLeft));
+      // The city name marks the reading column. The tab strip no longer does: on a
+      // phone it gives up its side padding so that all six tabs fit.
+      const readingEdge = await page.locator("main h1").evaluate(title => title.getBoundingClientRect().left);
       const readTextEdge = () => note.evaluate(paragraph => {
         const range = document.createRange();
         range.selectNodeContents(paragraph);
         return range.getBoundingClientRect().left;
       });
       const textEdge = await readTextEdge();
-      assert.ok(Math.abs(textEdge - readingEdge) <= 4, `${locale}: fallback text detached from dossier rail (${textEdge} vs ${readingEdge})`);
+      assert.ok(Math.abs(textEdge - readingEdge) <= 4, `${locale}: fallback text detached from reading column (${textEdge} vs ${readingEdge})`);
       if (width === 1440) {
         await note.evaluate(paragraph => { paragraph.style.textAlign = "center"; });
         assert.ok(Math.abs(await readTextEdge() - readingEdge) > 4, "Detached note mutation went undetected");
@@ -65,6 +66,8 @@ try {
       assert.ok(await gpp.isVisible(), "A failed refresh blanked the retained dossier");
       console.log(`${width} ${locale}: ${fault} → bundled → recovered → last received; GPP citation intact`);
     } finally {
+      // A request still being answered when the page closes is not a finding.
+      await page.unrouteAll({ behavior: "ignoreErrors" });
       await page.close();
     }
   }

@@ -249,7 +249,6 @@ function MoneyballPicksStrip({
                 <div key={idx} className="pick-chip">
                   <span className="pick-chip-label">{translate(locale, chip.label)}</span>
                   <span className="pick-chip-value">{chip.value(city)}</span>
-                  <span className="pick-chip-anchor">{translate(locale, chip.anchor)}</span>
                 </div>
               ))}
             </div>
@@ -747,6 +746,7 @@ export default function RankingsPage({ locale, onNavigate, guide }: Props) {
             <h2 className="picks-section-title">
               {t({ en: "Seven cities worth a second look", th: "เจ็ดเมืองที่ควรมองครั้งที่สอง", zh: "七座值得重新审视的城市" })}
             </h2>
+            <p className="picks-note">{t(MONEYBALL_PICKS[0].chips[0].anchor)}</p>
           </div>
           <MoneyballPicksStrip locale={locale} onNavigate={onNavigate} cities={cities} />
         </section>

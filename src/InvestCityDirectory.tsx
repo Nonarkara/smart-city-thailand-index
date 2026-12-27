@@ -275,7 +275,7 @@ function CityCard({ city, locale, onNavigate, featured, selected, onToggle, full
       </p>
 
       <div style={{ borderTop: "1px solid var(--5)", paddingTop: ".6rem", marginTop: ".2rem" }}>
-        <p style={{ font: "500 var(--text-body) var(--font)", color: "var(--teal)", margin: 0, lineHeight: 1.5 }}>
+        <p style={{ font: "500 var(--text-body) var(--font)", color: "var(--teal-text)", margin: 0, lineHeight: 1.5 }}>
           {pitch.competitiveEdge}
         </p>
       </div>

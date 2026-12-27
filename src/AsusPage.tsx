@@ -76,7 +76,7 @@ export default function AsusPage({ locale, onNavigate }: Props) {
     <>
       <section className="page-hero section asus-intro">
         <p className="eyebrow">{t(locale, "UN-Habitat", "UN-Habitat", "联合国人居署")}</p>
-        <h1 style={{ fontFamily: "var(--font-heading)", fontSize: "var(--text-display)", fontWeight: 800, letterSpacing: "-.03em", lineHeight: ".95", marginBottom: ".5rem" }}>
+        <h1 style={{ fontFamily: "var(--font-heading)", fontSize: "var(--text-display)", fontWeight: 800, letterSpacing: "-.03em", lineHeight: locale === "en" ? 1.05 : 1.35, marginBottom: ".5rem" }}>
           {t(locale,
             "Accelerating Sustainable Urbanisation in ASEAN",
             "เร่งรัดการพัฒนาเมืองอย่างยั่งยืนในอาเซียน",
@@ -125,7 +125,7 @@ export default function AsusPage({ locale, onNavigate }: Props) {
             { step: "04", title: { en: "Proposal", th: "ข้อเสนอ", zh: "方案" }, desc: { en: "Theory of Change, MEL framework, financing plan", th: "ทฤษฎีการเปลี่ยนแปลง กรอบ MEL และแผนการเงิน", zh: "变革理论、MEL 框架与融资计划" } },
           ].map(s => (
             <div key={s.step} className="asus-method-step">
-              <div style={{ font: "700 var(--text-body) var(--mono, monospace)", color: "var(--teal, #2BBAA0)", marginBottom: ".15rem" }}>{s.step}</div>
+              <div style={{ font: "700 var(--text-body) var(--mono, monospace)", color: "var(--teal-text)", marginBottom: ".15rem" }}>{s.step}</div>
               <div style={{ fontWeight: 700, fontSize: "var(--text-body)", marginBottom: ".15rem" }}>{t(locale, s.title.en, s.title.th, s.title.zh)}</div>
               <div style={{ fontSize: "var(--text-body)", color: "var(--2, #444)", lineHeight: 1.4 }}>{t(locale, s.desc.en, s.desc.th, s.desc.zh)}</div>
             </div>
