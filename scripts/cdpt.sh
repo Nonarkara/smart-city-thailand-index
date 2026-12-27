@@ -21,6 +21,9 @@ cd "$ROOT"
 
 DOMAIN="https://sciti.nonarkara.org"
 CF_PROJECT="smart-city-thailand-index"
+# The login can see more than one Cloudflare account and wrangler will not guess.
+# This is the one that owns the project and the domain; an ID, not a secret.
+export CLOUDFLARE_ACCOUNT_ID="74ad6bf8dfaaccf82de6f0847f7d2d54"
 MSG="${1:-}"
 
 bold(){ printf "\n\033[1m▸ %s\033[0m\n" "$*"; }

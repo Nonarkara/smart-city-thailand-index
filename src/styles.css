@@ -13353,35 +13353,25 @@ body:has(.city-evidence-summary) .chat-fab,
 
 .city-hero-photo img.nong-plub-hero-figure,
 .city-hero-gradient img.nong-plub-hero-figure {
-  position: absolute;
-  bottom: 0;
-  /* Off centre on purpose: a figure dead in the middle of the band is a
-     sticker in a hole. She stands in the photograph's right third, clear
-     of the score card: the card carries the city's number and no drawing
-     may ever sit on top of a number. Her grounding comes from the frame
-     itself — the band cuts her off at the hips, the way a camera cuts off
-     a person standing closer to it than the photographer meant. */
-  left: 73.5%;
-  transform: translateX(-50%);
-  height: 96%;
+  /* Her own column between the title and the score card. She used to sit at a
+     fixed 73.5% of the band, which knew nothing about the card, and covered the
+     city's number at most widths. Pulled down through the overlay's bottom
+     padding so the band still cuts her off at the hips, and up by her own height
+     so she never makes the band taller. */
+  position: relative;
+  align-self: end;
+  height: 268px;
+  margin-block: -244px -1.5rem;
   width: auto;
+  max-width: none;
   object-fit: contain;
   object-position: bottom center;
   pointer-events: none;
-  /* The photograph runs a slow kenBurns zoom, and an animation on the
-     transform property BEATS a declaration of it — so the animation was
-     silently cancelling the translateX(-50%) that centres her, and left
-     was setting her EDGE instead of her middle. A drawing does not need
-     the photograph's zoom anyway. */
+  /* The photograph's slow zoom is not hers. */
   animation: none;
-  /* Above the photograph and its scrim, below the words: the copy must
-   * never end up behind a drawing, and the score card must never end up
-   * behind one either. */
-  z-index: 2;
+  transform: none;
 }
 
-/* The copy is a child of the overlay, and the overlay is not a stacking
-   context, so the figure would paint over the words without this. */
 .city-hero-photo-copy,
 .city-hero-photo-score-card { position: relative; z-index: 3; }
 
@@ -13581,7 +13571,7 @@ main .decomp-row-header { letter-spacing: 0; text-transform: none; line-height: 
 /* The dossier's photograph identifies the place without occupying half a screen. */
 @media screen and (min-width: 720px) {
   .city-hero-photo, .city-hero-gradient { display: grid; height: auto; min-height: 280px; max-height: none; }
-  .city-hero-photo-overlay { position: relative; grid-template-columns: minmax(0, 1fr) auto; padding-block: 1.5rem; }
+  .city-hero-photo-overlay { position: relative; grid-template-columns: minmax(0, 1fr) auto auto; padding-block: 1.5rem; }
 }
 main .city-detail-hero > .section-intro { max-width: 65ch; }
 /* Section labels lead the text; card labels remain a quieter second level. */
