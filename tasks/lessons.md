@@ -134,3 +134,13 @@ Per §13: the same mistake never happens twice.
 - **What went wrong:** Picking a building read one pixel under the finger, so taps
   on a phone mostly fell between roofs and did nothing. Mouse testing hid it.
 - **Correct behaviour:** Take the nearest target within a fingertip (16 px), 3 px for a mouse.
+
+## 2026-12-27 · A sentence was measured on less than the picture shows
+
+- **What went wrong:** "The tallest stands about 24 m" sat beside an 84 m tower in Khon
+  Kaen: the fact skipped the outer 50 m of the square, the drawing did not. Other lines
+  claimed causes (rivers, walls) or whole populations ("half the buildings") the
+  measure never saw. An independent reviewer found all of it; every gate was green.
+- **Correct behaviour:** Compute a caption over exactly what is drawn, say which
+  buildings a median covers, and never name a cause that was not measured.
+- **How to recognise:** The filter in the bake differs from the filter in the drawing.

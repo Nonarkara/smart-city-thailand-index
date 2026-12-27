@@ -186,9 +186,9 @@ for (const [id, at] of Object.entries(anchors)) {
   const long = line => line.reduce((sum, p, i) => (i ? sum + Math.hypot(p[0] - line[i - 1][0], p[1] - line[i - 1][1]) : 0), 0);
   const top = key => { const list = streets.filter(q => long(q.line) > 40 && inside(half(q.line)) && Math.max(...half(q.line).map(Math.abs)) < 900).sort((p, q) => q[key] - p[key]); const pick = list.slice(0, 12).find(q => nameAt(half(q.line))) ?? list[0]; const c = half(pick.line); return { x: round(c[0]), y: round(c[1]), name: nameAt(c) }; };
 
-  const within950 = q => Math.max(Math.abs(q.c[0]), Math.abs(q.c[1])) < 950;
-  const tallest = shapes.filter(q => q.h && within950(q)).sort((p, q) => q.h - p.h)[0];
-  const largest = shapes.filter(within950).sort((p, q) => q.m2 - p.m2)[0];
+  // Over everything that is drawn: a reader can see a taller tower at the edge.
+  const tallest = shapes.filter(q => q.h).sort((p, q) => q.h - p.h)[0];
+  const largest = [...shapes].sort((p, q) => q.m2 - p.m2)[0];
   const place = q => ({ x: round(q.c[0]), y: round(q.c[1]), ...(q.name ? { name: q.name } : {}) });
   const facts = {
     ...(tallest ? { tall: { ...place(tallest), h: round(tallest.h, 1), src: tallest.src } } : {}),

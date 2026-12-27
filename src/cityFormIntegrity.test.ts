@@ -32,6 +32,8 @@ describe("city form", () => {
       const f = file(id), all = readBuildings(f);
       expect(all.every(b => (b.h > 0) === (b.src > 0) && b.src <= 4 && b.rings[0].length > 2), id).toBe(true);
       expect(all.length, id).toBe(f.sources.reduce((a, b) => a + b, 0));
+      // The page may never call a building tallest while it draws a taller one.
+      expect(Math.abs((f.facts.tall?.h ?? 0) - Math.max(...all.map(b => b.h))), id).toBeLessThanOrEqual(0.3);
       expect(all.every(b => b.rings[0].every(([x, y]) => Math.abs(x) <= 1003 && Math.abs(y) <= 1003)), id).toBe(true);
     }
   }, 30_000);

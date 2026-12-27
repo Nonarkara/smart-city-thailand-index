@@ -14,11 +14,11 @@ import { SIDE } from "./ground";
 
 export const RAISED = 2;
 const HALF = SIDE / 2, FOV = (30 * Math.PI) / 180;
-const MODE: Record<Lens, number> = { height: 0, photo: 1, figure: 2, green: 3, image: 3, syntax: 4, walk: 5 };
+const MODE: Record<Lens, number> = { height: 0, photo: 1, figure: 2, green: 3, image: 6, syntax: 4, walk: 5 };
 /** Where each lens is best read from. A figure-ground is a plan. */
 const VIEW: Record<Lens, { pitch: number; dist: number; tall: number; plan?: boolean }> = {
   height: { pitch: 32, dist: 3500, tall: 1 }, photo: { pitch: 38, dist: 3000, tall: 1 }, figure: { pitch: 90, dist: 3950, tall: 0, plan: true },
-  green: { pitch: 46, dist: 4350, tall: 0.8 }, image: { pitch: 55, dist: 4500, tall: 0.3 }, syntax: { pitch: 48, dist: 4300, tall: 0.35 }, walk: { pitch: 55, dist: 4500, tall: 0.35 },
+  green: { pitch: 46, dist: 4350, tall: 0.8 }, image: { pitch: 55, dist: 4500, tall: 0.2 }, syntax: { pitch: 48, dist: 4300, tall: 0.35 }, walk: { pitch: 55, dist: 4500, tall: 0.35 },
 };
 
 const VERT = `#version 300 es
@@ -53,12 +53,14 @@ vec3 skin(int m, sampler2D t, vec2 uv, bool roof){
   if(m==1) return roof ? texture(t,uv).rgb : textureLod(t,uv,3.).rgb*.82;
   if(m==2) return vec3(.067,.075,.078);
   if(m==3) return vh>0. ? vec3(.93,.925,.9) : vec3(.86,.85,.81);
+  // Lynch: the drawing lies over the roofs too, so no building hides a landmark.
+  if(m==6) return roof ? texture(t,uv).rgb : vec3(.80,.785,.74);
   return vh>0. ? vec3(.115,.2,.28) : vec3(.085,.155,.22);
 }
 void main(){
   vec2 uv = w.xy/${SIDE}.0+.5; uv.y = 1.-uv.y;
   if(isGround>.5){
-    if(isGround>1.5){ vec3 s = mix(ma>3?night*.7:vec3(.80,.78,.71), mb>3?night*.7:vec3(.80,.78,.71), k); o=vec4(s,1.); return; }
+    if(isGround>1.5){ vec3 s = mix(ma==4||ma==5?night*.7:vec3(.80,.78,.71), mb==4||mb==5?night*.7:vec3(.80,.78,.71), k); o=vec4(s,1.); return; }
     o = vec4(mix(ground(ta,ma,uv), ground(tb,mb,uv), k),1.); return;
   }
   vec3 n = normalize(cross(dFdx(w),dFdy(w))); if(dot(n,eye)<0.) n=-n;
@@ -137,7 +139,7 @@ export class CityModel {
     const gl = canvas.getContext("webgl2", { antialias: true, alpha: true, powerPreference: "default" });
     if (!gl) throw new Error("no webgl2");
     this.gl = gl;
-    this.still = still;
+    this.still = still; this.moving = !still; this.minuteAt = still ? 12 : 0;
     this.from = this.lens = lens;
     this.main = program(gl, VERT, FRAG);
     this.pick = program(gl, VERT, PICK);
@@ -169,7 +171,7 @@ export class CityModel {
     this.tall = view.tall;
     Object.assign(this.camera, { pitch: view.pitch, dist: view.dist * (still ? 1 : 1.25), turn: view.plan ? 0 : 24 });
     this.aim = { pitch: view.pitch, dist: view.dist, turn: this.camera.turn };
-    this.turning = !still && !view.plan;
+    this.turning = this.moving && !view.plan;
     if (still) this.rise = 1;
   }
 
@@ -190,11 +192,11 @@ export class CityModel {
   show(lens: Lens) {
     if (lens === this.lens) return;
     const plan = VIEW[lens].plan, was = VIEW[this.lens].plan;
-    this.from = this.lens; this.lens = lens; this.blend = this.still ? 1 : 0; this.picked = -1; this.minuteAt = 0;
+    this.from = this.lens; this.lens = lens; this.blend = this.still ? 1 : 0; this.picked = -1; this.minuteAt = this.moving ? 0 : 12;
     // The short way round to north, and back to an angle when leaving a plan.
     const north = Math.round(this.camera.turn / 360) * 360;
     this.aim = { pitch: VIEW[lens].pitch, dist: VIEW[lens].dist, turn: plan ? north : was ? north + 24 : this.camera.turn };
-    this.turning = !this.still && !plan;
+    this.turning = this.moving && !plan;
     this.wake();
   }
   turnBy(turn: number, pitch = 0) {
@@ -219,9 +221,15 @@ export class CityModel {
   private get busy() {
     const { camera: c, aim: a } = this;
     return this.turning || this.blend < 1 || this.rise < 1 || Math.abs(c.dist - a.dist) > 1 || Math.abs(c.pitch - a.pitch) > 0.05 || Math.abs(c.turn - a.turn) > 0.05
-      || Math.abs(this.tall - VIEW[this.lens].tall) > 0.004 || (!this.still && this.lens === "syntax" && this.moving) || (this.lens === "walk" && this.minuteAt < 12);
+      || Math.abs(this.tall - VIEW[this.lens].tall) > 0.004 || (this.moving && (this.lens === "syntax" || (this.lens === "walk" && this.minuteAt < 12)));
   }
   moving = true;
+  /** Pause holds everything where it is; play is an answer, so it outranks a system setting. */
+  play(on: boolean) {
+    if (on && !this.moving && this.minuteAt >= 12) this.minuteAt = 0;
+    this.moving = on; this.turning = on && !VIEW[this.lens].plan;
+    this.wake();
+  }
 
   private tick = (now: number) => {
     this.frame = 0;
@@ -235,7 +243,7 @@ export class CityModel {
     this.tall += (VIEW[this.lens].tall - this.tall) * ease;
     this.blend = Math.min(1, this.blend + (this.still ? 1 : dt / 0.9));
     this.rise = Math.min(1, this.rise + dt / 1.9);
-    if (this.lens === "walk") this.minuteAt = this.still ? 12 : Math.min(12, this.minuteAt + dt * 1.7);
+    if (this.lens === "walk" && this.moving) this.minuteAt = Math.min(12, this.minuteAt + dt * 1.7);
     this.draw(dt);
     this.onFrame?.();
     if (this.busy) this.frame = requestAnimationFrame(this.tick);
@@ -290,7 +298,7 @@ export class CityModel {
       const at = new Float32Array(this.walkers.length * 2);
       this.walkers.forEach((one, n) => {
         let trip = this.trips[one.trip];
-        one.at += this.still || !this.moving ? 0 : dt * 38;
+        one.at += !this.moving ? 0 : dt * 38;
         if (one.at >= trip.d[trip.d.length - 1]) { one.trip = Math.floor(Math.random() * this.trips.length); one.at = 0; one.i = 1; trip = this.trips[one.trip]; }
         while (trip.d[one.i] < one.at) one.i++;
         const a = trip.line[one.i - 1], b = trip.line[one.i], f = (one.at - trip.d[one.i - 1]) / (trip.d[one.i] - trip.d[one.i - 1] || 1);

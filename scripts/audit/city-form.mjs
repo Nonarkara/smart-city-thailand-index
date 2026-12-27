@@ -114,6 +114,31 @@ try {
     assert.equal(await page.locator(".city-form-stage").count(), 0, "a city nobody can place was given a place");
     await page.close();
   };
-  await Promise.all([asks(), lenses(390, 844, "th"), lenses(1440, 900, "en"), thumb(), without()]);
-  console.log("PASS city form: nothing fetched early, six lenses drawn and distinct at 390 and 1440, thumb scrolls, still means still, no-3D and unplaced fallbacks");
+  const holds = async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    let photos = 0;
+    await page.route(/arcgisonline/, route => { photos++; return route.abort(); });
+    await page.goto(`${origin}/city/nan?section=form&lens=walk`, { waitUntil: "domcontentloaded" });
+    await ready(page);
+    const clock = async () => Number(await page.locator(".city-form-tools output span").innerText()), pause = page.locator(".city-form-tools button").first();
+    await page.waitForFunction(() => Number(document.querySelector(".city-form-tools output span").textContent) >= 1, null, { timeout: 20_000 });
+    await pause.click(); await page.waitForTimeout(300);
+    const held = await clock();
+    await page.waitForTimeout(1500);
+    assert.equal(await clock(), held, "the walk went on after Pause");
+    // A photo that did not arrive is asked for again, not replaced by another view in silence.
+    const lens = page.locator(".city-form-lenses button").nth(1);
+    await lens.click(); await page.waitForSelector(".city-form-stage > .city-form-note");
+    await page.waitForFunction(() => /did not arrive/.test(document.querySelector(".city-form-stage > .city-form-note")?.textContent ?? ""));
+    const before = photos;
+    await lens.click(); await page.waitForTimeout(600);
+    assert.ok(photos > before, "asking again for the photo asked nobody");
+    // A phone takes the picture away in the background and gives it back.
+    await page.evaluate(() => { const gl = document.querySelector(".city-form-stage canvas").getContext("webgl2"); const x = gl.getExtension("WEBGL_lose_context"); x.loseContext(); setTimeout(() => x.restoreContext(), 400); });
+    await page.waitForSelector('.city-form-stage:not([data-state="ready"])');
+    await ready(page);
+    await page.close();
+  };
+  await Promise.all([holds(), asks(), lenses(390, 844, "th"), lenses(1440, 900, "en"), thumb(), without()]);
+  console.log("PASS city form: nothing fetched early, six lenses drawn and distinct at 390 and 1440, thumb scrolls, still means still, pause holds, a lost picture returns, no-3D and unplaced fallbacks");
 } finally { await browser?.close(); await server?.close(); }

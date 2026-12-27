@@ -24,6 +24,7 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
   const [moving, setMoving] = useState(() => !wantsStill());
   const [photo, setPhoto] = useState<"idle" | "loading" | "failed">("idle");
   const [picked, setPicked] = useState<{ index: number; tag: Tag } | null>(null);
+  const [asks, setAsks] = useState(0), [life, setLife] = useState(0);
   const [narrow, setNarrow] = useState(false);
   const stage = useRef<HTMLDivElement>(null), floats = useRef<HTMLDivElement>(null), minutes = useRef<HTMLSpanElement>(null);
   const model = useRef<CityModel | null>(null), parts = useRef<{ file: CityFormFile; buildings: Building[]; size: number } | null>(null);
@@ -94,7 +95,13 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
         parts.current = { file: data, buildings, size };
         model.current = made;
         made.onFrame = place;
-        canvas.addEventListener("webglcontextlost", () => setState("no-3d"));
+        // Phones take the picture away from a page in the background, and give it back.
+        canvas.addEventListener("webglcontextlost", e => {
+          if (stop.signal.aborted) return;
+          e.preventDefault(); setState("loading");
+          setTimeout(() => { if (!stop.signal.aborted) setState("no-3d"); }, 5000);
+        });
+        canvas.addEventListener("webglcontextrestored", () => { if (!stop.signal.aborted) setLife(n => n + 1); });
         measure();
         setState("ready");
         if (visible) made.start();
@@ -108,7 +115,7 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
     const sized = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
     watch?.observe(host); sized?.observe(host);
     return () => { stop.abort(); watch?.disconnect(); sized?.disconnect(); made?.destroy(); model.current = null; parts.current = null; host.querySelector("canvas")?.remove(); };
-  }, [cityId, record, place]);
+  }, [cityId, record, place, life]);
 
   // Draw a lens the first time it is asked for, then show it.
   useEffect(() => {
@@ -130,13 +137,13 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
     };
     void show();
     return () => { gone = true; };
-  }, [lens, state]);
+  }, [lens, state, asks]);
 
-  useEffect(() => { const now = model.current; if (!now) return; now.moving = moving; if (!moving) now.turning = false; else if (lensNow.current !== "figure") now.turning = !now.still; now.wake(); }, [moving, state, lens]);
+  useEffect(() => { model.current?.play(moving); }, [moving, state]);
 
   const choose = (next: Lens) => {
     setPicked(null); if (model.current) model.current.picked = -1;
-    setPhoto("idle"); setLens(next);
+    setPhoto("idle"); setLens(next); setAsks(n => n + 1);
     const url = new URL(window.location.href);
     url.searchParams.set("lens", next);
     window.history.replaceState(window.history.state, "", url);
@@ -144,29 +151,37 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
 
   // Sideways turns the model; up and down stays with the page on a phone.
   const drag = useRef<{ id: number; x: number; y: number; far: number } | null>(null);
+  // Turning by hand ends the slow turn, not the walkers or the clock.
+  const rest = () => { if (lens !== "syntax" && lens !== "walk") setMoving(false); };
   const onDown = (e: React.PointerEvent) => { if ((e.target as HTMLElement).closest("button")) return; drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, far: 0 }; };
   const onMove = (e: React.PointerEvent) => {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
     const dx = e.clientX - d.x, dy = e.clientY - d.y;
     d.far += Math.abs(dx) + Math.abs(dy); d.x = e.clientX; d.y = e.clientY;
-    if (d.far > 6) { stage.current?.setPointerCapture?.(e.pointerId); model.current?.turnBy(-dx * 0.32, e.pointerType === "mouse" ? dy * 0.22 : 0); setMoving(false); }
+    if (d.far > 6) { stage.current?.setPointerCapture?.(e.pointerId); model.current?.turnBy(-dx * 0.32, e.pointerType === "mouse" ? dy * 0.22 : 0); rest(); }
   };
   const onUp = (e: React.PointerEvent) => {
-    const d = drag.current, now = model.current, have = parts.current, box = stage.current?.getBoundingClientRect();
+    const d = drag.current, box = stage.current?.getBoundingClientRect();
     drag.current = null;
-    if (!d || d.far > 6 || !now || !have || !box) return;
-    const index = now.buildingAt(e.clientX - box.left, e.clientY - box.top, e.pointerType === "mouse" ? 3 : 16), one = have.buildings[index];
+    if (d && d.far <= 6 && box) pickAt(e.clientX - box.left, e.clientY - box.top, e.pointerType === "mouse" ? 3 : 16);
+  };
+  const pickAt = (px: number, py: number, reach: number) => {
+    const now = model.current, have = parts.current;
+    if (!now || !have) return;
+    const index = now.buildingAt(px, py, reach), one = have.buildings[index];
     now.picked = one ? index : -1;
     if (!one) { setPicked(null); now.wake(); return; }
     const ring = one.rings[0], x = ring.reduce((s, p) => s + p[0], 0) / ring.length, y = ring.reduce((s, p) => s + p[1], 0) / ring.length;
     setPicked({ index, tag: { x, y, z: one.h, title: have.file.names[index] ?? (one.h ? t(`About ${Math.round(one.h)} m`, `ราว ${Math.round(one.h)} ม.`, `约 ${Math.round(one.h)} 米`) : t("Height unknown", "ไม่ทราบความสูง", "高度未知")), value: one.h ? heightWords(one, locale) : t("an outline with no recorded height", "มีเพียงขอบอาคาร ยังไม่มีบันทึกความสูง", "只有轮廓，没有高度记录") } });
   };
   const onKey = (e: React.KeyboardEvent) => {
-    const step: Record<string, () => void> = { ArrowLeft: () => model.current?.turnBy(-12), ArrowRight: () => model.current?.turnBy(12), ArrowUp: () => model.current?.turnBy(0, 6), ArrowDown: () => model.current?.turnBy(0, -6), "+": () => model.current?.zoom(0.82), "=": () => model.current?.zoom(0.82), "-": () => model.current?.zoom(1.22) };
+    const host = stage.current;
+    if (e.target !== host) return;
+    const step: Record<string, () => void> = { ArrowLeft: () => model.current?.turnBy(-12), ArrowRight: () => model.current?.turnBy(12), ArrowUp: () => model.current?.turnBy(0, 6), ArrowDown: () => model.current?.turnBy(0, -6), "+": () => model.current?.zoom(0.82), "=": () => model.current?.zoom(0.82), "-": () => model.current?.zoom(1.22), Enter: () => host && pickAt(host.clientWidth / 2, host.clientHeight / 2, 40) };
     if (!step[e.key]) return;
     e.preventDefault(); step[e.key]();
-    if (e.key.startsWith("Arrow")) setMoving(false);
+    if (e.key.startsWith("Arrow")) rest();
   };
 
   if (!record) return (
@@ -189,11 +204,12 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
       </header>
       <div className="city-form-body">
         <div className="city-form-stage" ref={stage} data-lens={lens} data-state={state} tabIndex={0} role="application" aria-roledescription={t("3D model", "แบบจำลองสามมิติ", "三维模型")}
-          aria-label={t(`3D model of ${anchor}. ${LENS_READING[lens].en} Arrow keys turn it, plus and minus zoom.`, `แบบจำลองสามมิติของ${anchor} ${LENS_READING[lens].th} ใช้ปุ่มลูกศรเพื่อหมุน บวกลบเพื่อซูม`, `${anchor}三维模型。${LENS_READING[lens].zh}方向键旋转，加减键缩放。`)}
+          aria-label={t(`3D model of ${anchor}. ${LENS_READING[lens].en} Arrow keys turn it, plus and minus zoom, Enter names the building in the middle.`, `แบบจำลองสามมิติของ${anchor} ${LENS_READING[lens].th} ใช้ปุ่มลูกศรเพื่อหมุน บวกลบเพื่อซูม Enter เพื่อดูอาคารตรงกลาง`, `${anchor}三维模型。${LENS_READING[lens].zh}方向键旋转，加减键缩放，回车键说明中央的建筑。`)}
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { drag.current = null; }} onKeyDown={onKey}>
           <div className="city-form-floats" ref={floats} aria-hidden="true">
             {state === "ready" && labels.map((tag, i) => <div key={`${lens}-${i}-${tag.title}`} className={picked && i === 0 ? "is-picked" : undefined}><b>{tag.title}</b><span>{tag.value}</span><i /></div>)}
           </div>
+          <p className="visually-hidden" role="status">{picked ? `${picked.tag.title}, ${picked.tag.value}` : ""}</p>
           {state !== "ready" && <p className="city-form-note" role="status">{
             state === "failed" ? t("The model did not load. Check the connection and open this tab again.", "โหลดแบบจำลองไม่สำเร็จ ตรวจการเชื่อมต่อแล้วเปิดแท็บนี้อีกครั้ง", "模型未能加载。请检查网络后重新打开此标签。")
             : state === "no-3d" ? t("This browser cannot draw 3D here. The figures are still below.", "เบราว์เซอร์นี้แสดงภาพสามมิติไม่ได้ แต่ยังดูตัวเลขได้", "此浏览器无法显示三维画面，但仍可查看数据。")
@@ -201,7 +217,7 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
           {photo !== "idle" && lens === "photo" && <p className="city-form-note" role="status">{photo === "loading" ? t("Fetching the satellite photo", "กำลังโหลดภาพดาวเทียม", "正在获取卫星照片") : t("The satellite photo did not arrive. The other views need no outside picture.", "ภาพดาวเทียมไม่มา มุมมองอื่นไม่ต้องใช้ภาพจากภายนอก", "卫星照片未能获取。其他视图不依赖外部图片。")}</p>}
           {state === "ready" && <div className="city-form-tools">
             {lens === "walk" && <output><span ref={minutes}>0</span> {t("min", "นาที", "分钟")}</output>}
-            <button type="button" onClick={() => setMoving(v => !v)} aria-label={moving ? t("Pause the movement", "หยุดการเคลื่อนไหว", "暂停") : t("Start the movement", "เริ่มการเคลื่อนไหว", "播放")}>{moving ? "❙❙" : "▶\uFE0E"}</button>
+            {lens !== "figure" && <button type="button" onClick={() => setMoving(v => !v)} aria-label={moving ? t("Pause the movement", "หยุดการเคลื่อนไหว", "暂停") : t("Start the movement", "เริ่มการเคลื่อนไหว", "播放")}>{moving ? "❙❙" : "▶\uFE0E"}</button>}
             <button type="button" onClick={() => model.current?.zoom(1.22)} aria-label={t("Zoom out", "ซูมออก", "缩小")}>−</button>
             <button type="button" onClick={() => model.current?.zoom(0.82)} aria-label={t("Zoom in", "ซูมเข้า", "放大")}>+</button>
           </div>}

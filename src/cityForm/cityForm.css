@@ -52,6 +52,8 @@
 .is-lynch [data-element="districts"] dt::before { width: 12px; height: 12px; border: 1px dashed #007190; border-radius: 50%; background: rgba(0, 113, 144, .16); }
 .is-lynch [data-element="nodes"] dt::before { width: 11px; height: 11px; border: 3px solid #111314; border-radius: 50%; background: #fff; }
 .is-lynch [data-element="landmarks"] dt::before { width: 0; height: 0; border: solid transparent; border-width: 0 6px 11px; border-bottom-color: #a72144; background: none; }
+[data-theme="dark"] .is-lynch [data-element="nodes"] dt::before { border-color: #8fa6b8; }
+[data-theme="dark"] .is-lynch [data-element="edges"] dt::before { background: repeating-linear-gradient(90deg, #5f87a3 0 3px, #d5e2ea 3px 6px); }
 [data-theme="dark"] .is-lynch [data-element="landmarks"] dt::before { border-bottom-color: #e85372; }
 .city-form-reading { margin: .75rem 0 0; max-width: 52ch; font: 400 var(--text-body)/1.55 var(--font); color: var(--2); }
 .city-form-source { margin: .75rem 0 0; max-width: 100ch; font: 400 var(--text-micro)/1.55 var(--font); color: var(--3); }
