@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "./types";
 
-const sectionIds = ["overview", "analysis", "execution", "evidence", "next-steps"];
+const sectionIds = ["overview", "form", "analysis", "execution", "evidence", "next-steps"];
 
 interface Props {
   labels: string[];
@@ -46,8 +46,24 @@ export default function DossierTabs({ labels, children, locale }: Props) {
     const url = new URL(window.location.href);
     if (index === 0) url.searchParams.delete("section");
     else url.searchParams.set("section", sectionIds[index]);
+    if (sectionIds[index] !== "form") url.searchParams.delete("lens");
     window.history.replaceState(window.history.state, "", url);
   };
+
+  // A link elsewhere in the dossier can open a tab: <a href="?section=form" data-dossier-tab="form">
+  useEffect(() => {
+    const open = (event: MouseEvent) => {
+      const link = (event.target as Element | null)?.closest?.("[data-dossier-tab]");
+      const index = sectionIds.indexOf(link?.getAttribute("data-dossier-tab") ?? "");
+      if (index < 0 || event.metaKey || event.ctrlKey) return;
+      event.preventDefault();
+      selectTab(index);
+      listRef.current?.scrollIntoView?.({ block: "start" });
+      document.getElementById(`dossier-tab-${index}`)?.focus({ preventScroll: true });
+    };
+    document.addEventListener("click", open);
+    return () => document.removeEventListener("click", open);
+  }, []);
 
   return (
     <div className="dossier-tabs">

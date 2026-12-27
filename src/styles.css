@@ -15084,3 +15084,12 @@ html[lang="th"] .investment-fit-note {
 .compare-col-investment-list li:has(.compare-metric-source) {
   flex-wrap: wrap;
 }
+
+/* The way into the 3D city tab from the overview. Orange marks the one action. */
+.city-form-enter {
+  display: inline-flex; align-items: center; min-height: 44px; margin-inline: auto 1rem;
+  font: 650 var(--text-body)/1.4 var(--font); color: var(--ink);
+  text-decoration: underline; text-decoration-color: var(--depa-amber); text-decoration-thickness: 3px; text-underline-offset: 7px;
+}
+/* On a phone the tab itself is a thumb away; a second door only crowds the row. */
+@media print, (max-width: 639px) { .city-form-enter { display: none; } }

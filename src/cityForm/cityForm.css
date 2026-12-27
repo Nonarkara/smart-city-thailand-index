@@ -1,0 +1,86 @@
+/* The model is the main dish; the finding stands beside it, never in a box.
+   One accent: orange marks the tallest, the busiest, the first reached and the
+   way in. Sizes are the page's own three. */
+.city-form h3, .city-form-none h3 { margin: 0; font: 650 var(--text-body)/1.4 var(--font); }
+.city-form-none p { max-width: 62ch; margin: .5rem 0 0; }
+/* Tabs are underlined words and the title is a line of text, so the views are keys:
+   filled, joined to the model they change, the chosen one solid like the language switch. */
+.city-form-head { display: grid; gap: .75rem; }
+.city-form-lenses { display: flex; flex-wrap: wrap; gap: 1px; padding: 1px; background: var(--4); }
+.city-form-lenses button { flex: 1 0 auto; min-height: 44px; padding: 0 .75rem; font: 500 var(--text-body)/1.4 var(--font); color: var(--ink); background: var(--bg); }
+.city-form-lenses button:hover { background: var(--5); }
+.city-form-lenses button[aria-pressed="true"] { font-weight: 700; color: var(--bg); background: var(--ink); }
+.city-form-lenses button:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; }
+.city-form-tools button:focus-visible, .city-form-stage:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+.city-form-stage { transition: background-color .3s ease-out; position: relative; height: min(100vw, 58svh); min-height: 320px; overflow: hidden; cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; background: var(--surface); }
+.city-form-stage:active { cursor: grabbing; }
+.city-form-stage[data-lens="syntax"], .city-form-stage[data-lens="walk"] { background: #08121c; }
+.city-form-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.city-form-floats { position: absolute; inset: 0; isolation: isolate; pointer-events: none; }
+.city-form-floats > div { position: absolute; left: 0; top: 0; max-width: 232px; padding: .25rem .5rem; opacity: 0; color: #111314; background: #fff; border-left: 3px solid var(--depa-amber); will-change: transform; }
+.city-form-floats b, .city-form-floats span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.city-form-floats b { font: 700 var(--text-body)/1.35 var(--font); }
+.city-form-floats span { font: 400 var(--text-micro)/1.4 var(--font); color: #2d4256; }
+.city-form-floats i { position: absolute; top: 100%; width: 1px; background: #111314; }
+.city-form-stage[data-lens="syntax"] .city-form-floats i, .city-form-stage[data-lens="walk"] .city-form-floats i { background: #fff; }
+.city-form-floats .is-picked { max-width: 230px; background: var(--depa-amber); }
+.city-form-floats .is-picked span { white-space: normal; color: #111314; }
+.city-form-note { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; padding: .4rem .7rem; max-width: 34ch; font: 400 var(--text-body)/1.5 var(--font); color: #111314; background: #fff; }
+.city-form-tools { position: absolute; right: .5rem; bottom: .5rem; display: flex; gap: .25rem; align-items: center; }
+.city-form-tools button { width: 44px; height: 44px; font: 600 var(--text-body)/1 var(--font); color: #111314; background: #fff; }
+.city-form-tools output { padding: 0 .6rem; font: 700 var(--text-body)/44px var(--mono); font-variant-numeric: tabular-nums; color: #111314; background: var(--depa-amber); }
+
+.city-form-says { padding-top: .75rem; }
+.city-form-finding { display: grid; grid-template-columns: auto 1fr; gap: .75rem; align-items: start; margin: 0; }
+.city-form-finding strong { font: 700 var(--text-display)/1.1 var(--mono); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.city-form-finding span { font: 400 var(--text-body)/1.55 var(--font); max-width: 44ch; }
+.city-form-place { margin: .75rem 0 0; }
+.city-form-place svg { display: block; width: 100%; height: 34px; }
+.city-form-place line { stroke: var(--4); stroke-width: 1.2; }
+.city-form-place line.is-here { stroke: var(--depa-amber); stroke-width: 2.6; }
+.city-form-place figcaption { margin-top: .25rem; font: 600 var(--text-body)/1.45 var(--font); }
+.city-form-says dl { margin: .75rem 0 0; }
+.city-form-says dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; border-top: 1px solid var(--5); }
+.city-form-says dt { font: 400 var(--text-body)/1.45 var(--font); color: var(--2); }
+.city-form-says dd { margin: 0; white-space: nowrap; font: 600 var(--text-body)/1.45 var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.city-form-kin h4 { margin: 1rem 0 0; letter-spacing: 0; text-transform: none; color: inherit; font: 600 var(--text-body)/1.45 var(--font); }
+.city-form-kin ul { list-style: none; margin: .25rem 0 0; padding: 0; }
+.city-form-kin li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid var(--5); }
+.city-form-kin a { flex: 1; display: flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--4); text-underline-offset: 3px; }
+.city-form-kin a:hover { text-decoration-color: currentColor; }
+.city-form-kin span { font: 600 var(--text-body)/1.45 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--2); }
+.is-lynch dt::before { content: ""; display: inline-block; width: 14px; height: 4px; margin-right: .5rem; vertical-align: middle; background: #d98218; }
+.is-lynch [data-element="edges"] dt::before { background: repeating-linear-gradient(90deg, #12354e 0 3px, #a9c3d3 3px 6px); }
+.is-lynch [data-element="districts"] dt::before { width: 12px; height: 12px; border: 1px dashed #007190; border-radius: 50%; background: rgba(0, 113, 144, .16); }
+.is-lynch [data-element="nodes"] dt::before { width: 11px; height: 11px; border: 3px solid #111314; border-radius: 50%; background: #fff; }
+.is-lynch [data-element="landmarks"] dt::before { width: 0; height: 0; border: solid transparent; border-width: 0 6px 11px; border-bottom-color: #a72144; background: none; }
+[data-theme="dark"] .is-lynch [data-element="nodes"] dt::before { border-color: #8fa6b8; }
+[data-theme="dark"] .is-lynch [data-element="edges"] dt::before { background: repeating-linear-gradient(90deg, #5f87a3 0 3px, #d5e2ea 3px 6px); }
+[data-theme="dark"] .is-lynch [data-element="landmarks"] dt::before { border-bottom-color: #e85372; }
+.city-form-reading { margin: .75rem 0 0; max-width: 52ch; font: 400 var(--text-body)/1.55 var(--font); color: var(--2); }
+.city-form-source { margin: .75rem 0 0; max-width: 100ch; font: 400 var(--text-micro)/1.55 var(--font); color: var(--3); }
+.city-form-source a { text-decoration: underline; text-underline-offset: 2px; }
+.city-form-print { display: none; }
+html[lang="th"] .city-form-finding strong { line-height: 1.35; }
+
+@media (min-width: 900px) {
+  .city-form-kin a { min-height: 32px; }
+  .city-form-head { grid-template-columns: auto 1fr; align-items: center; gap: 1.5rem; margin-bottom: .75rem; }
+  .city-form-lenses { justify-self: end; }
+  .city-form-lenses button { min-height: 36px; }
+  .city-form-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1.5rem; align-items: start; }
+  .city-form-stage { height: min(68vh, 640px); }
+  .city-form-says { padding-top: 0; display: flex; flex-direction: column; min-height: min(68vh, 640px); }
+  .city-form-source { margin-top: auto; padding-top: .75rem; }
+  .city-form-finding { grid-template-columns: 1fr; gap: .4rem; }
+}
+@media (hover: none) { .city-form-lenses button[aria-pressed="false"]:hover { background: var(--bg); } }
+@media print {
+  .city-form-head, .city-form-body { display: none !important; }
+  .city-form-print { display: table; width: 100%; border-collapse: collapse; }
+  .city-form-print caption { text-align: left; font-weight: 650; padding-bottom: 6px; }
+  .city-form-print th, .city-form-print td { text-align: left; font-weight: 400; padding: 4px 8px 4px 0; border-top: 1px solid #c5d3df; }
+}
+/* Ahead of the system face, whose Thai is looped on a phone. */
+.city-form [lang="th"] { font-family: "IBM Plex Sans Thai", "Noto Sans Thai", var(--font); }

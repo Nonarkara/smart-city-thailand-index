@@ -1,0 +1,2770 @@
+{
+ "bakedAt": "2026-12-27",
+ "release": "2026-12-16",
+ "landCover": "ESA WorldCover 2021",
+ "heights": "Google Open Buildings 2.5D Temporal 2023",
+ "side": 2000,
+ "metresPerFloor": 3,
+ "cities": {
+  "bang-saray": {
+   "name": {
+    "en": "Bang Saray town",
+    "th": "ตัวเมืองบางเสร่",
+    "zh": "邦沙莱镇"
+   },
+   "osm": "node/1756929313",
+   "at": [
+    12.76403,
+    100.89122
+   ],
+   "known": 59,
+   "built": 10.3,
+   "perKm2": 829,
+   "footprint": 93,
+   "height": 4.5,
+   "green": 24.2,
+   "trees": 17.3,
+   "water": 41.2,
+   "reach": 40.5,
+   "detour": 1.2,
+   "turns": 3.73,
+   "top10": 50.9
+  },
+  "chachoengsao": {
+   "name": {
+    "en": "Wat Sothon Wararam",
+    "th": "วัดโสธรวรารามวรวิหาร",
+    "zh": "梭通寺"
+   },
+   "osm": "way/334736742",
+   "at": [
+    13.67335,
+    101.06643
+   ],
+   "known": 58,
+   "built": 14.4,
+   "perKm2": 889,
+   "footprint": 103,
+   "height": 4.8,
+   "green": 33.1,
+   "trees": 27.6,
+   "water": 15.1,
+   "reach": 36,
+   "detour": 1.47,
+   "turns": 3.77,
+   "top10": 61.4
+  },
+  "chanthaburi": {
+   "name": {
+    "en": "Cathedral of the Immaculate Conception",
+    "th": "อาสนวิหารพระนางมารีอาปฏิสนธินิรมล",
+    "zh": "圣母无原罪主教座堂"
+   },
+   "osm": "way/303429077",
+   "at": [
+    12.60924,
+    102.11865
+   ],
+   "known": 66,
+   "built": 22.6,
+   "perKm2": 1175,
+   "footprint": 120,
+   "height": 5.5,
+   "green": 35.8,
+   "trees": 28.8,
+   "water": 3.6,
+   "reach": 51.9,
+   "detour": 1.32,
+   "turns": 3.49,
+   "top10": 49.1
+  },
+  "chiang-mai-old-town": {
+   "name": {
+    "en": "Wat Chedi Luang",
+    "th": "วัดเจดีย์หลวง",
+    "zh": "契迪龙寺"
+   },
+   "osm": "way/93413945",
+   "at": [
+    18.78695,
+    98.98657
+   ],
+   "known": 72,
+   "built": 35.7,
+   "perKm2": 2437,
+   "footprint": 94,
+   "height": 5.2,
+   "green": 10.1,
+   "trees": 10,
+   "water": 0.3,
+   "reach": 55.2,
+   "detour": 1.36,
+   "turns": 3.92,
+   "top10": 36.5
+  },
+  "chiang-rai": {
+   "name": {
+    "en": "Chiang Rai Clock Tower",
+    "th": "หอนาฬิกาเชียงราย",
+    "zh": "清莱钟楼"
+   },
+   "osm": "way/487637817",
+   "at": [
+    19.90716,
+    99.83099
+   ],
+   "known": 62,
+   "built": 33.8,
+   "perKm2": 1676,
+   "footprint": 126,
+   "height": 5.2,
+   "green": 23,
+   "trees": 22.3,
+   "water": 0,
+   "reach": 64.6,
+   "detour": 1.28,
+   "turns": 3.59,
+   "top10": 46.7
+  },
+  "cmu-smart-city": {
+   "name": {
+    "en": "Ang Kaew Reservoir, CMU",
+    "th": "อ่างแก้ว",
+    "zh": "清迈大学静心湖"
+   },
+   "osm": "relation/14520615",
+   "at": [
+    18.80729,
+    98.95045
+   ],
+   "known": 52,
+   "built": 12.7,
+   "perKm2": 558,
+   "footprint": 92,
+   "height": 5.5,
+   "green": 65.8,
+   "trees": 64,
+   "water": 2.2,
+   "reach": 28.2,
+   "detour": 1.65,
+   "turns": 4.07,
+   "top10": 57.2
+  },
+  "hat-yai": {
+   "name": {
+    "en": "Hat Yai Junction",
+    "th": "สถานีรถไฟชุมทางหาดใหญ่",
+    "zh": "合艾火车站"
+   },
+   "osm": "way/101939902",
+   "at": [
+    7.00394,
+    100.46758
+   ],
+   "known": 62,
+   "built": 36.5,
+   "perKm2": 1901,
+   "footprint": 99,
+   "height": 7.5,
+   "green": 13.2,
+   "trees": 12,
+   "water": 0.6,
+   "reach": 49.8,
+   "detour": 1.37,
+   "turns": 3.44,
+   "top10": 38.2
+  },
+  "khon-kaen": {
+   "name": {
+    "en": "Khon Kaen City Clock Tower",
+    "th": "หอนาฬิกานครขอนแก่น",
+    "zh": "孔敬市钟楼"
+   },
+   "osm": "node/1239476228",
+   "at": [
+    16.4389,
+    102.8362
+   ],
+   "known": 67,
+   "built": 24.2,
+   "perKm2": 1279,
+   "footprint": 110,
+   "height": 5.5,
+   "green": 25.2,
+   "trees": 21.4,
+   "water": 0.7,
+   "reach": 57.6,
+   "detour": 1.35,
+   "turns": 2.95,
+   "top10": 46.1
+  },
+  "klong-phadung": {
+   "name": {
+    "en": "Hua Lamphong Station",
+    "th": "สถานีรถไฟกรุงเทพ",
+    "zh": "曼谷华南蓬火车站"
+   },
+   "osm": "relation/18050303",
+   "at": [
+    13.74067,
+    100.517
+   ],
+   "known": 81,
+   "built": 44,
+   "perKm2": 2077,
+   "footprint": 84,
+   "height": 9,
+   "green": 4.3,
+   "trees": 4,
+   "water": 3.4,
+   "reach": 52.8,
+   "detour": 1.29,
+   "turns": 4.11,
+   "top10": 42.8
+  },
+  "korat": {
+   "name": {
+    "en": "Thao Suranari Monument",
+    "th": "อนุสาวรีย์ท้าวสุรนารี",
+    "zh": "陶素拉纳里纪念碑"
+   },
+   "osm": "way/549315244",
+   "at": [
+    14.97473,
+    102.09812
+   ],
+   "known": 68,
+   "built": 32.4,
+   "perKm2": 1508,
+   "footprint": 113,
+   "height": 6.5,
+   "green": 13.8,
+   "trees": 12.5,
+   "water": 0.4,
+   "reach": 56.8,
+   "detour": 1.33,
+   "turns": 3.4,
+   "top10": 44.7
+  },
+  "krabi": {
+   "name": {
+    "en": "Wat Kaew Korawaram",
+    "th": "วัดแก้วโกรวาราม",
+    "zh": "乔戈拉瓦兰寺"
+   },
+   "osm": "way/242800862",
+   "at": [
+    8.06269,
+    98.91294
+   ],
+   "known": 64,
+   "built": 17.7,
+   "perKm2": 826,
+   "footprint": 120,
+   "height": 5.6,
+   "green": 38.9,
+   "trees": 31.7,
+   "water": 10.6,
+   "reach": 27.1,
+   "detour": 1.71,
+   "turns": 3.32,
+   "top10": 39.8
+  },
+  "lampang": {
+   "name": {
+    "en": "Lampang Clock Tower",
+    "th": "หอนาฬิกาลำปาง",
+    "zh": "南邦钟楼"
+   },
+   "osm": "node/1921487077",
+   "at": [
+    18.28888,
+    99.4909
+   ],
+   "known": 64,
+   "built": 27.2,
+   "perKm2": 1813,
+   "footprint": 98,
+   "height": 5,
+   "green": 21.8,
+   "trees": 20.5,
+   "water": 1.7,
+   "reach": 61.9,
+   "detour": 1.27,
+   "turns": 3.53,
+   "top10": 45.1
+  },
+  "mae-moh": {
+   "name": {
+    "en": "Mae Moh District Office",
+    "th": "ที่ว่าการอำเภอแม่เมาะ",
+    "zh": "湄莫县公署"
+   },
+   "osm": "way/1551359202",
+   "at": [
+    18.2755,
+    99.65051
+   ],
+   "known": 56,
+   "built": 10.1,
+   "perKm2": 660,
+   "footprint": 104,
+   "height": 4.4,
+   "green": 55.8,
+   "trees": 51.1,
+   "water": 1,
+   "reach": 47.2,
+   "detour": 1.38,
+   "turns": 2.55,
+   "top10": 52.2
+  },
+  "maesai": {
+   "name": {
+    "en": "Mae Sai District Office",
+    "th": "ที่ว่าการอำเภอแม่สาย",
+    "zh": "美塞县公署"
+   },
+   "osm": "way/106085064",
+   "at": [
+    20.42811,
+    99.88322
+   ],
+   "known": 0,
+   "built": 21.5,
+   "perKm2": 1509,
+   "footprint": 105,
+   "height": null,
+   "green": 34.4,
+   "trees": 30,
+   "water": 0.2,
+   "reach": 36.6,
+   "detour": 1.56,
+   "turns": 3.36,
+   "top10": 42.3
+  },
+  "makkasan": {
+   "name": {
+    "en": "Makkasan Station",
+    "th": "สถานีมักกะสัน",
+    "zh": "马卡山站"
+   },
+   "osm": "relation/16342396",
+   "at": [
+    13.75099,
+    100.56095
+   ],
+   "known": 71,
+   "built": 33.7,
+   "perKm2": 1492,
+   "footprint": 75,
+   "height": 9,
+   "green": 16.5,
+   "trees": 15.6,
+   "water": 1,
+   "reach": 25.8,
+   "detour": 1.58,
+   "turns": 3.77,
+   "top10": 51.1
+  },
+  "nakhon-si-thammarat": {
+   "name": {
+    "en": "Wat Phra Mahathat",
+    "th": "วัดพระมหาธาตุวรมหาวิหาร",
+    "zh": "洛坤玛哈泰寺"
+   },
+   "osm": "way/1577326779",
+   "at": [
+    8.41149,
+    99.96625
+   ],
+   "known": 53,
+   "built": 24.2,
+   "perKm2": 819,
+   "footprint": 106,
+   "height": 5.1,
+   "green": 43.8,
+   "trees": 31.5,
+   "water": 0.5,
+   "reach": 47,
+   "detour": 1.35,
+   "turns": 3.23,
+   "top10": 53.6
+  },
+  "nakhonsawan": {
+   "name": {
+    "en": "Wat Nakhon Sawan",
+    "th": "วัดนครสวรรค์",
+    "zh": "北榄坡寺"
+   },
+   "osm": "relation/21395607",
+   "at": [
+    15.70211,
+    100.13392
+   ],
+   "known": 63,
+   "built": 23.1,
+   "perKm2": 1578,
+   "footprint": 90,
+   "height": 6,
+   "green": 16.6,
+   "trees": 14.4,
+   "water": 13,
+   "reach": 46.9,
+   "detour": 1.36,
+   "turns": 3.22,
+   "top10": 43.6
+  },
+  "nan": {
+   "name": {
+    "en": "Wat Phumin",
+    "th": "วัดภูมินทร์",
+    "zh": "普明寺"
+   },
+   "osm": "way/246657153",
+   "at": [
+    18.77424,
+    100.77164
+   ],
+   "known": 67,
+   "built": 19.9,
+   "perKm2": 1361,
+   "footprint": 105,
+   "height": 5,
+   "green": 33.4,
+   "trees": 31,
+   "water": 4.4,
+   "reach": 53.9,
+   "detour": 1.34,
+   "turns": 3,
+   "top10": 46.7
+  },
+  "narathiwat": {
+   "name": {
+    "en": "Narathiwat Clock Tower",
+    "th": "หอนาฬิกานราธิวาส",
+    "zh": "那拉提瓦钟楼"
+   },
+   "osm": "way/1585448717",
+   "at": [
+    6.43151,
+    101.82279
+   ],
+   "known": 61,
+   "built": 22.6,
+   "perKm2": 1877,
+   "footprint": 79,
+   "height": 5.8,
+   "green": 30.2,
+   "trees": 19.1,
+   "water": 15.2,
+   "reach": 47.5,
+   "detour": 1.25,
+   "turns": 3.43,
+   "top10": 39.7
+  },
+  "nikhom-phatthana": {
+   "name": {
+    "en": "Nikhom Phatthana Municipality Office",
+    "th": "สำนักงานเทศบาลเมืองนิคมพัฒนา",
+    "zh": "尼空帕他那市政厅"
+   },
+   "osm": "way/1563744425",
+   "at": [
+    12.83742,
+    101.1965
+   ],
+   "known": 55,
+   "built": 11,
+   "perKm2": 520,
+   "footprint": 114,
+   "height": 4.5,
+   "green": 61.1,
+   "trees": 51.4,
+   "water": 0.4,
+   "reach": 12.5,
+   "detour": 1.68,
+   "turns": 2.41,
+   "top10": 77.1
+  },
+  "nonthaburi": {
+   "name": {
+    "en": "Old Nonthaburi Provincial Hall",
+    "th": "ศาลากลางจังหวัดนนทบุรี (หลังเก่า)",
+    "zh": "暖武里旧府公署"
+   },
+   "osm": "way/377171256",
+   "at": [
+    13.84169,
+    100.49229
+   ],
+   "known": 65,
+   "built": 22,
+   "perKm2": 1556,
+   "footprint": 89,
+   "height": 5.2,
+   "green": 25.7,
+   "trees": 24.2,
+   "water": 14.9,
+   "reach": 26.4,
+   "detour": 1.64,
+   "turns": 3.9,
+   "top10": 56.9
+  },
+  "pattani": {
+   "name": {
+    "en": "Pattani Central Mosque",
+    "th": "มัสยิดกลางปัตตานี",
+    "zh": "北大年中央清真寺"
+   },
+   "osm": "way/1337106151",
+   "at": [
+    6.86211,
+    101.25507
+   ],
+   "known": 67,
+   "built": 23.4,
+   "perKm2": 1631,
+   "footprint": 95,
+   "height": 6,
+   "green": 37,
+   "trees": 22.4,
+   "water": 3.1,
+   "reach": 31.9,
+   "detour": 1.51,
+   "turns": 3.65,
+   "top10": 43.8
+  },
+  "phangnga": {
+   "name": {
+    "en": "Phang Nga Hospital",
+    "th": "โรงพยาบาลพังงา",
+    "zh": "攀牙医院"
+   },
+   "osm": "way/1553997731",
+   "at": [
+    8.44841,
+    98.52535
+   ],
+   "known": 59,
+   "built": 11.8,
+   "perKm2": 489,
+   "footprint": 151,
+   "height": 5.5,
+   "green": 63.4,
+   "trees": 53.3,
+   "water": 0.7,
+   "reach": 37.2,
+   "detour": 1.44,
+   "turns": 3.38,
+   "top10": 42.6
+  },
+  "phichit": {
+   "name": {
+    "en": "Phichit Railway Station",
+    "th": "สถานีรถไฟพิจิตร",
+    "zh": "披集火车站"
+   },
+   "osm": "way/886692073",
+   "at": [
+    16.44775,
+    100.34654
+   ],
+   "known": 64,
+   "built": 14.6,
+   "perKm2": 956,
+   "footprint": 106,
+   "height": 5,
+   "green": 37.8,
+   "trees": 36.3,
+   "water": 6.5,
+   "reach": 20.1,
+   "detour": 1.58,
+   "turns": 2.68,
+   "top10": 47.6
+  },
+  "phitsanulok-muni": {
+   "name": {
+    "en": "Wat Phra Si Rattana Mahathat",
+    "th": "วัดพระศรีรัตนมหาธาตุวรมหาวิหาร",
+    "zh": "彭世洛大舍利寺"
+   },
+   "osm": "way/1557305304",
+   "at": [
+    16.82352,
+    100.26321
+   ],
+   "known": 66,
+   "built": 25.9,
+   "perKm2": 1555,
+   "footprint": 102,
+   "height": 5.4,
+   "green": 21.4,
+   "trees": 19.4,
+   "water": 4.2,
+   "reach": 31,
+   "detour": 1.62,
+   "turns": 3.64,
+   "top10": 39.6
+  },
+  "phitsanulok-nu": {
+   "name": {
+    "en": "Naresuan University",
+    "th": "มหาวิทยาลัยนเรศวร",
+    "zh": "纳黎宣大学"
+   },
+   "osm": "way/486039716",
+   "at": [
+    16.74271,
+    100.19495
+   ],
+   "known": 47,
+   "built": 14.5,
+   "perKm2": 485,
+   "footprint": 109,
+   "height": 7,
+   "green": 44.7,
+   "trees": 39.1,
+   "water": 4.9,
+   "reach": 31.1,
+   "detour": 1.5,
+   "turns": 3.44,
+   "top10": 55.5
+  },
+  "phitsanulok-ppao": {
+   "name": {
+    "en": "Phitsanulok PAO Office",
+    "th": "องค์การบริหารส่วนจังหวัดพิษณุโลก",
+    "zh": "彭世洛府行政机构"
+   },
+   "osm": "relation/8836183",
+   "at": [
+    16.8171,
+    100.34118
+   ],
+   "known": 57,
+   "built": 7.7,
+   "perKm2": 462,
+   "footprint": 120,
+   "height": 4.6,
+   "green": 38.8,
+   "trees": 26.7,
+   "water": 0.2,
+   "reach": 15.3,
+   "detour": 1.91,
+   "turns": 2.77,
+   "top10": 61.6
+  },
+  "phlapphla": {
+   "name": {
+    "en": "Phlapphla Narai town",
+    "th": "ตัวเมืองพลับพลานารายณ์",
+    "zh": "帕拉帕拉那莱镇"
+   },
+   "osm": "node/8077449684",
+   "at": [
+    12.59981,
+    102.13828
+   ],
+   "known": 58,
+   "built": 9.6,
+   "perKm2": 476,
+   "footprint": 112,
+   "height": 5.5,
+   "green": 64.5,
+   "trees": 42.5,
+   "water": 2.1,
+   "reach": 34.9,
+   "detour": 1.38,
+   "turns": 3.24,
+   "top10": 50.1
+  },
+  "phra-ram-4": {
+   "name": {
+    "en": "One Bangkok",
+    "th": "วัน แบงค็อก",
+    "zh": "One Bangkok"
+   },
+   "osm": "way/608350816",
+   "at": [
+    13.7271,
+    100.54677
+   ],
+   "known": 67,
+   "built": 29.4,
+   "perKm2": 1206,
+   "footprint": 94,
+   "height": 7.5,
+   "green": 25.9,
+   "trees": 23.5,
+   "water": 1.7,
+   "reach": 34.7,
+   "detour": 1.55,
+   "turns": 4.44,
+   "top10": 49.1
+  },
+  "phuket": {
+   "name": {
+    "en": "Phuket Old Town, Thalang Road",
+    "th": "ถนนถลาง",
+    "zh": "普吉老城他朗路"
+   },
+   "osm": "way/235838574",
+   "at": [
+    7.88478,
+    98.38914
+   ],
+   "known": 62,
+   "built": 30,
+   "perKm2": 1414,
+   "footprint": 108,
+   "height": 6.2,
+   "green": 24.4,
+   "trees": 20.5,
+   "water": 0,
+   "reach": 55.9,
+   "detour": 1.3,
+   "turns": 3.43,
+   "top10": 44.4
+  },
+  "rattanakosin": {
+   "name": {
+    "en": "Wat Phra Kaew",
+    "th": "วัดพระศรีรัตนศาสดาราม",
+    "zh": "玉佛寺"
+   },
+   "osm": "way/230010054",
+   "at": [
+    13.7515,
+    100.49266
+   ],
+   "known": 75,
+   "built": 34.3,
+   "perKm2": 1863,
+   "footprint": 72,
+   "height": 6.8,
+   "green": 5.7,
+   "trees": 3.7,
+   "water": 11.1,
+   "reach": 50.7,
+   "detour": 1.34,
+   "turns": 4.82,
+   "top10": 51.7
+  },
+  "rayong": {
+   "name": {
+    "en": "Wat Pa Pradu",
+    "th": "วัดป่าประดู่",
+    "zh": "帕巴都寺"
+   },
+   "osm": "way/168899785",
+   "at": [
+    12.68284,
+    101.27941
+   ],
+   "known": 67,
+   "built": 23.9,
+   "perKm2": 1401,
+   "footprint": 107,
+   "height": 5.5,
+   "green": 26.3,
+   "trees": 20.3,
+   "water": 0.9,
+   "reach": 52.4,
+   "detour": 1.31,
+   "turns": 3.59,
+   "top10": 41.2
+  },
+  "reg-amnat-charoen": {
+   "name": {
+    "en": "Amnat Charoen Provincial Hall",
+    "th": "ศาลากลางจังหวัดอำนาจเจริญ",
+    "zh": "安纳乍能府公署"
+   },
+   "osm": "relation/17957123",
+   "at": [
+    15.90148,
+    104.62308
+   ],
+   "known": 54,
+   "built": 5.4,
+   "perKm2": 305,
+   "footprint": 90,
+   "height": 4.6,
+   "green": 62.5,
+   "trees": 39.9,
+   "water": 4.5,
+   "reach": 34,
+   "detour": 1.46,
+   "turns": 3.02,
+   "top10": 61.7
+  },
+  "reg-ang-thong": {
+   "name": {
+    "en": "Wat Ang Thong",
+    "th": "วัดอ่างทองวรวิหาร",
+    "zh": "红统寺"
+   },
+   "osm": "way/1244099119",
+   "at": [
+    14.5899,
+    100.45634
+   ],
+   "known": 53,
+   "built": 14.9,
+   "perKm2": 901,
+   "footprint": 101,
+   "height": 5.8,
+   "green": 41.1,
+   "trees": 35.8,
+   "water": 9.4,
+   "reach": 30.2,
+   "detour": 1.39,
+   "turns": 3.48,
+   "top10": 55.1
+  },
+  "reg-ayutthaya": {
+   "name": {
+    "en": "Wat Mahathat",
+    "th": "วัดมหาธาตุ",
+    "zh": "玛哈泰寺"
+   },
+   "osm": "way/197512482",
+   "at": [
+    14.357,
+    100.56752
+   ],
+   "known": 58,
+   "built": 22.8,
+   "perKm2": 1708,
+   "footprint": 86,
+   "height": 5,
+   "green": 41.3,
+   "trees": 29.4,
+   "water": 0.4,
+   "reach": 20.1,
+   "detour": 1.73,
+   "turns": 3.78,
+   "top10": 38.9
+  },
+  "reg-bang-rak": {
+   "name": {
+    "en": "Chong Nonsi Station",
+    "th": "สถานีช่องนนทรี",
+    "zh": "冲暖诗站"
+   },
+   "osm": "way/1391977396",
+   "at": [
+    13.72376,
+    100.52927
+   ],
+   "known": 74,
+   "built": 43.5,
+   "perKm2": 1916,
+   "footprint": 90,
+   "height": 9,
+   "green": 10.2,
+   "trees": 9.7,
+   "water": 0.3,
+   "reach": 51.6,
+   "detour": 1.35,
+   "turns": 4.18,
+   "top10": 49.4
+  },
+  "reg-bang-sue": {
+   "name": {
+    "en": "Krung Thep Aphiwat Central Terminal",
+    "th": "สถานีกลางกรุงเทพอภิวัฒน์",
+    "zh": "曼谷阿披瓦中央车站"
+   },
+   "osm": "way/539144057",
+   "at": [
+    13.80398,
+    100.54186
+   ],
+   "known": 56,
+   "built": 25,
+   "perKm2": 1043,
+   "footprint": 79,
+   "height": 6,
+   "green": 16.8,
+   "trees": 14.7,
+   "water": 0.7,
+   "reach": 15.7,
+   "detour": 3.17,
+   "turns": 3.92,
+   "top10": 66.5
+  },
+  "reg-bangkok-noi": {
+   "name": {
+    "en": "Siriraj Hospital",
+    "th": "โรงพยาบาลศิริราช",
+    "zh": "诗里拉吉医院"
+   },
+   "osm": "relation/10888392",
+   "at": [
+    13.75782,
+    100.48538
+   ],
+   "known": 66,
+   "built": 29.3,
+   "perKm2": 1729,
+   "footprint": 75,
+   "height": 5.9,
+   "green": 9,
+   "trees": 6.6,
+   "water": 12.9,
+   "reach": 33.4,
+   "detour": 3.52,
+   "turns": 4.56,
+   "top10": 48.3
+  },
+  "reg-bueng-kan": {
+   "name": {
+    "en": "Bueng Kan Clock Tower Circle",
+    "th": "วงเวียนหอนาฬิกาบึงกาฬ",
+    "zh": "汶干钟楼环岛"
+   },
+   "osm": "way/40542225",
+   "at": [
+    18.36586,
+    103.65115
+   ],
+   "known": 62,
+   "built": 15.2,
+   "perKm2": 781,
+   "footprint": 128,
+   "height": 5.6,
+   "green": 31.6,
+   "trees": 17.7,
+   "water": 8.6,
+   "reach": 55.3,
+   "detour": 1.31,
+   "turns": 3.04,
+   "top10": 40.7
+  },
+  "reg-buriram": {
+   "name": {
+    "en": "Buriram Railway Station",
+    "th": "สถานีรถไฟบุรีรัมย์",
+    "zh": "武里南火车站"
+   },
+   "osm": "way/546214350",
+   "at": [
+    15.00322,
+    103.10781
+   ],
+   "known": 65,
+   "built": 24.1,
+   "perKm2": 1292,
+   "footprint": 126,
+   "height": 5.5,
+   "green": 27.7,
+   "trees": 26.7,
+   "water": 0.5,
+   "reach": 60.4,
+   "detour": 1.27,
+   "turns": 3.25,
+   "top10": 40.2
+  },
+  "reg-chainat": {
+   "name": {
+    "en": "Chai Nat Provincial Hall",
+    "th": "ศาลากลางจังหวัดชัยนาท",
+    "zh": "猜纳府公署"
+   },
+   "osm": "relation/13610841",
+   "at": [
+    15.18517,
+    100.1249
+   ],
+   "known": 61,
+   "built": 16.2,
+   "perKm2": 1155,
+   "footprint": 95,
+   "height": 5,
+   "green": 30.8,
+   "trees": 27.8,
+   "water": 13.4,
+   "reach": 46.8,
+   "detour": 1.28,
+   "turns": 3.18,
+   "top10": 49.2
+  },
+  "reg-chaiyaphum": {
+   "name": {
+    "en": "Phraya Lae Monument",
+    "th": "อนุสาวรีย์เจ้าพ่อพญาแล",
+    "zh": "昭坡披耶勒纪念碑"
+   },
+   "osm": "node/3512350591",
+   "at": [
+    15.80688,
+    102.0315
+   ],
+   "known": 59,
+   "built": 22.7,
+   "perKm2": 1305,
+   "footprint": 110,
+   "height": 5.5,
+   "green": 20.6,
+   "trees": 17.7,
+   "water": 0.3,
+   "reach": 61.1,
+   "detour": 1.28,
+   "turns": 3.24,
+   "top10": 42.4
+  },
+  "reg-chatuchak": {
+   "name": {
+    "en": "Chatuchak Weekend Market",
+    "th": "ตลาดนัดจตุจักร",
+    "zh": "乍都乍周末市场"
+   },
+   "osm": "way/37911198",
+   "at": [
+    13.80027,
+    100.55112
+   ],
+   "known": 68,
+   "built": 29.8,
+   "perKm2": 1197,
+   "footprint": 104,
+   "height": 6.1,
+   "green": 17.8,
+   "trees": 16.4,
+   "water": 0.7,
+   "reach": 42.3,
+   "detour": 1.58,
+   "turns": 4.39,
+   "top10": 66.9
+  },
+  "reg-chiang-mai-pao": {
+   "name": {
+    "en": "Chiang Mai Railway Station",
+    "th": "สถานีรถไฟเชียงใหม่",
+    "zh": "清迈火车站"
+   },
+   "osm": "way/249662758",
+   "at": [
+    18.78232,
+    99.01696
+   ],
+   "known": 62,
+   "built": 23.7,
+   "perKm2": 1442,
+   "footprint": 96,
+   "height": 5,
+   "green": 39.9,
+   "trees": 37.4,
+   "water": 0,
+   "reach": 35.7,
+   "detour": 1.52,
+   "turns": 3.59,
+   "top10": 47.5
+  },
+  "reg-chon-buri-muni": {
+   "name": {
+    "en": "Wat Yai Intharam",
+    "th": "วัดใหญ่อินทาราม",
+    "zh": "大因陀罗寺"
+   },
+   "osm": "node/14148430824",
+   "at": [
+    13.3637,
+    100.98845
+   ],
+   "known": 63,
+   "built": 28.4,
+   "perKm2": 1761,
+   "footprint": 97,
+   "height": 5.2,
+   "green": 10.9,
+   "trees": 10.1,
+   "water": 0,
+   "reach": 34.6,
+   "detour": 1.47,
+   "turns": 3.43,
+   "top10": 47.4
+  },
+  "reg-chumphon": {
+   "name": {
+    "en": "Chumphon Railway Station",
+    "th": "สถานีรถไฟชุมพร",
+    "zh": "春蓬火车站"
+   },
+   "osm": "node/259775569",
+   "at": [
+    10.50336,
+    99.17593
+   ],
+   "known": 73,
+   "built": 17.6,
+   "perKm2": 1014,
+   "footprint": 117,
+   "height": 5,
+   "green": 50.6,
+   "trees": 44.6,
+   "water": 0.6,
+   "reach": 35.4,
+   "detour": 1.28,
+   "turns": 3.64,
+   "top10": 48.9
+  },
+  "reg-din-daeng": {
+   "name": {
+    "en": "Din Daeng District Office",
+    "th": "สำนักงานเขตดินแดง",
+    "zh": "丁当区公署"
+   },
+   "osm": "way/1319861882",
+   "at": [
+    13.76993,
+    100.55316
+   ],
+   "known": 78,
+   "built": 38.6,
+   "perKm2": 2083,
+   "footprint": 64,
+   "height": 8,
+   "green": 12.8,
+   "trees": 9.5,
+   "water": 0.2,
+   "reach": 33,
+   "detour": 1.67,
+   "turns": 3.86,
+   "top10": 48.5
+  },
+  "reg-hua-hin": {
+   "name": {
+    "en": "Hua Hin Railway Station",
+    "th": "สถานีรถไฟหัวหิน",
+    "zh": "华欣火车站"
+   },
+   "osm": "node/2415640455",
+   "at": [
+    12.56462,
+    99.95517
+   ],
+   "known": 69,
+   "built": 23.2,
+   "perKm2": 1386,
+   "footprint": 98,
+   "height": 4.8,
+   "green": 35.8,
+   "trees": 25.4,
+   "water": 7.1,
+   "reach": 40.5,
+   "detour": 1.32,
+   "turns": 3.1,
+   "top10": 47.2
+  },
+  "reg-kalasin": {
+   "name": {
+    "en": "Phraya Chai Sunthon Monument",
+    "th": "อนุสาวรีย์พระยาชัยสุนทร",
+    "zh": "披耶猜顺通纪念碑"
+   },
+   "osm": "node/6183268777",
+   "at": [
+    16.43433,
+    103.50356
+   ],
+   "known": 66,
+   "built": 24.6,
+   "perKm2": 1645,
+   "footprint": 103,
+   "height": 5.5,
+   "green": 30.8,
+   "trees": 28.4,
+   "water": 1.4,
+   "reach": 65.2,
+   "detour": 1.2,
+   "turns": 3.27,
+   "top10": 42.6
+  },
+  "reg-kamphaeng-phet": {
+   "name": {
+    "en": "Wat Phra Kaeo, Kamphaeng Phet",
+    "th": "วัดพระแก้ว",
+    "zh": "甘烹碧玉佛寺"
+   },
+   "osm": "node/12784783296",
+   "at": [
+    16.48839,
+    99.51775
+   ],
+   "known": 48,
+   "built": 9.5,
+   "perKm2": 760,
+   "footprint": 87,
+   "height": 5,
+   "green": 54.4,
+   "trees": 47.1,
+   "water": 6.9,
+   "reach": 21.6,
+   "detour": 1.67,
+   "turns": 2.94,
+   "top10": 56.9
+  },
+  "reg-kanchanaburi": {
+   "name": {
+    "en": "Kanchanaburi Railway Station",
+    "th": "สถานีรถไฟกาญจนบุรี",
+    "zh": "北碧火车站"
+   },
+   "osm": "node/528735648",
+   "at": [
+    14.03421,
+    99.52561
+   ],
+   "known": 61,
+   "built": 14.7,
+   "perKm2": 1080,
+   "footprint": 88,
+   "height": 5,
+   "green": 48.8,
+   "trees": 43.9,
+   "water": 4.8,
+   "reach": 35.5,
+   "detour": 1.39,
+   "turns": 3.39,
+   "top10": 43.7
+  },
+  "reg-krabi-muni": {
+   "name": {
+    "en": "Krabi Municipality Office",
+    "th": "สำนักงานเทศบาลเมืองกระบี่",
+    "zh": "甲米市政厅"
+   },
+   "osm": "way/1233282847",
+   "at": [
+    8.08486,
+    98.90688
+   ],
+   "known": 65,
+   "built": 18.5,
+   "perKm2": 860,
+   "footprint": 134,
+   "height": 5.5,
+   "green": 50.1,
+   "trees": 42.2,
+   "water": 0,
+   "reach": 47.1,
+   "detour": 1.38,
+   "turns": 2.84,
+   "top10": 44
+  },
+  "reg-lampang-pao": {
+   "name": {
+    "en": "Lampang PAO Office",
+    "th": "องค์การบริหารส่วนจังหวัดลำปาง",
+    "zh": "南邦府行政机构"
+   },
+   "osm": "way/833468331",
+   "at": [
+    18.20718,
+    99.41592
+   ],
+   "known": 49,
+   "built": 7.8,
+   "perKm2": 688,
+   "footprint": 73,
+   "height": 4.5,
+   "green": 44.5,
+   "trees": 29.1,
+   "water": 0.6,
+   "reach": 25.7,
+   "detour": 1.72,
+   "turns": 3,
+   "top10": 48.2
+  },
+  "reg-lamphun": {
+   "name": {
+    "en": "Wat Phra That Hariphunchai",
+    "th": "วัดพระธาตุหริภุญชัย วรมหาวิหาร",
+    "zh": "哈里奔猜佛塔寺"
+   },
+   "osm": "way/361393589",
+   "at": [
+    18.57737,
+    99.00782
+   ],
+   "known": 57,
+   "built": 21.8,
+   "perKm2": 1449,
+   "footprint": 104,
+   "height": 5,
+   "green": 39.7,
+   "trees": 37.6,
+   "water": 0.4,
+   "reach": 55.5,
+   "detour": 1.3,
+   "turns": 3.29,
+   "top10": 43.1
+  },
+  "reg-loei": {
+   "name": {
+    "en": "Loei Clock Tower",
+    "th": "หอนาฬิกาเลย",
+    "zh": "黎府钟楼"
+   },
+   "osm": "way/116457285",
+   "at": [
+    17.4823,
+    101.72917
+   ],
+   "known": 64,
+   "built": 18,
+   "perKm2": 1141,
+   "footprint": 102,
+   "height": 6.5,
+   "green": 42.8,
+   "trees": 40.1,
+   "water": 0.2,
+   "reach": 47.2,
+   "detour": 1.33,
+   "turns": 3.25,
+   "top10": 40
+  },
+  "reg-lop-buri": {
+   "name": {
+    "en": "Phra Prang Sam Yot",
+    "th": "พระปรางค์สามยอด",
+    "zh": "三峰塔"
+   },
+   "osm": "way/1011171287",
+   "at": [
+    14.80292,
+    100.61411
+   ],
+   "known": 54,
+   "built": 22.7,
+   "perKm2": 1560,
+   "footprint": 92,
+   "height": 5.6,
+   "green": 41,
+   "trees": 37.6,
+   "water": 1.3,
+   "reach": 46.8,
+   "detour": 1.37,
+   "turns": 3.02,
+   "top10": 43.1
+  },
+  "reg-mae-hong-son": {
+   "name": {
+    "en": "Wat Chong Kham",
+    "th": "วัดจองคำ",
+    "zh": "宗坎寺"
+   },
+   "osm": "way/761317482",
+   "at": [
+    19.29794,
+    97.96796
+   ],
+   "known": 33,
+   "built": 12,
+   "perKm2": 948,
+   "footprint": 77,
+   "height": 5,
+   "green": 58.9,
+   "trees": 49.9,
+   "water": 0.3,
+   "reach": 38.1,
+   "detour": 1.47,
+   "turns": 3.16,
+   "top10": 45.6
+  },
+  "reg-maha-sarakham": {
+   "name": {
+    "en": "Maha Sarakham Clock Tower",
+    "th": "หอนาฬิกามหาสารคาม",
+    "zh": "玛哈沙拉堪钟楼"
+   },
+   "osm": "node/7476479575",
+   "at": [
+    16.18506,
+    103.30272
+   ],
+   "known": 77,
+   "built": 28.1,
+   "perKm2": 1496,
+   "footprint": 124,
+   "height": 5.4,
+   "green": 26.8,
+   "trees": 24.5,
+   "water": 0.3,
+   "reach": 62,
+   "detour": 1.3,
+   "turns": 3.1,
+   "top10": 37.8
+  },
+  "reg-mukdahan": {
+   "name": {
+    "en": "Wat Si Mongkhon Tai",
+    "th": "วัดศรีมงคลใต้",
+    "zh": "诗蒙坤泰寺"
+   },
+   "osm": "way/1452159194",
+   "at": [
+    16.54353,
+    104.73107
+   ],
+   "known": 64,
+   "built": 15.2,
+   "perKm2": 745,
+   "footprint": 137,
+   "height": 5.6,
+   "green": 15.1,
+   "trees": 13.4,
+   "water": 41.5,
+   "reach": 38.9,
+   "detour": 1.3,
+   "turns": 3,
+   "top10": 44.3
+  },
+  "reg-nakhon-nayok": {
+   "name": {
+    "en": "Nakhon Nayok City Pillar",
+    "th": "ศาลหลักเมืองนครนายก",
+    "zh": "坤西育城柱"
+   },
+   "osm": "way/1312834293",
+   "at": [
+    14.20242,
+    101.21551
+   ],
+   "known": 62,
+   "built": 16.1,
+   "perKm2": 1107,
+   "footprint": 93,
+   "height": 5,
+   "green": 44.1,
+   "trees": 38,
+   "water": 4.4,
+   "reach": 39.5,
+   "detour": 1.46,
+   "turns": 3.44,
+   "top10": 47.3
+  },
+  "reg-nakhon-pathom": {
+   "name": {
+    "en": "Phra Pathom Chedi",
+    "th": "วัดพระปฐมเจดีย์ราชวรมหาวิหาร",
+    "zh": "佛统大塔寺"
+   },
+   "osm": "relation/19449669",
+   "at": [
+    13.82059,
+    100.05986
+   ],
+   "known": 68,
+   "built": 31.7,
+   "perKm2": 1536,
+   "footprint": 105,
+   "height": 5.5,
+   "green": 15.1,
+   "trees": 13.3,
+   "water": 0.2,
+   "reach": 51.8,
+   "detour": 1.36,
+   "turns": 3.57,
+   "top10": 42.9
+  },
+  "reg-nakhon-phanom": {
+   "name": {
+    "en": "Vietnamese Memorial Clock Tower",
+    "th": "หอนาฬิกาเวียตนามอนุสรณ์",
+    "zh": "越南侨民纪念钟楼"
+   },
+   "osm": "way/867191443",
+   "at": [
+    17.4039,
+    104.7878
+   ],
+   "known": 67,
+   "built": 15,
+   "perKm2": 886,
+   "footprint": 116,
+   "height": 6,
+   "green": 13.6,
+   "trees": 13,
+   "water": 41.9,
+   "reach": 34.5,
+   "detour": 1.3,
+   "turns": 2.79,
+   "top10": 34.2
+  },
+  "reg-nakhon-sawan-pao": {
+   "name": {
+    "en": "Utthayan Sawan Park",
+    "th": "อุทยานสวรรค์",
+    "zh": "乐园公园"
+   },
+   "osm": "way/374805050",
+   "at": [
+    15.7013,
+    100.12546
+   ],
+   "known": 62,
+   "built": 24.2,
+   "perKm2": 1501,
+   "footprint": 93,
+   "height": 5.5,
+   "green": 17.7,
+   "trees": 16.3,
+   "water": 8.5,
+   "reach": 15.9,
+   "detour": 2.11,
+   "turns": 3.49,
+   "top10": 45.4
+  },
+  "reg-nakhon-si-pao": {
+   "name": {
+    "en": "Sanam Na Mueang",
+    "th": "สนามหน้าเมือง",
+    "zh": "洛坤城前广场"
+   },
+   "osm": "way/555248885",
+   "at": [
+    8.42926,
+    99.96254
+   ],
+   "known": 58,
+   "built": 26.7,
+   "perKm2": 759,
+   "footprint": 98,
+   "height": 5.4,
+   "green": 36.3,
+   "trees": 25.8,
+   "water": 0,
+   "reach": 43.5,
+   "detour": 1.43,
+   "turns": 3.15,
+   "top10": 53.8
+  },
+  "reg-narathiwat-muni": {
+   "name": {
+    "en": "Narathiwat Municipality Office",
+    "th": "เทศบาลเมืองนราธิวาส",
+    "zh": "那拉提瓦市政厅"
+   },
+   "osm": "node/6531505557",
+   "at": [
+    6.42686,
+    101.82268
+   ],
+   "known": 60,
+   "built": 24.1,
+   "perKm2": 1889,
+   "footprint": 84,
+   "height": 5.5,
+   "green": 31.5,
+   "trees": 20.2,
+   "water": 9.4,
+   "reach": 46.4,
+   "detour": 1.33,
+   "turns": 3.28,
+   "top10": 38.9
+  },
+  "reg-nong-bua-lamphu": {
+   "name": {
+    "en": "King Naresuan Shrine",
+    "th": "ศาลสมเด็จพระนเรศวรมหาราช",
+    "zh": "纳黎宣大帝祠"
+   },
+   "osm": "node/13245532262",
+   "at": [
+    17.20509,
+    102.44247
+   ],
+   "known": 66,
+   "built": 12.6,
+   "perKm2": 735,
+   "footprint": 111,
+   "height": 5.8,
+   "green": 44.7,
+   "trees": 39.6,
+   "water": 2,
+   "reach": 34.1,
+   "detour": 1.42,
+   "turns": 2.73,
+   "top10": 46.7
+  },
+  "reg-nong-khai": {
+   "name": {
+    "en": "Wat Pho Chai",
+    "th": "วัดโพธิ์ชัย",
+    "zh": "菩猜寺"
+   },
+   "osm": "way/334828532",
+   "at": [
+    17.88453,
+    102.7575
+   ],
+   "known": 63,
+   "built": 17.6,
+   "perKm2": 1252,
+   "footprint": 104,
+   "height": 5.4,
+   "green": 27,
+   "trees": 26.4,
+   "water": 17.5,
+   "reach": 47.9,
+   "detour": 1.32,
+   "turns": 2.75,
+   "top10": 42
+  },
+  "reg-pathum-thani": {
+   "name": {
+    "en": "Old Pathum Thani Provincial Hall",
+    "th": "ศาลากลางจังหวัดปทุมธานี (หลังเก่า)",
+    "zh": "巴吞他尼旧府公署"
+   },
+   "osm": "node/891273702",
+   "at": [
+    14.01966,
+    100.53422
+   ],
+   "known": 59,
+   "built": 15.1,
+   "perKm2": 944,
+   "footprint": 92,
+   "height": 5.8,
+   "green": 36.4,
+   "trees": 23.8,
+   "water": 11.8,
+   "reach": 29.4,
+   "detour": 1.65,
+   "turns": 3.27,
+   "top10": 50.7
+  },
+  "reg-pattani-muni": {
+   "name": {
+    "en": "Pattani Municipality Hall",
+    "th": "สำนักงานเทศบาลเมืองปัตตานี",
+    "zh": "北大年市政厅"
+   },
+   "osm": "relation/18335072",
+   "at": [
+    6.86628,
+    101.25101
+   ],
+   "known": 68,
+   "built": 26.8,
+   "perKm2": 1815,
+   "footprint": 96,
+   "height": 6.1,
+   "green": 23.9,
+   "trees": 15.1,
+   "water": 4.1,
+   "reach": 45.3,
+   "detour": 1.42,
+   "turns": 3.65,
+   "top10": 44.7
+  },
+  "reg-pattaya": {
+   "name": {
+    "en": "Pattaya City Hall",
+    "th": "ศาลาว่าการเมืองพัทยา",
+    "zh": "芭提雅市政厅"
+   },
+   "osm": "way/311589031",
+   "at": [
+    12.94922,
+    100.8928
+   ],
+   "known": 53,
+   "built": 25.5,
+   "perKm2": 996,
+   "footprint": 109,
+   "height": 6,
+   "green": 21.4,
+   "trees": 19.1,
+   "water": 1.7,
+   "reach": 33.2,
+   "detour": 1.57,
+   "turns": 3.32,
+   "top10": 45.3
+  },
+  "reg-phatthalung": {
+   "name": {
+    "en": "Phatthalung Railway Station",
+    "th": "สถานีรถไฟพัทลุง",
+    "zh": "博他仑火车站"
+   },
+   "osm": "node/1643213780",
+   "at": [
+    7.62097,
+    100.08565
+   ],
+   "known": 47,
+   "built": 14.4,
+   "perKm2": 744,
+   "footprint": 114,
+   "height": 5.5,
+   "green": 55.9,
+   "trees": 43,
+   "water": 0,
+   "reach": 38.8,
+   "detour": 1.34,
+   "turns": 2.9,
+   "top10": 47.1
+  },
+  "reg-phayao": {
+   "name": {
+    "en": "Wat Si Khom Kham",
+    "th": "วัดศรีโคมคำ",
+    "zh": "诗空堪寺"
+   },
+   "osm": "way/210167222",
+   "at": [
+    19.1765,
+    99.88931
+   ],
+   "known": 56,
+   "built": 9,
+   "perKm2": 709,
+   "footprint": 79,
+   "height": 5.5,
+   "green": 27.4,
+   "trees": 24.5,
+   "water": 40.5,
+   "reach": 32.6,
+   "detour": 1.33,
+   "turns": 3.51,
+   "top10": 44.2
+  },
+  "reg-phetchabun": {
+   "name": {
+    "en": "Wat Mahathat, Phetchabun",
+    "th": "วัดมหาธาตุ",
+    "zh": "碧差汶玛哈泰寺"
+   },
+   "osm": "way/1456688280",
+   "at": [
+    16.42078,
+    101.15509
+   ],
+   "known": 58,
+   "built": 23.1,
+   "perKm2": 1314,
+   "footprint": 118,
+   "height": 5.2,
+   "green": 33.3,
+   "trees": 32.8,
+   "water": 0,
+   "reach": 48,
+   "detour": 1.33,
+   "turns": 3.11,
+   "top10": 39.8
+  },
+  "reg-phetchaburi": {
+   "name": {
+    "en": "Wat Mahathat, Phetchaburi",
+    "th": "วัดมหาธาตุวรวิหาร",
+    "zh": "碧武里玛哈泰寺"
+   },
+   "osm": "way/244790941",
+   "at": [
+    13.1055,
+    99.94687
+   ],
+   "known": 67,
+   "built": 25.6,
+   "perKm2": 1792,
+   "footprint": 97,
+   "height": 5,
+   "green": 20.6,
+   "trees": 18.5,
+   "water": 0.3,
+   "reach": 50,
+   "detour": 1.41,
+   "turns": 3.21,
+   "top10": 43.4
+  },
+  "reg-phrae": {
+   "name": {
+    "en": "Wat Luang",
+    "th": "วัดหลวง",
+    "zh": "銮寺"
+   },
+   "osm": "node/11410724034",
+   "at": [
+    18.14514,
+    100.13703
+   ],
+   "known": 63,
+   "built": 17.5,
+   "perKm2": 1450,
+   "footprint": 89,
+   "height": 5,
+   "green": 46.6,
+   "trees": 45.6,
+   "water": 3,
+   "reach": 44.1,
+   "detour": 1.33,
+   "turns": 3.48,
+   "top10": 46
+  },
+  "reg-phuket-pao": {
+   "name": {
+    "en": "Phuket PAO Office",
+    "th": "องค์การบริหารส่วนจังหวัดภูเก็ต",
+    "zh": "普吉府行政机构"
+   },
+   "osm": "way/753633514",
+   "at": [
+    7.88999,
+    98.39868
+   ],
+   "known": 61,
+   "built": 20.5,
+   "perKm2": 1068,
+   "footprint": 106,
+   "height": 5.6,
+   "green": 45.6,
+   "trees": 41.6,
+   "water": 0.7,
+   "reach": 53.4,
+   "detour": 1.32,
+   "turns": 3.5,
+   "top10": 53.5
+  },
+  "reg-prachin-buri": {
+   "name": {
+    "en": "Prachin Buri Railway Station",
+    "th": "สถานีรถไฟปราจีนบุรี",
+    "zh": "巴真武里火车站"
+   },
+   "osm": "node/12161630661",
+   "at": [
+    14.07086,
+    101.3737
+   ],
+   "known": 55,
+   "built": 12.3,
+   "perKm2": 787,
+   "footprint": 94,
+   "height": 5,
+   "green": 53.5,
+   "trees": 39.5,
+   "water": 0.9,
+   "reach": 25.2,
+   "detour": 1.85,
+   "turns": 3.38,
+   "top10": 46.2
+  },
+  "reg-prachuap": {
+   "name": {
+    "en": "Prachuap Khiri Khan Station",
+    "th": "สถานีรถไฟประจวบคีรีขันธ์",
+    "zh": "巴蜀火车站"
+   },
+   "osm": "node/259771009",
+   "at": [
+    11.80778,
+    99.79374
+   ],
+   "known": 70,
+   "built": 17,
+   "perKm2": 960,
+   "footprint": 130,
+   "height": 4.8,
+   "green": 26.4,
+   "trees": 16.9,
+   "water": 17.7,
+   "reach": 36.5,
+   "detour": 1.61,
+   "turns": 3,
+   "top10": 47.2
+  },
+  "reg-ranong": {
+   "name": {
+    "en": "Ranong City Pillar",
+    "th": "ศาลหลักเมืองระนอง",
+    "zh": "拉廊城柱"
+   },
+   "osm": "way/1424557213",
+   "at": [
+    9.96224,
+    98.64059
+   ],
+   "known": 43,
+   "built": 13.1,
+   "perKm2": 648,
+   "footprint": 106,
+   "height": 5.5,
+   "green": 56.1,
+   "trees": 52.4,
+   "water": 0,
+   "reach": 19.3,
+   "detour": 1.93,
+   "turns": 3.28,
+   "top10": 41.6
+  },
+  "reg-ratchaburi": {
+   "name": {
+    "en": "Ratchaburi Railway Station",
+    "th": "สถานีรถไฟราชบุรี",
+    "zh": "叻丕火车站"
+   },
+   "osm": "way/1002285951",
+   "at": [
+    13.52993,
+    99.82379
+   ],
+   "known": 71,
+   "built": 24.9,
+   "perKm2": 1331,
+   "footprint": 114,
+   "height": 5,
+   "green": 30.1,
+   "trees": 23.7,
+   "water": 0,
+   "reach": 22.3,
+   "detour": 1.85,
+   "turns": 3.41,
+   "top10": 51.8
+  },
+  "reg-roi-et": {
+   "name": {
+    "en": "Bueng Phlan Chai",
+    "th": "บึงพลาญชัย",
+    "zh": "普兰猜湖"
+   },
+   "osm": "relation/2222833",
+   "at": [
+    16.05782,
+    103.65258
+   ],
+   "known": 66,
+   "built": 23.1,
+   "perKm2": 1265,
+   "footprint": 112,
+   "height": 5.5,
+   "green": 19.5,
+   "trees": 16,
+   "water": 5.1,
+   "reach": 31.2,
+   "detour": 1.66,
+   "turns": 3.15,
+   "top10": 38.2
+  },
+  "reg-sa-kaeo": {
+   "name": {
+    "en": "Sa Kaeo Railway Station",
+    "th": "สถานีรถไฟสระแก้ว",
+    "zh": "沙缴火车站"
+   },
+   "osm": "way/954347020",
+   "at": [
+    13.82716,
+    102.07512
+   ],
+   "known": 60,
+   "built": 10.6,
+   "perKm2": 723,
+   "footprint": 105,
+   "height": 5.4,
+   "green": 57.2,
+   "trees": 51.8,
+   "water": 0,
+   "reach": 31.1,
+   "detour": 1.57,
+   "turns": 2.7,
+   "top10": 51.3
+  },
+  "reg-sakon-nakhon": {
+   "name": {
+    "en": "Wat Phra That Choeng Chum",
+    "th": "วัดพระธาตุเชิงชุมวรวิหาร",
+    "zh": "春菘佛塔寺"
+   },
+   "osm": "way/494975545",
+   "at": [
+    17.16469,
+    104.1535
+   ],
+   "known": 70,
+   "built": 20.4,
+   "perKm2": 1165,
+   "footprint": 118,
+   "height": 5.8,
+   "green": 25.8,
+   "trees": 16.5,
+   "water": 14.4,
+   "reach": 46.9,
+   "detour": 1.33,
+   "turns": 2.9,
+   "top10": 35.3
+  },
+  "reg-samut-sakhon": {
+   "name": {
+    "en": "Maha Chai Station",
+    "th": "สถานีรถไฟมหาชัย",
+    "zh": "玛哈猜站"
+   },
+   "osm": "way/870016908",
+   "at": [
+    13.54608,
+    100.27637
+   ],
+   "known": 62,
+   "built": 26.6,
+   "perKm2": 1689,
+   "footprint": 89,
+   "height": 5.2,
+   "green": 9.9,
+   "trees": 8,
+   "water": 10.8,
+   "reach": 31.1,
+   "detour": 1.49,
+   "turns": 3.4,
+   "top10": 42
+  },
+  "reg-samut-songkhram": {
+   "name": {
+    "en": "Mae Klong Station",
+    "th": "สถานีรถไฟแม่กลอง",
+    "zh": "湄功火车站"
+   },
+   "osm": "way/470584978",
+   "at": [
+    13.40751,
+    99.99842
+   ],
+   "known": 63,
+   "built": 19.7,
+   "perKm2": 1482,
+   "footprint": 85,
+   "height": 5,
+   "green": 21.7,
+   "trees": 19.6,
+   "water": 11,
+   "reach": 31.5,
+   "detour": 1.43,
+   "turns": 3.34,
+   "top10": 54.1
+  },
+  "reg-saraburi": {
+   "name": {
+    "en": "Saraburi Railway Station",
+    "th": "สถานีรถไฟสระบุรี",
+    "zh": "沙拉武里火车站"
+   },
+   "osm": "way/906232407",
+   "at": [
+    14.52765,
+    100.91732
+   ],
+   "known": 54,
+   "built": 22.9,
+   "perKm2": 1353,
+   "footprint": 95,
+   "height": 5.5,
+   "green": 24.4,
+   "trees": 23.5,
+   "water": 3,
+   "reach": 28,
+   "detour": 1.76,
+   "turns": 3.33,
+   "top10": 47.9
+  },
+  "reg-singburi": {
+   "name": {
+    "en": "Sing Buri Provincial Hall",
+    "th": "ศาลากลางจังหวัดสิงห์บุรี",
+    "zh": "信武里府公署"
+   },
+   "osm": "way/201283469",
+   "at": [
+    14.89658,
+    100.41093
+   ],
+   "known": 42,
+   "built": 9.7,
+   "perKm2": 752,
+   "footprint": 79,
+   "height": 6,
+   "green": 52.2,
+   "trees": 46.7,
+   "water": 6.5,
+   "reach": 37,
+   "detour": 1.43,
+   "turns": 2.62,
+   "top10": 54.6
+  },
+  "reg-sisaket": {
+   "name": {
+    "en": "Si Sa Ket Railway Station",
+    "th": "สถานีรถไฟศรีสะเกษ",
+    "zh": "四色菊火车站"
+   },
+   "osm": "node/9218290523",
+   "at": [
+    15.11632,
+    104.32736
+   ],
+   "known": 59,
+   "built": 31.4,
+   "perKm2": 1384,
+   "footprint": 133,
+   "height": 5.2,
+   "green": 27.2,
+   "trees": 25.4,
+   "water": 0.6,
+   "reach": 43.9,
+   "detour": 1.39,
+   "turns": 2.9,
+   "top10": 37.2
+  },
+  "reg-songkhla-pao": {
+   "name": {
+    "en": "Songkhla PAO Office",
+    "th": "องค์การบริหารส่วนจังหวัดสงขลา",
+    "zh": "宋卡府行政机构"
+   },
+   "osm": "way/492450772",
+   "at": [
+    7.14177,
+    100.57337
+   ],
+   "known": 48,
+   "built": 11.5,
+   "perKm2": 594,
+   "footprint": 114,
+   "height": 6.6,
+   "green": 60.6,
+   "trees": 40,
+   "water": 1.8,
+   "reach": 20.2,
+   "detour": 1.86,
+   "turns": 3.1,
+   "top10": 51.3
+  },
+  "reg-sri-racha": {
+   "name": {
+    "en": "Surasak Montri Park",
+    "th": "สวนสุรศักดิ์มนตรี",
+    "zh": "素拉沙蒙迪公园"
+   },
+   "osm": "way/296528242",
+   "at": [
+    13.17113,
+    100.92555
+   ],
+   "known": 64,
+   "built": 18.7,
+   "perKm2": 979,
+   "footprint": 97,
+   "height": 6.5,
+   "green": 7.5,
+   "trees": 6.4,
+   "water": 40.3,
+   "reach": 6.3,
+   "detour": 3.64,
+   "turns": 3.65,
+   "top10": 41.8
+  },
+  "reg-sukhothai": {
+   "name": {
+    "en": "Wat Ratchathani",
+    "th": "วัดราชธานี",
+    "zh": "叻差他尼寺"
+   },
+   "osm": "relation/5905232",
+   "at": [
+    17.00972,
+    99.81807
+   ],
+   "known": 64,
+   "built": 18.8,
+   "perKm2": 1375,
+   "footprint": 98,
+   "height": 5,
+   "green": 33.2,
+   "trees": 28,
+   "water": 1.5,
+   "reach": 47.3,
+   "detour": 1.33,
+   "turns": 2.7,
+   "top10": 49.9
+  },
+  "reg-suphan-buri": {
+   "name": {
+    "en": "Banharn-Jamsai Tower",
+    "th": "หอคอยบรรหาร-แจ่มใส",
+    "zh": "班汉·詹赛塔"
+   },
+   "osm": "way/905335902",
+   "at": [
+    14.47051,
+    100.11805
+   ],
+   "known": 56,
+   "built": 22.9,
+   "perKm2": 1435,
+   "footprint": 105,
+   "height": 6,
+   "green": 26.1,
+   "trees": 22.7,
+   "water": 0.9,
+   "reach": 36.4,
+   "detour": 1.56,
+   "turns": 3.26,
+   "top10": 47.3
+  },
+  "reg-surat-thani": {
+   "name": {
+    "en": "Surat Thani City Pillar",
+    "th": "ศาลหลักเมืองสุราษฎร์ธานี",
+    "zh": "素叻他尼城柱"
+   },
+   "osm": "way/167081575",
+   "at": [
+    9.13919,
+    99.3217
+   ],
+   "known": 63,
+   "built": 22.9,
+   "perKm2": 1114,
+   "footprint": 113,
+   "height": 5.8,
+   "green": 21.7,
+   "trees": 18.7,
+   "water": 11.9,
+   "reach": 40.9,
+   "detour": 1.4,
+   "turns": 3.15,
+   "top10": 50
+  },
+  "reg-surin": {
+   "name": {
+    "en": "Surin Railway Station",
+    "th": "สถานีรถไฟสุรินทร์",
+    "zh": "素林火车站"
+   },
+   "osm": "way/542167536",
+   "at": [
+    14.8914,
+    103.49402
+   ],
+   "known": 68,
+   "built": 23.5,
+   "perKm2": 1451,
+   "footprint": 105,
+   "height": 6,
+   "green": 32.2,
+   "trees": 29.8,
+   "water": 0.3,
+   "reach": 35.7,
+   "detour": 1.36,
+   "turns": 3.04,
+   "top10": 40.2
+  },
+  "reg-trang-muni": {
+   "name": {
+    "en": "Trang Clock Tower",
+    "th": "หอนาฬิกาตรัง",
+    "zh": "董里钟楼"
+   },
+   "osm": "node/5267704421",
+   "at": [
+    7.55677,
+    99.60989
+   ],
+   "known": 70,
+   "built": 26.2,
+   "perKm2": 1630,
+   "footprint": 92,
+   "height": 5.5,
+   "green": 33.4,
+   "trees": 30.3,
+   "water": 0,
+   "reach": 63.8,
+   "detour": 1.25,
+   "turns": 3.35,
+   "top10": 52
+  },
+  "reg-trat": {
+   "name": {
+    "en": "Wat Phai Lom",
+    "th": "วัดไผ่ล้อม",
+    "zh": "竹林寺"
+   },
+   "osm": "way/307353190",
+   "at": [
+    12.239,
+    102.51682
+   ],
+   "known": 73,
+   "built": 14.3,
+   "perKm2": 727,
+   "footprint": 131,
+   "height": 5,
+   "green": 56.9,
+   "trees": 41.6,
+   "water": 0.1,
+   "reach": 31.5,
+   "detour": 1.42,
+   "turns": 3.01,
+   "top10": 50.1
+  },
+  "reg-udon-thani": {
+   "name": {
+    "en": "Prince Prachak Monument",
+    "th": "อนุสาวรีย์กรมหลวงประจักษ์ศิลปาคม",
+    "zh": "巴乍亲王纪念碑"
+   },
+   "osm": "node/757352767",
+   "at": [
+    17.40428,
+    102.79392
+   ],
+   "known": 68,
+   "built": 31.4,
+   "perKm2": 1811,
+   "footprint": 111,
+   "height": 6.2,
+   "green": 13.6,
+   "trees": 12.4,
+   "water": 0,
+   "reach": 59.4,
+   "detour": 1.24,
+   "turns": 3.22,
+   "top10": 39.1
+  },
+  "reg-uthai-thani": {
+   "name": {
+    "en": "Wat Uposatharam",
+    "th": "วัดอุโปสถาราม",
+    "zh": "乌博萨塔兰寺"
+   },
+   "osm": "way/1485650898",
+   "at": [
+    15.38437,
+    100.03088
+   ],
+   "known": 62,
+   "built": 13.6,
+   "perKm2": 801,
+   "footprint": 110,
+   "height": 5.2,
+   "green": 45.3,
+   "trees": 41.6,
+   "water": 1.6,
+   "reach": 21.1,
+   "detour": 1.66,
+   "turns": 3.25,
+   "top10": 43
+  },
+  "reg-uttaradit": {
+   "name": {
+    "en": "Uttaradit Railway Station",
+    "th": "สถานีรถไฟอุตรดิตถ์",
+    "zh": "程逸火车站"
+   },
+   "osm": "way/1022766894",
+   "at": [
+    17.62034,
+    100.09749
+   ],
+   "known": 60,
+   "built": 19,
+   "perKm2": 1108,
+   "footprint": 96,
+   "height": 5.1,
+   "green": 38,
+   "trees": 37.1,
+   "water": 5.3,
+   "reach": 27.5,
+   "detour": 1.38,
+   "turns": 2.99,
+   "top10": 43.5
+  },
+  "reg-yala-pao": {
+   "name": {
+    "en": "Yala Clock Tower",
+    "th": "หอนาฬิกายะลา",
+    "zh": "也拉钟楼"
+   },
+   "osm": "node/14425635048",
+   "at": [
+    6.54793,
+    101.28467
+   ],
+   "known": 58,
+   "built": 28.3,
+   "perKm2": 1260,
+   "footprint": 129,
+   "height": 6.2,
+   "green": 15.8,
+   "trees": 11.1,
+   "water": 0.3,
+   "reach": 62.1,
+   "detour": 1.29,
+   "turns": 3.26,
+   "top10": 36.5
+  },
+  "reg-yasothon": {
+   "name": {
+    "en": "Wat Mahathat, Yasothon",
+    "th": "วัดมหาธาตุ พระอารามหลวง",
+    "zh": "益梭通玛哈泰寺"
+   },
+   "osm": "way/1309209374",
+   "at": [
+    15.79423,
+    104.14216
+   ],
+   "known": 66,
+   "built": 18.4,
+   "perKm2": 1122,
+   "footprint": 110,
+   "height": 5.5,
+   "green": 33.3,
+   "trees": 28.9,
+   "water": 7.9,
+   "reach": 46.4,
+   "detour": 1.34,
+   "turns": 2.75,
+   "top10": 37.3
+  },
+  "saensuk": {
+   "name": {
+    "en": "Burapha University",
+    "th": "มหาวิทยาลัยบูรพา",
+    "zh": "东方大学"
+   },
+   "osm": "way/263956806",
+   "at": [
+    13.27659,
+    100.92562
+   ],
+   "known": 57,
+   "built": 20.5,
+   "perKm2": 1136,
+   "footprint": 108,
+   "height": 5.5,
+   "green": 18.5,
+   "trees": 16.5,
+   "water": 17.7,
+   "reach": 38.5,
+   "detour": 1.48,
+   "turns": 3.95,
+   "top10": 46.2
+  },
+  "samui": {
+   "name": {
+    "en": "Ko Samui District Office, Nathon",
+    "th": "ที่ว่าการอำเภอเกาะสมุย",
+    "zh": "苏梅县公署（纳通）"
+   },
+   "osm": "way/169779894",
+   "at": [
+    9.53649,
+    99.93635
+   ],
+   "known": 58,
+   "built": 6.9,
+   "perKm2": 426,
+   "footprint": 109,
+   "height": 5,
+   "green": 47.7,
+   "trees": 44.8,
+   "water": 35.2,
+   "reach": 39,
+   "detour": 1.26,
+   "turns": 3.66,
+   "top10": 50.6
+  },
+  "samut-prakan": {
+   "name": {
+    "en": "Samut Prakan City Observatory",
+    "th": "หอชมเมืองสมุทรปราการ",
+    "zh": "北榄城市观景塔"
+   },
+   "osm": "way/544931901",
+   "at": [
+    13.59821,
+    100.59898
+   ],
+   "known": 67,
+   "built": 20.9,
+   "perKm2": 1575,
+   "footprint": 89,
+   "height": 5,
+   "green": 10.4,
+   "trees": 9.3,
+   "water": 31.2,
+   "reach": 17.8,
+   "detour": 1.98,
+   "turns": 3.65,
+   "top10": 49.7
+  },
+  "samyan": {
+   "name": {
+    "en": "Chulalongkorn Centenary Park",
+    "th": "อุทยาน 100 ปี จุฬาลงกรณ์มหาวิทยาลัย",
+    "zh": "朱拉隆功大学百年公园"
+   },
+   "osm": "way/443471833",
+   "at": [
+    13.73944,
+    100.52381
+   ],
+   "known": 75,
+   "built": 40.5,
+   "perKm2": 1414,
+   "footprint": 88,
+   "height": 9,
+   "green": 13.3,
+   "trees": 12.3,
+   "water": 0.5,
+   "reach": 57.8,
+   "detour": 1.34,
+   "turns": 4.47,
+   "top10": 44.1
+  },
+  "satun": {
+   "name": {
+    "en": "Satun Clock Tower",
+    "th": "หอนาฬิกาสตูล",
+    "zh": "沙敦钟楼"
+   },
+   "osm": "node/9357239042",
+   "at": [
+    6.61517,
+    100.06558
+   ],
+   "known": 62,
+   "built": 18.1,
+   "perKm2": 808,
+   "footprint": 136,
+   "height": 5.1,
+   "green": 47.9,
+   "trees": 39.1,
+   "water": 3,
+   "reach": 52.9,
+   "detour": 1.29,
+   "turns": 2.9,
+   "top10": 51.6
+  },
+  "songkhla-city": {
+   "name": {
+    "en": "Songkhla National Museum",
+    "th": "พิพิธภัณฑสถานแห่งชาติ สงขลา",
+    "zh": "宋卡国家博物馆"
+   },
+   "osm": "node/1116453647",
+   "at": [
+    7.2024,
+    100.58894
+   ],
+   "known": 69,
+   "built": 18.8,
+   "perKm2": 1054,
+   "footprint": 99,
+   "height": 6.6,
+   "green": 12,
+   "trees": 9.8,
+   "water": 35.9,
+   "reach": 43.6,
+   "detour": 1.27,
+   "turns": 3.3,
+   "top10": 37.7
+  },
+  "sritrang": {
+   "name": {
+    "en": "Trang Railway Station",
+    "th": "สถานีรถไฟตรัง",
+    "zh": "董里火车站"
+   },
+   "osm": "way/668543346",
+   "at": [
+    7.55445,
+    99.60461
+   ],
+   "known": 67,
+   "built": 23.4,
+   "perKm2": 1380,
+   "footprint": 95,
+   "height": 5.9,
+   "green": 44.8,
+   "trees": 40.4,
+   "water": 0,
+   "reach": 44.2,
+   "detour": 1.29,
+   "turns": 3.28,
+   "top10": 55.5
+  },
+  "tak": {
+   "name": {
+    "en": "King Taksin Shrine",
+    "th": "ศาลสมเด็จพระเจ้าตากสินมหาราช",
+    "zh": "达信大帝祠"
+   },
+   "osm": "node/11515775669",
+   "at": [
+    16.88583,
+    99.12114
+   ],
+   "known": 48,
+   "built": 13.1,
+   "perKm2": 867,
+   "footprint": 102,
+   "height": 4.6,
+   "green": 31.1,
+   "trees": 27,
+   "water": 11.1,
+   "reach": 44.3,
+   "detour": 1.31,
+   "turns": 2.83,
+   "top10": 44.6
+  },
+  "thep-paraj": {
+   "name": {
+    "en": "Thepparat town",
+    "th": "ตัวเมืองเทพราช",
+    "zh": "贴帕叻镇"
+   },
+   "osm": "node/7934264433",
+   "at": [
+    13.64803,
+    100.99645
+   ],
+   "known": 39,
+   "built": 4.9,
+   "perKm2": 372,
+   "footprint": 68,
+   "height": 4.8,
+   "green": 44.1,
+   "trees": 21.8,
+   "water": 12.6,
+   "reach": 29.8,
+   "detour": 1.51,
+   "turns": 2.4,
+   "top10": 61.4
+  },
+  "ubon": {
+   "name": {
+    "en": "Thung Si Mueang",
+    "th": "ทุ่งศรีเมือง",
+    "zh": "通诗蒙公园"
+   },
+   "osm": "way/545744561",
+   "at": [
+    15.22986,
+    104.85753
+   ],
+   "known": 65,
+   "built": 27.7,
+   "perKm2": 1751,
+   "footprint": 104,
+   "height": 5.8,
+   "green": 11.7,
+   "trees": 10.5,
+   "water": 12.3,
+   "reach": 58,
+   "detour": 1.31,
+   "turns": 2.94,
+   "top10": 39.3
+  },
+  "ubon-muni": {
+   "name": {
+    "en": "Ubon Ratchathani Municipality Office",
+    "th": "สำนักงานเทศบาลนครอุบลราชธานี",
+    "zh": "乌汶市政厅"
+   },
+   "osm": "node/14231266289",
+   "at": [
+    15.22411,
+    104.85823
+   ],
+   "known": 58,
+   "built": 18.2,
+   "perKm2": 1245,
+   "footprint": 94,
+   "height": 5.6,
+   "green": 31.9,
+   "trees": 30.3,
+   "water": 13.7,
+   "reach": 41.5,
+   "detour": 1.28,
+   "turns": 2.98,
+   "top10": 46.8
+  },
+  "umong": {
+   "name": {
+    "en": "Umong town",
+    "th": "ตัวเมืองอุโมงค์",
+    "zh": "乌蒙镇"
+   },
+   "osm": "node/9178381517",
+   "at": [
+    18.66577,
+    99.03505
+   ],
+   "known": 64,
+   "built": 6.6,
+   "perKm2": 611,
+   "footprint": 85,
+   "height": 4.5,
+   "green": 68.1,
+   "trees": 53.3,
+   "water": 0.8,
+   "reach": 44.2,
+   "detour": 1.23,
+   "turns": 3.15,
+   "top10": 53
+  },
+  "wangchan-valley": {
+   "name": {
+    "en": "VISTEC",
+    "th": "สถาบันวิทยสิริเมธี",
+    "zh": "维塔亚西里梅蒂科学技术学院"
+   },
+   "osm": "way/1582840967",
+   "at": [
+    13.00059,
+    101.44277
+   ],
+   "known": 43,
+   "built": 3.1,
+   "perKm2": 108,
+   "footprint": 103,
+   "height": 5,
+   "green": 85.8,
+   "trees": 75.9,
+   "water": 2.9,
+   "reach": 12.8,
+   "detour": 2.37,
+   "turns": 3.66,
+   "top10": 52.3
+  },
+  "yala": {
+   "name": {
+    "en": "Yala City Pillar",
+    "th": "ศาลหลักเมืองยะลา",
+    "zh": "也拉城柱"
+   },
+   "osm": "node/2814747825",
+   "at": [
+    6.54117,
+    101.2804
+   ],
+   "known": 57,
+   "built": 23.7,
+   "perKm2": 1210,
+   "footprint": 129,
+   "height": 6,
+   "green": 25.2,
+   "trees": 18.6,
+   "water": 1.5,
+   "reach": 58.5,
+   "detour": 1.29,
+   "turns": 3.34,
+   "top10": 38.9
+  }
+ }
+}

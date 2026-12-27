@@ -116,3 +116,31 @@ Per §13: the same mistake never happens twice.
 ## 2026-09-03 · Minified CSS serialises `::after` as `:after` — don't grep live CSS for the double colon
 - **What went wrong:** the post-deploy check grepped production CSS for `home-stat-ribbon-inner::after` and aborted a green deploy.
 - **Correct behaviour:** assert on the single-colon form or a regex `:+after`, or on a property inside the rule.
+
+---
+
+## 2026-12-27 · "It looks different" is not "it shows its subject"
+
+- **What went wrong:** The first gate for the 3D city tab checked only that no lens was
+  blank and no two looked alike. With every street deleted from the Hillier lens it
+  still passed. The stricter version then failed on the real build: on a phone the
+  streets were so thin that 0.14% of the picture was street.
+- **Correct behaviour:** Name what each view exists to show and measure that ink.
+  Plant the fault first; a gate that has not failed yet has proved nothing.
+- **How to recognise:** The assertion would hold for a picture of something else.
+
+## 2026-12-27 · A tap is not a one-pixel click
+
+- **What went wrong:** Picking a building read one pixel under the finger, so taps
+  on a phone mostly fell between roofs and did nothing. Mouse testing hid it.
+- **Correct behaviour:** Take the nearest target within a fingertip (16 px), 3 px for a mouse.
+
+## 2026-12-27 · A sentence was measured on less than the picture shows
+
+- **What went wrong:** "The tallest stands about 24 m" sat beside an 84 m tower in Khon
+  Kaen: the fact skipped the outer 50 m of the square, the drawing did not. Other lines
+  claimed causes (rivers, walls) or whole populations ("half the buildings") the
+  measure never saw. An independent reviewer found all of it; every gate was green.
+- **Correct behaviour:** Compute a caption over exactly what is drawn, say which
+  buildings a median covers, and never name a cause that was not measured.
+- **How to recognise:** The filter in the bake differs from the filter in the drawing.
