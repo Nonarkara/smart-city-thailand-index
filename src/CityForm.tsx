@@ -38,11 +38,11 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
   const labels = useMemo(() => {
     if (!file) return [];
     const list = tags(file, lens, locale, anchor, narrow ? 3 : 5);
-    return picked ? [picked.tag, ...list.slice(0, narrow ? 1 : 3)] : list;
+    return picked ? [picked.tag, ...list.slice(0, narrow ? 2 : 4)] : list;
   }, [file, lens, locale, anchor, picked, narrow]);
   useEffect(() => { shown.current = labels; model.current?.wake(); }, [labels]);
 
-  /** Put each label over its place, clear of the others, with a line down to it. */
+  /** Stand each numbered pin on its place, clear of the others. The words are in the key below, never on the model. */
   const place = useCallback(() => {
     const box = floats.current, now = model.current, host = stage.current;
     if (!box || !now || !host) return;
@@ -53,15 +53,15 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
       if (!node) return;
       const at = now.project(tag.x, tag.y, tag.z), nw = node.offsetWidth, nh = node.offsetHeight;
       const off = !at.front || at.x < 6 || at.x > w - 6 || at.y < 24 || at.y > h - 4;
-      let top = at.y - 30 - nh;
-      const left = Math.max(6, Math.min(w - nw - 6, at.x - 14));
-      for (let n = 0; n < 6; n++) { const hit = taken.find(b => left < b.r + 6 && left + nw > b.l - 6 && top < b.b + 5 && top + nh > b.t - 5); if (!hit) break; top = hit.t - nh - 6; }
+      let top = at.y - 14 - nh;
+      const left = Math.max(6, Math.min(w - nw - 6, at.x - nw / 2));
+      for (let n = 0; n < 6; n++) { const hit = taken.find(b => left < b.r + 2 && left + nw > b.l - 2 && top < b.b + 2 && top + nh > b.t - 2); if (!hit) break; top = hit.t - nh - 3; }
       const show = !off && top > 2;
       node.style.opacity = show ? "1" : "0";
       if (!show) return;
       taken.push({ l: left, r: left + nw, t: top, b: top + nh });
       node.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)`;
-      node.style.zIndex = String(Math.max(0, Math.round(top))); // a pointer passes behind the labels below it
+      node.style.zIndex = String(Math.max(0, Math.round(top))); // a stem passes behind the pins below it
       const line = node.lastElementChild as HTMLElement;
       line.style.left = `${(at.x - left).toFixed(1)}px`;
       line.style.height = `${Math.max(0, at.y - top - nh).toFixed(1)}px`;
@@ -177,7 +177,7 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
     now.picked = one ? index : -1;
     if (!one) { setPicked(null); now.wake(); return; }
     const ring = one.rings[0], x = ring.reduce((s, p) => s + p[0], 0) / ring.length, y = ring.reduce((s, p) => s + p[1], 0) / ring.length;
-    setPicked({ index, tag: { x, y, z: one.h, title: have.file.names[index] ?? (one.h ? t(`About ${Math.round(one.h)} m`, `ราว ${Math.round(one.h)} ม.`, `约 ${Math.round(one.h)} 米`) : t("Height unknown", "ไม่ทราบความสูง", "高度未知")), value: one.h ? heightWords(one, locale) : t("an outline with no recorded height", "มีเพียงขอบอาคาร ยังไม่มีบันทึกความสูง", "只有轮廓，没有高度记录") } });
+    setPicked({ index, tag: { x, y, z: one.h, title: have.file.names[index] ?? t("This building", "อาคารนี้", "这栋建筑"), value: one.h ? heightWords(one, locale) : t("an outline with no recorded height", "มีเพียงขอบอาคาร ยังไม่มีบันทึกความสูง", "只有轮廓，没有高度记录") } });
   };
   const onKey = (e: React.KeyboardEvent) => {
     const host = stage.current;
@@ -195,6 +195,8 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
     </section>
   );
 
+  /** The building you tapped is the dot; the named places keep their numbers. */
+  const pin = (i: number) => (picked ? (i ? i : "•") : i + 1);
   const kin = alike(cityId).flatMap(id => { const city = getCityById(id), form = getFormRecord(id); return city && form ? [{ id, name: getCityName(city, locale), form }] : []; });
   const main = headline(lens), place3 = main ? placeOf(cityId, main) : null, order = main ? standing(cityId, main, locale) : null;
   const count = file ? file.counts.landmarks + file.counts.nodes + file.counts.districts : 0;
@@ -207,11 +209,12 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
         </div>
       </header>
       <div className="city-form-body">
+        <div className="city-form-view">
         <div className="city-form-stage" ref={stage} data-lens={lens} data-state={state} tabIndex={0} role="application" aria-roledescription={t("3D model", "แบบจำลองสามมิติ", "三维模型")}
           aria-label={t(`3D model of ${anchor}. ${LENS_READING[lens].en} Arrow keys turn it, plus and minus zoom, Enter names the building in the middle.`, `แบบจำลองสามมิติของ${anchor} ${LENS_READING[lens].th} ใช้ปุ่มลูกศรเพื่อหมุน บวกลบเพื่อซูม Enter เพื่อดูอาคารตรงกลาง`, `${anchor}三维模型。${LENS_READING[lens].zh}方向键旋转，加减键缩放，回车键说明中央的建筑。`)}
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { drag.current = null; }} onKeyDown={onKey}>
           <div className="city-form-floats" ref={floats} aria-hidden="true">
-            {state === "ready" && labels.map((tag, i) => <div key={`${lens}-${i}-${tag.title}`} className={picked && i === 0 ? "is-picked" : undefined}><b lang={thai(tag.title)}>{tag.title}</b><span lang={thai(tag.value)}>{tag.value}</span><i /></div>)}
+            {state === "ready" && labels.map((tag, i) => <div key={`${lens}-${i}-${tag.title}`} className={picked && i === 0 ? "is-picked" : undefined}>{pin(i)}<i /></div>)}
           </div>
           <p className="visually-hidden" role="status">{picked ? `${picked.tag.title}, ${picked.tag.value}` : ""}</p>
           {state !== "ready" && <p className="city-form-note" role="status">{
@@ -225,6 +228,10 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
             <button type="button" onClick={() => model.current?.zoom(1.22)} aria-label={t("Zoom out", "ซูมออก", "缩小")}>−</button>
             <button type="button" onClick={() => model.current?.zoom(0.82)} aria-label={t("Zoom in", "ซูมเข้า", "放大")}>+</button>
           </div>}
+        </div>
+        {state === "ready" && <ol className="city-form-key">
+          {labels.map((tag, i) => <li key={`${lens}-${i}-${tag.title}`} className={picked && i === 0 ? "is-picked" : undefined}><i aria-hidden="true">{pin(i)}</i><b lang={thai(tag.title)}>{tag.title}</b> <span lang={thai(tag.value)}>{tag.value}</span></li>)}
+        </ol>}
         </div>
         <div className="city-form-says" aria-live="polite">
           <p className="city-form-finding">

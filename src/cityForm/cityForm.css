@@ -18,14 +18,19 @@
 .city-form-stage[data-lens="syntax"], .city-form-stage[data-lens="walk"] { background: #08121c; }
 .city-form-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .city-form-floats { position: absolute; inset: 0; isolation: isolate; pointer-events: none; }
-.city-form-floats > div { position: absolute; left: 0; top: 0; max-width: 232px; padding: .25rem .5rem; opacity: 0; color: #111314; background: #fff; border-left: 3px solid var(--depa-amber); will-change: transform; }
-.city-form-floats b, .city-form-floats span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.city-form-floats b { font: 700 var(--text-body)/1.3 var(--font); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; width: max-content; max-width: 100%; }
-.city-form-floats span { font: 400 var(--text-micro)/1.4 var(--font); color: #2d4256; }
+/* A pin carries a number and nothing else; words on the model hide what they name. */
+.city-form-floats > div { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform; }
+.city-form-floats > div, .city-form-key i { width: 20px; height: 20px; text-align: center; font: 700 var(--text-micro)/20px var(--mono); color: #fff; background: #111314; }
 .city-form-floats i { position: absolute; top: 100%; width: 1px; background: #111314; }
-.city-form-stage[data-lens="syntax"] .city-form-floats i, .city-form-stage[data-lens="walk"] .city-form-floats i { background: #fff; }
-.city-form-floats .is-picked { max-width: 230px; background: var(--depa-amber); }
-.city-form-floats .is-picked span { white-space: normal; color: #111314; }
+.city-form-stage:is([data-lens="syntax"], [data-lens="walk"]) .city-form-floats > div { color: #111314; background: #fff; }
+.city-form-stage:is([data-lens="syntax"], [data-lens="walk"]) .city-form-floats i { background: #fff; }
+.city-form-stage .city-form-floats > .is-picked, .city-form-key .is-picked i { color: #111314; background: var(--depa-amber); }
+.city-form-key { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; margin: .5rem 0 0; padding: 0; list-style: none; font: 400 var(--text-body)/1.45 var(--font); }
+.city-form-key li { position: relative; padding-left: 28px; }
+.city-form-key i { position: absolute; left: 0; top: 0; }
+.city-form-key span { color: var(--2); }
+[data-theme="dark"] .city-form-key li:not(.is-picked) i { color: #111314; background: #fff; }
+@media (max-width: 899px) { .city-form-key li { flex: 0 0 100%; } }
 .city-form-note { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; padding: .4rem .7rem; max-width: 34ch; font: 400 var(--text-body)/1.5 var(--font); color: #111314; background: #fff; }
 .city-form-tools { position: absolute; right: .5rem; bottom: .5rem; display: flex; gap: .25rem; align-items: center; }
 .city-form-tools button { width: 44px; height: 44px; font: 600 var(--text-body)/1 var(--font); color: #111314; background: #fff; }
@@ -70,6 +75,7 @@ html[lang="th"] .city-form-finding strong { line-height: 1.35; }
   .city-form-lenses { justify-self: end; }
   .city-form-lenses button { min-height: 36px; }
   .city-form-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1.5rem; align-items: start; }
+  .city-form-view { min-width: 0; }
   .city-form-stage { height: min(68vh, 640px); }
   .city-form-says { padding-top: 0; display: flex; flex-direction: column; min-height: min(68vh, 640px); }
   .city-form-source { margin-top: auto; padding-top: .75rem; }
