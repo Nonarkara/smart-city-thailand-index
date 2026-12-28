@@ -54,9 +54,11 @@ try {
       // At390 the Linux fallback face can fit the word even in the old row.
       // Use a real narrow-phone viewport for the negative case, not an assumed
       // font width; the repaired row must still pass at exactly the same width.
+      // The old row also hyphenated; the page no longer does (28 Dec 2026).
       await page.setViewportSize({ width: 320, height: 900 });
       assert.ok(await wholeWord(), 'repaired enlarged city name breaks on a narrow phone');
-      const nowrap = await page.addStyleTag({ content: '.city-picker-item{flex-wrap:nowrap!important}.city-picker-name{flex:1 1 0!important}' });
+      const nowrap = await page.addStyleTag({ content: '.city-picker-item{flex-wrap:nowrap!important}.city-picker-name{flex:1 1 0!important;hyphens:auto!important}' });
+      for (let i = 0; i < 20 && await wholeWord(); i++) await page.waitForTimeout(100); // the browser fetches its hyphenation dictionary on first use
       assert.equal(await wholeWord(), false, 'old single-line status track must reproduce enlarged midword wrapping');
       await nowrap.evaluate(el => el.remove()); await enlarged.evaluate(el => el.remove());
       await page.setViewportSize({ width, height: 900 });
