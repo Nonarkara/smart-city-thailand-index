@@ -10133,7 +10133,7 @@ h2, h3, .home-section-title { font-family: var(--font); }
   color: var(--2);
 }
 .compare-tier-badge.tier-alpha { color: var(--teal-text); border-color: currentColor; }
-.compare-tier-badge.tier-beta { color: var(--saffron, #E8913A); border-color: currentColor; }
+.compare-tier-badge.tier-beta { color: var(--beta-text); border-color: currentColor; }
 
 .compare-col-score {
   display: flex;
@@ -15290,8 +15290,15 @@ html[lang="th"] .city-form-preview-val { line-height: 1.35; }
   border: 1px solid var(--4);
   background: var(--bg);
   color: var(--ink);
-  font: 600 var(--text-body)/1.3 var(--font);
+  font: 600 var(--text-micro) var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
   white-space: nowrap;
+}
+html[lang="th"] .compare-col-3d {
+  font-family: "IBM Plex Sans Thai", "Noto Sans Thai", var(--font);
+  letter-spacing: 0;
+  text-transform: none;
 }
 .compare-col-3d:hover { border-color: var(--ink); }
