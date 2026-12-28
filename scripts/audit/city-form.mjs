@@ -75,6 +75,10 @@ try {
       const words = await page.locator(".city-form-says").innerText();
       assert.ok(words.length > 80 && !/undefined|NaN|null/.test(words), `${lens}: ${words}`);
       assert.ok(await page.evaluate(() => [...document.querySelectorAll(".city-form-floats > div")].some(n => n.style.opacity === "1")), `${lens}@${width}: no place is named`);
+      const pins = await page.evaluate(() => { const s = document.querySelector(".city-form-stage").getBoundingClientRect(), p = [...document.querySelectorAll(".city-form-floats > div")]; return { cover: p.reduce((n, e) => n + e.offsetWidth * e.offsetHeight, 0) / (s.width * s.height) * 100, on: p.map(e => e.innerText.trim()), key: [...document.querySelectorAll(".city-form-key li")].map(e => e.innerText.trim().split(/\s+/)) }; });
+      assert.ok(pins.cover < 2, `${lens}@${width}: words cover the model (${pins.cover.toFixed(1)}% of it)`);
+      assert.deepEqual(pins.key.map(k => k[0]), pins.on, `${lens}@${width}: the pins and the key disagree`);
+      assert.ok(pins.key.every(k => k.length > 1), `${lens}@${width}: a pin has no name in the key`);
     }
     // Page tabs, title and views sit in three rows: the views must not pass for a second row of tabs.
     const keys = await page.evaluate(() => { const on = getComputedStyle(document.querySelector('.city-form-lenses [aria-pressed="true"]')), off = getComputedStyle(document.querySelector('.city-form-lenses [aria-pressed="false"]')), tab = getComputedStyle(document.querySelector('.dossier-tab[aria-selected="true"]')); return { on: on.backgroundColor, off: off.backgroundColor, tab: tab.backgroundColor, line: on.borderBottomWidth }; });
