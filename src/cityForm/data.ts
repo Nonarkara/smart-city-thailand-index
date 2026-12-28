@@ -34,18 +34,24 @@ export interface CityFormFile {
 }
 
 export type MeasureId = "built" | "perKm2" | "footprint" | "height" | "green" | "trees" | "water" | "reach" | "detour" | "turns" | "top10";
-export type FormRecord = { name: Name; osm: string; at: number[]; known: number } & Record<MeasureId, number | null>;
+export type FormRecord = { name: Name; osm: string; at: number[]; known: number; reachRange: [number, number]; drawn: number; detourRange: [number, number] | null } & Record<MeasureId, number | null>;
 const records = index.cities as unknown as Record<string, FormRecord>;
 export const formIndex = index;
 export const getFormRecord = (id: string): FormRecord | null => records[id] ?? null;
 export const inLocale = (name: Name, locale: Locale) => name[locale] ?? name.en;
 
-/** Every measured square's value for one figure, and where this one sits. */
+/** The range half of a walk's starting points fall in; the other measures have none. */
+const rangeOf = (r: FormRecord, measure: MeasureId) => (measure === "reach" ? r.reachRange : measure === "detour" ? r.detourRange : null);
+
+/** Every measured square's value for one figure, and where this one sits. Walks
+ *  whose ranges overlap count as neither above nor below each other. */
 export function placeOf(id: string, measure: MeasureId) {
   const all = Object.values(records).map(r => r[measure]).filter((v): v is number => v !== null).sort((a, b) => a - b);
   const mine = records[id]?.[measure];
   if (mine === null || mine === undefined) return null;
-  return { value: mine, all, below: all.filter(v => v < mine).length, others: all.length - 1, median: all[Math.floor(all.length / 2)] };
+  const here = rangeOf(records[id], measure) ?? [mine, mine];
+  const ends = Object.values(records).filter(r => r[measure] !== null).map(r => rangeOf(r, measure) ?? [r[measure]!, r[measure]!]);
+  return { value: mine, all, below: ends.filter(([, high]) => high < here[0]).length, above: ends.filter(([low]) => low > here[1]).length, others: all.length - 1, median: all[Math.floor(all.length / 2)] };
 }
 
 const SHAPE: MeasureId[] = ["built", "perKm2", "footprint", "height", "green", "water", "reach", "detour", "turns", "top10"];

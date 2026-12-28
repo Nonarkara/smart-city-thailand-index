@@ -23,7 +23,8 @@ service (Esri World Imagery).
 **Re-bake** (rare: a new city, or a moved anchor in `scripts/city-form/anchors.json`).
 City Hub's own measurers do the work, so its checkout must sit beside this one:
 `measure.mjs --hub <hub> --raw R` · `image.mjs --osm O` · `water.mjs --hub <hub> --water W` ·
-`tiles.py T.json` · `heights.py R H T.json` · `pack.mjs --raw R --heights H --osm O --water W`.
+`tiles.py T.json` · `heights.py R H T.json` · `pack.mjs --raw R --heights H --osm O --water W` · `copy-walks.mjs`
+(the walking figures are Cityhub's published ones; run it alone when Cityhub measures again).
 Every step resumes, and results are committed in `public/data/form/`.
 
 **Guards.** `src/cityFormIntegrity.test.ts` (figures equal what is drawn; a height

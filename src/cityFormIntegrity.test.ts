@@ -48,6 +48,9 @@ describe("city form", () => {
       expect(readStreets(f).every(s => s.line.length > 1 && Number.isFinite(s.through)), id).toBe(true);
       expect(readWalk(f).every(s => s.t >= 0 && s.t <= 12 && s.line.length > 1), id).toBe(true);
       expect(r.reach! >= 0 && r.reach! <= 100 && (r.detour ?? 1) >= 1, id).toBe(true);
+      // scripts/city-form/copy-walks.mjs was run after the last pack.
+      expect(f.reach[10], id).toBe(r.reach);
+      expect(r.reachRange[0] <= r.reach! && r.reach! <= r.reachRange[1] && r.drawn >= 0 && (!r.detourRange || (r.detourRange[0] <= r.detour! && r.detour! <= r.detourRange[1])), id).toBe(true);
     }
   }, 30_000);
 
@@ -55,7 +58,7 @@ describe("city form", () => {
     for (const measure of allMeasures as MeasureId[]) for (const id of ids) {
       const p = placeOf(id, measure);
       if (!p) { expect(getFormRecord(id)![measure]).toBeNull(); continue; }
-      expect(p.below).toBeLessThanOrEqual(p.others);
+      expect(p.below + p.above).toBeLessThanOrEqual(p.others);
       expect(standing(id, measure, "en")).toMatch(/ \d+ of the other \d+ squares$/);
     }
     expect(alike("nan")).toHaveLength(3);

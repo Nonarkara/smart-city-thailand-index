@@ -246,12 +246,12 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
           <p className="city-form-reading">{LENS_READING[lens][locale]}</p>
           <p className="city-form-source">
             {t(`One 2 × 2 km square, not the whole city, and not part of the SCITI score. Heights drawn twice as tall; known for ${record.known}% of buildings.`, `พื้นที่ 2 × 2 กม. ช่องเดียว ไม่ใช่ทั้งเมือง และไม่นำไปคิดคะแนน SCITI ความสูงวาดเป็นสองเท่าของจริง ทราบความสูง ${record.known}% ของอาคาร`, `仅为一个 2 × 2 公里样方，不代表整座城市，也不计入 SCITI 评分。高度按两倍绘制；${record.known}% 的建筑有高度数据。`)}{" "}
-            {SOURCE_LINE[lens]}, {formIndex.bakedAt}. <a href={`https://www.openstreetmap.org/${record.osm}`} target="_blank" rel="noopener noreferrer">{t("Centre point", "จุดกลาง", "中心点")} ↗</a> · <a href={`https://hub.nonarkara.org/`} target="_blank" rel="noopener noreferrer">{t("Measured with Cityhub", "วัดด้วย Cityhub", "由 Cityhub 测量")} ↗</a>
+            {SOURCE_LINE[lens]}, {lens === "walk" ? formIndex.walkedOn : formIndex.bakedAt}. <a href={`https://www.openstreetmap.org/${record.osm}`} target="_blank" rel="noopener noreferrer">{t("Centre point", "จุดกลาง", "中心点")} ↗</a> · <a href={`https://hub.nonarkara.org/`} target="_blank" rel="noopener noreferrer">{t("Measured with Cityhub", "วัดด้วย Cityhub", "由 Cityhub 测量")} ↗</a>
           </p>
         </div>
       </div>
       <table className="city-form-print">
-        <caption>{t(`Two kilometres around ${anchor}: measured ${formIndex.bakedAt}`, `สองกิโลเมตรรอบ${anchor} วัดเมื่อ ${formIndex.bakedAt}`, `${anchor}周边两公里，测量于 ${formIndex.bakedAt}`)}</caption>
+        <caption>{t(`Two kilometres around ${anchor}: measured ${formIndex.bakedAt}, walks ${formIndex.walkedOn}`, `สองกิโลเมตรรอบ${anchor} วัดเมื่อ ${formIndex.bakedAt} การเดิน ${formIndex.walkedOn}`, `${anchor}周边两公里，测量于 ${formIndex.bakedAt}，步行 ${formIndex.walkedOn}`)}</caption>
         <tbody>{allMeasures.map(id => <tr key={id}><th scope="row">{measureName(id, locale)}</th><td>{figure(id, record[id], locale)}</td><td>{standing(cityId, id, locale)}</td></tr>)}</tbody>
       </table>
     </section>

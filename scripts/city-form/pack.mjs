@@ -1,5 +1,6 @@
 /**
- * City form, step 3 of 3: from raw measurements to what a phone downloads.
+ * City form, step 3 of 4: from raw measurements to what a phone downloads.
+ * Then run copy-walks.mjs.
  *
  *   node scripts/city-form/pack.mjs --raw DIR --heights DIR --osm DIR --water DIR
  *
