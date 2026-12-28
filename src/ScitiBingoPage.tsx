@@ -409,7 +409,7 @@ export default function ScitiBingoPage({ locale, onNavigate }: Props) {
               <span className="bingo-feedback-icon" aria-hidden="true">{feedback.correct?"✓":"✗"}</span>
               <div className="bingo-feedback-body">
                 {feedback.correct?(
-                  <><strong>{t(feedback.cell.label)}</strong>{" "}{t({en:`belongs to Smart ${t(DIM_LABELS[feedback.cell.dim])}.`,th:`อยู่ใน Smart ${t(DIM_LABELS[feedback.cell.dim])}`,zh:`属于Smart ${t(DIM_LABELS[feedback.cell.dim])}。`})}{" · "}<span className="bingo-feedback-hint">{t(feedback.cell.hint)}</span></>
+                  <><strong>{t(feedback.cell.label)}</strong>{" "}{t({en:`belongs to Smart ${t(DIM_LABELS[feedback.cell.dim])}.`,th:`อยู่ใน Smart ${t(DIM_LABELS[feedback.cell.dim])}`,zh:`属于Smart ${t(DIM_LABELS[feedback.cell.dim])}。`})}{" "}<span className="bingo-feedback-hint">{t(feedback.cell.hint)}</span></>
                 ):(
                   <><strong>{t(feedback.cell.label)}</strong>{" "}{t({en:`is Smart ${t(DIM_LABELS[feedback.cell.dim])}, not the current call.`,th:`อยู่ใน Smart ${t(DIM_LABELS[feedback.cell.dim])} ไม่ใช่ที่ประกาศ`,zh:`属于Smart ${t(DIM_LABELS[feedback.cell.dim])}，不符合当前呼叫。`})}{" "}<span className="bingo-feedback-hint">{t({en:"Hint:",th:"คำใบ้:",zh:"提示："})}{" "}{t(feedback.cell.hint)}</span></>
                 )}
