@@ -80,6 +80,11 @@ try {
       assert.deepEqual(pins.key.map(k => k[0]), pins.on, `${lens}@${width}: the pins and the key disagree`);
       assert.ok(pins.key.every(k => k.length > 1), `${lens}@${width}: a pin has no name in the key`);
     }
+    // A tapped building's dot matches its orange line in the key, on the dark views too.
+    await page.locator(".city-form-lenses button").nth(LENSES.indexOf("syntax") + 1).click();
+    await page.locator(".city-form-stage").focus(); await page.keyboard.press("Enter"); await page.waitForTimeout(300);
+    const dot = await page.evaluate(() => [".city-form-floats .is-picked", ".city-form-key .is-picked i"].map(q => { const e = document.querySelector(q); return e && getComputedStyle(e).backgroundColor; }));
+    assert.ok(dot[0] && dot[0] === dot[1], `the tapped building and its line in the key differ: ${dot}`);
     // Page tabs, title and views sit in three rows: the views must not pass for a second row of tabs.
     const keys = await page.evaluate(() => { const on = getComputedStyle(document.querySelector('.city-form-lenses [aria-pressed="true"]')), off = getComputedStyle(document.querySelector('.city-form-lenses [aria-pressed="false"]')), tab = getComputedStyle(document.querySelector('.dossier-tab[aria-selected="true"]')); return { on: on.backgroundColor, off: off.backgroundColor, tab: tab.backgroundColor, line: on.borderBottomWidth }; });
     assert.ok(keys.on !== keys.off && keys.on !== keys.tab && keys.line === "0px", `the views look like the page tabs: ${JSON.stringify(keys)}`);

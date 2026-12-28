@@ -24,7 +24,7 @@
 .city-form-floats i { position: absolute; top: 100%; width: 1px; background: #111314; }
 .city-form-stage:is([data-lens="syntax"], [data-lens="walk"]) .city-form-floats > div { color: #111314; background: #fff; }
 .city-form-stage:is([data-lens="syntax"], [data-lens="walk"]) .city-form-floats i { background: #fff; }
-.city-form-stage .city-form-floats > .is-picked, .city-form-key .is-picked i { color: #111314; background: var(--depa-amber); }
+.city-form-stage[data-lens] .city-form-floats > div.is-picked, .city-form-key .is-picked i { color: #111314; background: var(--depa-amber); }
 .city-form-key { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; margin: .5rem 0 0; padding: 0; list-style: none; font: 400 var(--text-body)/1.45 var(--font); }
 .city-form-key li { position: relative; padding-left: 28px; }
 .city-form-key i { position: absolute; left: 0; top: 0; }
