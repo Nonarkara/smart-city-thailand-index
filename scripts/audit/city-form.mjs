@@ -106,6 +106,18 @@ try {
     await page.close();
   };
 
+  // The tallest tower in the set, seen close: its pin, and so its top, stays in the picture.
+  const tower = async () => {
+    for (const [width, height] of [[390, 844], [1440, 900]]) {
+      const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
+      await page.goto(`${origin}/city/samyan?section=form`, { waitUntil: "domcontentloaded" });
+      await ready(page); await page.waitForTimeout(500);
+      await page.locator(".city-form-key button").first().click(); await page.waitForTimeout(500);
+      assert.equal(await page.locator(".city-form-floats > .is-picked").evaluate(e => e.style.opacity), "1", `the top of the tower is cut off at ${width}`);
+      await page.close();
+    }
+  };
+
   const thumb = async () => {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), page = await context.newPage();
     await page.goto(`${origin}/city/korat?section=form`, { waitUntil: "domcontentloaded" });
@@ -181,7 +193,7 @@ try {
     await page.close();
   };
   // Two at a time: every page here is drawn in software on a build machine.
-  await Promise.all([thumb(), asks()]);
+  await Promise.all([thumb(), asks(), tower()]);
   await Promise.all([lenses(390, 844, "th"), without()]);
   await Promise.all([lenses(1440, 900, "en"), holds()]);
   console.log("PASS city form: nothing fetched early, six lenses drawn and distinct at 390 and 1440, thumb scrolls, still means still, pause holds, a lost picture returns, no-3D and unplaced fallbacks");
