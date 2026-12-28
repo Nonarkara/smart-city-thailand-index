@@ -445,9 +445,9 @@ const checklist: ChecklistItem[] = [
       th: "ประเมินการยอมรับของชุมชนในพื้นที่",
       zh: "实地评估社区接受度" },
     desc: {
-      en: "Visit. Talk to residents, not officials. If citizens don't know the smart city program exists, adoption risk is severe.",
-      th: "ไปเยี่ยมชม พูดคุยกับชาวบ้าน ไม่ใช่เจ้าหน้าที่ ถ้าประชาชนไม่รู้ว่ามีโครงการเมืองอัจฉริยะ ความเสี่ยงด้านการยอมรับรุนแรง",
-      zh: "实地走访。与居民交谈，而非官员。如果市民不知道智慧城市项目的存在，采用风险极高。" },
+      en: "Visit. Talk to residents as well as officials. If citizens don't know the smart city program exists, adoption risk is severe.",
+      th: "ไปเยี่ยมชม พูดคุยทั้งกับชาวบ้านและเจ้าหน้าที่ ถ้าประชาชนไม่รู้ว่ามีโครงการเมืองอัจฉริยะ ความเสี่ยงด้านการยอมรับรุนแรง",
+      zh: "实地走访。既与居民交谈，也与官员交谈。如果市民不知道智慧城市项目的存在，采用风险极高。" },
   },
   {
     num: "07",

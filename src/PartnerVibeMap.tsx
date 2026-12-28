@@ -112,7 +112,7 @@ const COUNTRIES: CountryVibe[] = [
     vibe: { en: "Livable-city expertise. Vienna as the quiet reference.", th: "ความเชี่ยวชาญเมืองน่าอยู่ เวียนนาเป็น reference เงียบๆ", zh: "宜居城市专长。维也纳是低调的标杆。" },
     vibeLabel: { en: "The Quality Benchmark", th: "มาตรฐานคุณภาพ", zh: "质量基准" },
     projects: [
-      { en: "Advantage Austria MOU (2022)", th: "MOU Advantage Austria (2022)", zh: "Advantage Austria 备忘录（2022）" },
+      { en: "depa–ATC MOU (2022)", th: "MOU depa–ATC (2022)", zh: "depa–ATC 备忘录（2022）" },
       { en: "Vienna smart waste + renewable systems", th: "ขยะอัจฉริยะเวียนนา + พลังงานหมุนเวียน", zh: "维也纳智慧废物+可再生能源系统" },
       { en: "Aspern Mobility Lab — autonomous transit R&D", th: "Aspern Mobility Lab — R&D ขนส่งอัตโนมัติ", zh: "Aspern 移动实验室——自动驾驶交通研发" },
       { en: "Urban Innovation Vienna pilot exchange", th: "แลกเปลี่ยน Urban Innovation Vienna", zh: "维也纳城市创新试点交流" },

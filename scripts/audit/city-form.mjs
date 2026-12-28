@@ -48,7 +48,8 @@ try {
     await ready(page);
     assert.match(page.url(), /section=form/);
     assert.equal(asked.filter(u => u.includes("data/form/phuket.json")).length, 1);
-    assert.equal(asked.filter(u => u.includes("arcgisonline")).length, 0, "an outside picture was fetched unasked");
+    // The land around is zoom 15 and comes with the model; the sharp photo waits to be asked for.
+    assert.equal(asked.filter(u => /arcgisonline.*\/tile\/(?!15\/)/.test(u)).length, 0, "the photo lens was fetched unasked");
     await page.close();
   };
 
@@ -167,10 +168,29 @@ try {
     assert.equal(await page.locator(".city-form-stage").count(), 0, "a city nobody can place was given a place");
     await page.close();
   };
+  // With the land around it the board no longer hangs in white; a figure-ground still does.
+  const around = async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+    const tile = await page.evaluate(() => { const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d"); x.fillStyle = "#c00000"; x.fillRect(0, 0, 256, 256); return c.toDataURL("image/png").split(",")[1]; });
+    await page.route(/arcgisonline/, route => route.fulfill({ contentType: "image/png", headers: { "access-control-allow-origin": "*" }, body: Buffer.from(tile, "base64") }));
+    await page.goto(`${origin}/city/nan?section=form`, { waitUntil: "domcontentloaded" });
+    await ready(page);
+    await page.waitForFunction(() => /surroundings © Esri/.test(document.querySelector(".city-form")?.textContent ?? ""), null, { timeout: 20_000 });
+    // How red the bottom left corner of the stage is, where the board never reaches.
+    const red = async () => {
+      await page.waitForTimeout(500);
+      const shot = (await page.locator(".city-form-stage").screenshot()).toString("base64");
+      return page.evaluate(async data => { const i = new Image(); i.src = `data:image/png;base64,${data}`; await i.decode(); const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const x = c.getContext("2d"); x.drawImage(i, 0, 0); const [r, g] = x.getImageData(12, i.height - 12, 1, 1).data; return r - g; }, shot);
+    };
+    assert.ok(await red() > 25, "the model has no land around it");
+    await page.locator(".city-form-lenses button").nth(2).click();
+    assert.ok(await red() < 8, "the figure-ground lost its empty white");
+    await page.close();
+  };
   const holds = async () => {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     let photos = 0;
-    await page.route(/arcgisonline/, route => { photos++; return route.abort(); });
+    await page.route(/arcgisonline/, route => { if (!route.request().url().includes("/tile/15/")) photos++; return route.abort(); });
     await page.goto(`${origin}/city/nan?section=form&lens=walk`, { waitUntil: "domcontentloaded" });
     await ready(page);
     const clock = async () => Number(await page.locator(".city-form-tools output span").innerText()), pause = page.locator(".city-form-tools button").first();
@@ -195,6 +215,6 @@ try {
   // Two at a time: every page here is drawn in software on a build machine.
   await Promise.all([thumb(), asks(), tower()]);
   await Promise.all([lenses(390, 844, "th"), without()]);
-  await Promise.all([lenses(1440, 900, "en"), holds()]);
-  console.log("PASS city form: nothing fetched early, six lenses drawn and distinct at 390 and 1440, thumb scrolls, still means still, pause holds, a lost picture returns, no-3D and unplaced fallbacks");
+  await Promise.all([lenses(1440, 900, "en"), holds(), around()]);
+  console.log("PASS city form: nothing fetched early, six lenses drawn and distinct at 390 and 1440, thumb scrolls, still means still, pause holds, a lost picture returns, land lies around the model, no-3D and unplaced fallbacks");
 } finally { await browser?.close(); await server?.close(); }

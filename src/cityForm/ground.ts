@@ -99,10 +99,10 @@ export function drawGround(lens: Lens, file: CityFormFile, buildings: Building[]
   return canvas;
 }
 
-/** The square as a satellite sees it, pieced together from the imagery tiles the
- *  hub uses. Asked for only when a reader opens this lens. */
-export async function loadPhoto([lng, lat]: [number, number], size: number): Promise<HTMLCanvasElement> {
-  const zoom = size > 1600 ? 17 : 16, n = 2 ** zoom, metres = (40_075_016.686 * Math.cos((lat * Math.PI) / 180)) / n, span = SIDE / metres;
+/** A piece of ground as a satellite sees it, pieced together from the imagery tiles
+ *  the hub uses: the square itself, or the wider country it is cut from. */
+export async function loadPhoto([lng, lat]: [number, number], size: number, side = SIDE, zoom = size > 1600 ? 17 : 16): Promise<HTMLCanvasElement> {
+  const n = 2 ** zoom, metres = (40_075_016.686 * Math.cos((lat * Math.PI) / 180)) / n, span = side / metres;
   const left = ((lng + 180) / 360) * n - span / 2, top = ((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2) * n - span / 2;
   const canvas = document.createElement("canvas"), ctx = canvas.getContext("2d")!, one = size / span;
   canvas.width = canvas.height = size;

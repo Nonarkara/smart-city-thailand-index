@@ -133,7 +133,7 @@ const partnerships: Partnership[] = [
     id: "austria",
     flag: "🇦🇹",
     country: { en: "Austria", th: "ออสเตรีย", zh: "奥地利" },
-    program: "Advantage Austria MOU",
+    program: "depa–ATC MOU",
     year: "2022",
     investment: "MOU stage",
     cities: "National-level",
@@ -263,15 +263,16 @@ const statusLabels: Record<Partnership["status"], { en: string; th: string; zh: 
 };
 
 const TIMELINE: Array<{ year: string; flag: string; project: { en: string; th: string; zh: string }; country: { en: string; th: string; zh: string } }> = [
-  { year: "2017", flag: "🇹🇭", project: { en: "depa established, Smart City Thailand Office created", th: "ก่อตั้ง depa และสำนักงานเมืองอัจฉริยะ", zh: "depa 成立，泰国智慧城市办公室设立" }, country: { en: "Thailand", th: "ไทย", zh: "泰国" } },
+  { year: "2017", flag: "🇹🇭", project: { en: "depa established, smart city work begins", th: "ก่อตั้ง depa และเริ่มงานเมืองอัจฉริยะ", zh: "depa 成立，智慧城市工作启动" }, country: { en: "Thailand", th: "ไทย", zh: "泰国" } },
   { year: "2018", flag: "🇺🇸", project: { en: "U.S.-ASEAN Smart Cities Partnership launched ($10M)", th: "เปิดตัวความร่วมมือสหรัฯ-อาเซียน (10 ล้านดอลลาร์)", zh: "美国-东盟智慧城市伙伴关系启动" }, country: { en: "USA", th: "สหรัฐฯ", zh: "美国" } },
   { year: "2018", flag: "🇹🇭", project: { en: "ASCN pilot cities: Bangkok, Phuket, Chonburi selected", th: "เมืองนำร่อง ASCN: กรุงเทพฯ ภูเก็ต ชลบุรี", zh: "ASCN 试点城市选出：曼谷、普吉、春武里" }, country: { en: "Thailand/ASEAN", th: "ไทย/อาเซียน", zh: "泰国/东盟" } },
+  { year: "2019", flag: "🇹🇭", project: { en: "Smart City Thailand Office formally set up by committee order", th: "จัดตั้งสำนักงานเมืองอัจฉริยะอย่างเป็นทางการ", zh: "泰国智慧城市办公室正式设立" }, country: { en: "Thailand", th: "ไทย", zh: "泰国" } },
   { year: "2019", flag: "🇰🇷", project: { en: "Korea K-City collaboration — Khon Kaen LRT planning", th: "ความร่วมมือ K-City — วางแผน LRT ขอนแก่น", zh: "韩国 K-City 合作——孔敬轻轨规划" }, country: { en: "South Korea", th: "เกาหลีใต้", zh: "韩国" } },
   { year: "2019", flag: "🇯🇵", project: { en: "JICA technical cooperation with depa begins", th: "JICA เริ่มความร่วมมือทางเทคนิคกับ depa", zh: "JICA 与 depa 启动技术合作" }, country: { en: "Japan", th: "ญี่ปุ่น", zh: "日本" } },
   { year: "2020", flag: "🇯🇵", project: { en: "JASCA Smart JAMP fund launched (250B yen ASEAN-wide)", th: "กองทุน JASCA Smart JAMP (2.5 แสนล้านเยน)", zh: "JASCA Smart JAMP 基金启动" }, country: { en: "Japan", th: "ญี่ปุ่น", zh: "日本" } },
   { year: "2020", flag: "🇬🇧", project: { en: "UK Prosperity Fund — Smart City Handbook for Thailand", th: "UK Prosperity Fund — คู่มือเมืองอัจฉริยะไทย", zh: "英国繁荣基金——泰国智慧城市手册" }, country: { en: "UK", th: "สหราชอาณาจักร", zh: "英国" } },
-  { year: "2020", flag: "🇦🇹", project: { en: "Austria Advantage Austria MOU signed", th: "ลงนาม MOU Advantage Austria", zh: "签署 Advantage Austria 备忘录" }, country: { en: "Austria", th: "ออสเตรีย", zh: "奥地利" } },
   { year: "2021", flag: "🇹🇭", project: { en: "Batch 2: 15 more cities certified", th: "รุ่นที่ 2: รับรองเพิ่ม 15 เมือง", zh: "第 2 批：再认证 15 座城市" }, country: { en: "Thailand", th: "ไทย", zh: "泰国" } },
+  { year: "2022", flag: "🇦🇹", project: { en: "depa signs smart-city MOU with Austria’s ATC", th: "depa ลงนาม MOU เมืองอัจฉริยะกับ ATC ของออสเตรีย", zh: "depa 与奥地利 ATC 签署智慧城市备忘录" }, country: { en: "Austria", th: "ออสเตรีย", zh: "奥地利" } },
   { year: "2023", flag: "🇹🇭", project: { en: "Batch 3: 6 cities certified. Master Plan 2 launched", th: "รุ่นที่ 3: รับรอง 6 เมือง แผนแม่บทฉบับที่ 2", zh: "第 3 批：6 座城市获认证，第二期总体规划启动" }, country: { en: "Thailand", th: "ไทย", zh: "泰国" } },
   { year: "2023", flag: "🇺🇳", project: { en: "UN-Habitat ASUS Project Phase II begins (15 ASEAN cities)", th: "UN-Habitat เริ่ม ASUS Phase II (15 เมืองอาเซียน)", zh: "UN-Habitat ASUS 项目第二阶段启动" }, country: { en: "UN/Australia", th: "UN/ออสเตรเลีย", zh: "联合国/澳大利亚" } },
   { year: "2024", flag: "🇸🇬", project: { en: "Singapore Polytechnic Digital Twin Lab partnership", th: "ความร่วมมือห้องแล็บ Digital Twin สิงคโปร์", zh: "新加坡理工学院数字孪生实验室合作" }, country: { en: "Singapore", th: "สิงคโปร์", zh: "新加坡" } },

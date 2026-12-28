@@ -13,12 +13,22 @@ import { unstep, type Building, type CityFormFile, type Lens } from "./data";
 import { SIDE } from "./ground";
 
 export const RAISED = 2;
+/** Side of the aerial photo the model lies on. It fades out before its own edge. */
+export const AROUND = SIDE * 3;
 const HALF = SIDE / 2, FOV = (30 * Math.PI) / 180;
 const MODE: Record<Lens, number> = { height: 0, photo: 1, figure: 2, green: 3, image: 6, syntax: 4, walk: 5 };
 /** Where each lens is best read from. A figure-ground is a plan. */
 const VIEW: Record<Lens, { pitch: number; dist: number; tall: number; plan?: boolean }> = {
   height: { pitch: 32, dist: 3500, tall: 1 }, photo: { pitch: 38, dist: 3000, tall: 1 }, figure: { pitch: 90, dist: 3950, tall: 0, plan: true },
   green: { pitch: 46, dist: 4350, tall: 0.8 }, image: { pitch: 55, dist: 4500, tall: 0.2 }, syntax: { pitch: 48, dist: 4300, tall: 0.35 }, walk: { pitch: 55, dist: 4500, tall: 0.35 },
+};
+
+/** How the surroundings are toned: greyed, mixed towards a colour, shown at all.
+ *  Quieter than the model, and absent from a figure-ground, whose white is the drawing. */
+const PAPER = [0.96, 0.97, 0.98], DARK = [0.03, 0.07, 0.11];
+const TONE: Record<Lens, { grey: number; mix: number; ink: number[]; show: number }> = {
+  height: { grey: 0.35, mix: 0.28, ink: PAPER, show: 1 }, photo: { grey: 0, mix: 0, ink: PAPER, show: 1 }, figure: { grey: 1, mix: 1, ink: PAPER, show: 0 },
+  green: { grey: 1, mix: 0.45, ink: PAPER, show: 1 }, image: { grey: 1, mix: 0.45, ink: PAPER, show: 1 }, syntax: { grey: 0.7, mix: 0.68, ink: DARK, show: 1 }, walk: { grey: 0.7, mix: 0.68, ink: DARK, show: 1 },
 };
 
 const VERT = `#version 300 es
@@ -48,6 +58,7 @@ vec3 ramp(float h){
   vec3 cold = h<6. ? mix(a,b,clamp((h-2.)/4.,0.,1.)) : mix(b,c,clamp((h-6.)/22.,0.,1.));
   return mix(cold, d, smoothstep(peak*.62, peak*.86, h));
 }
+vec3 edge(int m){ return m==4||m==5 ? night*.7 : m==1 ? vec3(.27,.28,.25) : vec3(.80,.78,.71); }
 vec3 skin(int m, sampler2D t, vec2 uv, bool roof){
   if(m==0) return ramp(vh);
   if(m==1) return roof ? texture(t,uv).rgb : textureLod(t,uv,3.).rgb*.82;
@@ -60,7 +71,7 @@ vec3 skin(int m, sampler2D t, vec2 uv, bool roof){
 void main(){
   vec2 uv = w.xy/${SIDE}.0+.5; uv.y = 1.-uv.y;
   if(isGround>.5){
-    if(isGround>1.5){ vec3 s = mix(ma==4||ma==5?night*.7:vec3(.80,.78,.71), mb==4||mb==5?night*.7:vec3(.80,.78,.71), k); o=vec4(s,1.); return; }
+    if(isGround>1.5){ vec3 s = mix(edge(ma), edge(mb), k); o=vec4(s,1.); return; }
     o = vec4(mix(ground(ta,ma,uv), ground(tb,mb,uv), k),1.); return;
   }
   vec3 n = normalize(cross(dFdx(w),dFdy(w))); if(dot(n,eye)<0.) n=-n;
@@ -79,6 +90,17 @@ const DOT_V = `#version 300 es
 layout(location=0) in vec2 p; uniform mat4 vp; uniform float size; void main(){ gl_Position=vp*vec4(p,3.,1.); gl_PointSize=size; }`;
 const DOT_F = `#version 300 es
 precision mediump float; out vec4 o; uniform float show; void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard; o=vec4(1.,1.,1.,show*smoothstep(.5,.34,d)); }`;
+
+const LAND_V = `#version 300 es
+layout(location=0) in vec3 p; uniform mat4 vp; out vec2 w; void main(){ w=p.xy; gl_Position=vp*vec4(p,1.); }`;
+const LAND_F = `#version 300 es
+precision highp float; in vec2 w; out vec4 o; uniform sampler2D t; uniform float grey, mx, show; uniform vec3 ink;
+void main(){
+  vec2 uv = w/${AROUND}.0+.5; vec3 c = texture(t, vec2(uv.x, 1.-uv.y)).rgb;
+  c = mix(mix(c, vec3(dot(c, vec3(.3,.59,.11))), grey), ink, mx);
+  float a = show*(1.-smoothstep(${HALF * 1.3}.0, ${AROUND / 2}.0, length(w)));
+  o = vec4(c*a, a);
+}`;
 
 /** x, y, z: the spot the camera looks at and turns about. */
 export interface Camera { turn: number; pitch: number; dist: number; x: number; y: number; z: number }
@@ -118,8 +140,9 @@ export class CityModel {
   readonly camera: Camera = { turn: 24, pitch: 32, dist: 3500, x: 0, y: 0, z: 0 };
   private aim: Camera = { ...this.camera };
   private readonly gl: WebGL2RenderingContext;
-  private main; private pick; private dots;
+  private main; private pick; private dots; private land;
   private vao; private count = 0; private slab; private dotVao; private dotBuffer;
+  private landVao; private around: WebGLTexture | null = null; private aroundAt = 0;
   private textures = new Map<Lens, WebGLTexture>();
   private from: Lens; private lens: Lens;
   private blend = 1; private rise = 0; private tall = 1; private minuteAt = 0;
@@ -145,6 +168,7 @@ export class CityModel {
     this.main = program(gl, VERT, FRAG);
     this.pick = program(gl, VERT, PICK);
     this.dots = program(gl, DOT_V, DOT_F);
+    this.land = program(gl, LAND_V, LAND_F);
     const m = mesh(buildings), buffer = (data: Float32Array | Uint32Array, target: number = gl.ARRAY_BUFFER) => { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, gl.STATIC_DRAW); return b; };
     this.count = m.index.length;
     // Orange belongs to this square's own tallest, whatever that is.
@@ -159,6 +183,12 @@ export class CityModel {
     this.slab = gl.createVertexArray();
     gl.bindVertexArray(this.slab);
     buffer(new Float32Array([-q, -q, 0, q, -q, 0, q, q, 0, -q, -q, 0, q, q, 0, -q, q, 0, ...sides]));
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+    // The country the square was cut from, level with the foot of the board.
+    const l = AROUND / 2;
+    this.landVao = gl.createVertexArray();
+    gl.bindVertexArray(this.landVao);
+    buffer(new Float32Array([-l, -l, z, l, -l, z, l, l, z, -l, -l, z, l, l, z, -l, l, z]));
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
     this.dotVao = gl.createVertexArray();
     gl.bindVertexArray(this.dotVao);
@@ -177,7 +207,10 @@ export class CityModel {
   }
 
   has(lens: Lens) { return this.textures.has(lens); }
-  setPicture(lens: Lens, picture: TexImageSource) {
+  setPicture(lens: Lens, picture: TexImageSource) { this.textures.set(lens, this.texture(picture)); }
+  /** Lay the model on an aerial photo of the land around it. */
+  surround(picture: TexImageSource) { this.around = this.texture(picture); this.aroundAt = this.still ? 1 : 0; this.wake(); }
+  private texture(picture: TexImageSource) {
     const { gl } = this, t = gl.createTexture()!;
     gl.bindTexture(gl.TEXTURE_2D, t);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture);
@@ -187,7 +220,7 @@ export class CityModel {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     const sharp = gl.getExtension("EXT_texture_filter_anisotropic");
     if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(sharp.MAX_TEXTURE_MAX_ANISOTROPY_EXT) as number));
-    this.textures.set(lens, t);
+    return t;
   }
 
   show(lens: Lens) {
@@ -234,7 +267,7 @@ export class CityModel {
   /** Whether anything will look different next frame. */
   private get busy() {
     const { camera: c, aim: a } = this;
-    return this.turning || this.blend < 1 || this.rise < 1 || Math.abs(c.dist - a.dist) > 1 || Math.abs(c.x - a.x) + Math.abs(c.y - a.y) + Math.abs(c.z - a.z) > 0.5 || Math.abs(c.pitch - a.pitch) > 0.05 || Math.abs(c.turn - a.turn) > 0.05
+    return this.turning || (this.around !== null && this.aroundAt < 1) || this.blend < 1 || this.rise < 1 || Math.abs(c.dist - a.dist) > 1 || Math.abs(c.x - a.x) + Math.abs(c.y - a.y) + Math.abs(c.z - a.z) > 0.5 || Math.abs(c.pitch - a.pitch) > 0.05 || Math.abs(c.turn - a.turn) > 0.05
       || Math.abs(this.tall - VIEW[this.lens].tall) > 0.004 || (this.moving && (this.lens === "syntax" || (this.lens === "walk" && this.minuteAt < 12)));
   }
   moving = true;
@@ -258,6 +291,7 @@ export class CityModel {
     this.tall += (VIEW[this.lens].tall - this.tall) * ease;
     this.blend = Math.min(1, this.blend + (this.still ? 1 : dt / 0.9));
     this.rise = Math.min(1, this.rise + dt / 1.9);
+    if (this.around) this.aroundAt = Math.min(1, this.aroundAt + dt / 1.2);
     if (this.lens === "walk" && this.moving) this.minuteAt = Math.min(12, this.minuteAt + dt * 1.7);
     this.draw(dt);
     this.onFrame?.();
@@ -293,6 +327,15 @@ export class CityModel {
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);
+    if (this.around) {
+      const { land } = this, a = TONE[this.from], b = TONE[this.lens], k = this.blend, mid = (x: number, y: number) => x + (y - x) * k;
+      gl.useProgram(land.p);
+      gl.uniformMatrix4fv(land.u("vp"), false, this.vp);
+      gl.uniform1i(land.u("t"), 0); gl.uniform1f(land.u("grey"), mid(a.grey, b.grey)); gl.uniform1f(land.u("mx"), mid(a.mix, b.mix)); gl.uniform1f(land.u("show"), mid(a.show, b.show) * this.aroundAt);
+      gl.uniform3f(land.u("ink"), mid(a.ink[0], b.ink[0]), mid(a.ink[1], b.ink[1]), mid(a.ink[2], b.ink[2]));
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.around);
+      gl.bindVertexArray(this.landVao); gl.drawArrays(gl.TRIANGLES, 0, 6);
+    }
     gl.useProgram(main.p);
     gl.uniformMatrix4fv(main.u("vp"), false, this.vp);
     gl.uniform1f(main.u("rise"), this.rise); gl.uniform1f(main.u("tall"), this.tall); gl.uniform1f(main.u("k"), this.blend * this.blend * (3 - 2 * this.blend));
