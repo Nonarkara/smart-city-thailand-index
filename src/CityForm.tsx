@@ -28,6 +28,7 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
   const [picked, setPicked] = useState<{ index: number; tag: Tag } | null>(null);
   const [near, setNear] = useState<Tag | null>(null);
   const [asks, setAsks] = useState(0), [life, setLife] = useState(0);
+  const [around, setAround] = useState(false);
   const [narrow, setNarrow] = useState(false);
   const stage = useRef<HTMLDivElement>(null), floats = useRef<HTMLDivElement>(null), minutes = useRef<HTMLSpanElement>(null);
   const model = useRef<CityModel | null>(null), parts = useRef<{ file: CityFormFile; buildings: Building[]; size: number } | null>(null);
@@ -88,7 +89,7 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
       if (stop.signal.aborted) return;
       setFile(data);
       try {
-        const [{ CityModel: Model }, { drawGround }] = await Promise.all([import("./cityForm/engine"), import("./cityForm/ground")]);
+        const [{ CityModel: Model, AROUND }, { drawGround, loadPhoto }] = await Promise.all([import("./cityForm/engine"), import("./cityForm/ground")]);
         if (stop.signal.aborted) return;
         const canvas = document.createElement("canvas"), buildings = readBuildings(data), size = host.clientWidth < 560 ? 1536 : 2048;
         host.prepend(canvas);
@@ -108,6 +109,8 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
         measure();
         setState("ready");
         if (visible) made.start();
+        // The land around comes last and from elsewhere; without it the model stands on its own.
+        if (!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData) void loadPhoto(data.at, 1536, AROUND, 15).then(land => { if (!stop.signal.aborted) { made?.surround(land); setAround(true); } }, () => {});
       } catch { host.querySelector("canvas")?.remove(); setState("no-3d"); }
     };
     const watch = typeof IntersectionObserver === "function" ? new IntersectionObserver(([entry]) => {
@@ -257,7 +260,7 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
           <p className="city-form-reading">{LENS_READING[lens][locale]}</p>
           <p className="city-form-source">
             {t(`One 2 × 2 km square, not the whole city, and not part of the SCITI score. Heights drawn twice as tall; known for ${record.known}% of buildings.`, `พื้นที่ 2 × 2 กม. ช่องเดียว ไม่ใช่ทั้งเมือง และไม่นำไปคิดคะแนน SCITI ความสูงวาดเป็นสองเท่าของจริง ทราบความสูง ${record.known}% ของอาคาร`, `仅为一个 2 × 2 公里样方，不代表整座城市，也不计入 SCITI 评分。高度按两倍绘制；${record.known}% 的建筑有高度数据。`)}{" "}
-            {SOURCE_LINE[lens]}, {lens === "walk" ? formIndex.walkedOn : formIndex.bakedAt}. <a href={`https://www.openstreetmap.org/${record.osm}`} target="_blank" rel="noopener noreferrer">{t("Centre point", "จุดกลาง", "中心点")} ↗</a> · <a href={`https://hub.nonarkara.org/`} target="_blank" rel="noopener noreferrer">{t("Measured with Cityhub", "วัดด้วย Cityhub", "由 Cityhub 测量")} ↗</a>
+            {SOURCE_LINE[lens]}{around && lens !== "photo" && lens !== "figure" && t(" · surroundings © Esri, Maxar, Earthstar Geographics", " · พื้นที่โดยรอบ © Esri, Maxar, Earthstar Geographics", " · 周边影像 © Esri, Maxar, Earthstar Geographics")}, {lens === "walk" ? formIndex.walkedOn : formIndex.bakedAt}. <a href={`https://www.openstreetmap.org/${record.osm}`} target="_blank" rel="noopener noreferrer">{t("Centre point", "จุดกลาง", "中心点")} ↗</a> · <a href={`https://hub.nonarkara.org/`} target="_blank" rel="noopener noreferrer">{t("Measured with Cityhub", "วัดด้วย Cityhub", "由 Cityhub 测量")} ↗</a>
           </p>
         </div>
       </div>

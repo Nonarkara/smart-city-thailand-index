@@ -95,9 +95,9 @@ const FAQS: FAQ[] = [
       zh: "什么是泰国智慧城市计划？谁在运营？",
     },
     a: {
-      en: "Smart City Thailand is a national program housed within depa (Digital Economy Promotion Agency), under the Ministry of Digital Economy and Society. The Smart City Thailand Office was launched in early 2019. It is overseen by a National Steering Committee chaired by the Deputy Prime Minister, with ministers from Transport, Energy, and Digital Economy. depa serves as the hub connecting central government, local authorities, private sector, academia, and international partners.",
-      th: "Smart City Thailand คือโปรแกรมระดับชาติ อยู่ภายใต้ depa (สำนักงานส่งเสริมเศรษฐกิจดิจิทัล) กระทรวงดิจิทัลฯ สำนักงานเมืองอัจฉริยะเปิดตัวต้นปี 2019 กำกับดูแลโดยคณะกรรมการบริหารที่มีรองนายกรัฐมนตรีเป็นประธาน พร้อมรัฐมนตรีว่าการกระทรวงคมนาคม พลังงาน และดิจิทัลฯ",
-      zh: "泰国智慧城市是一项国家计划，设在数字经济促进局（depa）内，隶属数字经济与社会部。智慧城市泰国办公室于2019年初启动。由副总理主持的国家指导委员会监管，成员包括交通部、能源部和数字经济部的部长。",
+      en: "Smart City Thailand is a national program housed within depa (Digital Economy Promotion Agency), under the Ministry of Digital Economy and Society. depa was founded in 2017 and has led the work since; a steering committee order formally set up the Smart City Thailand Office in 2019. It is overseen by a National Steering Committee chaired by the Deputy Prime Minister, with ministers from Transport, Energy, and Digital Economy. depa serves as the hub connecting central government, local authorities, private sector, academia, and international partners.",
+      th: "Smart City Thailand คือโปรแกรมระดับชาติ อยู่ภายใต้ depa (สำนักงานส่งเสริมเศรษฐกิจดิจิทัล) กระทรวงดิจิทัลฯ depa ก่อตั้งในปี 2017 และขับเคลื่อนงานนี้เรื่อยมา ส่วนสำนักงานเมืองอัจฉริยะจัดตั้งอย่างเป็นทางการตามคำสั่งคณะกรรมการขับเคลื่อนฯ ในปี 2019 กำกับดูแลโดยคณะกรรมการบริหารที่มีรองนายกรัฐมนตรีเป็นประธาน พร้อมรัฐมนตรีว่าการกระทรวงคมนาคม พลังงาน และดิจิทัลฯ",
+      zh: "泰国智慧城市是一项国家计划，设在数字经济促进局（depa）内，隶属数字经济与社会部。depa 成立于2017年并一直推动这项工作，智慧城市泰国办公室于2019年依指导委员会命令正式设立。由副总理主持的国家指导委员会监管，成员包括交通部、能源部和数字经济部的部长。",
     },
   },
   {
@@ -108,9 +108,9 @@ const FAQS: FAQ[] = [
       zh: "泰国什么时候开始发展智慧城市？",
     },
     a: {
-      en: "The concept was first introduced in 2003 by MICT, but didn't gain real traction until Thailand 4.0 launched in 2016. The 20-year National Strategy (2017-2036) formally established smart cities as a national priority. MICT was reorganized into MDES in 2017. Phuket was designated as the first official pilot, followed by Chiang Mai. The Smart City Thailand Office was established within depa in early 2019.",
-      th: "แนวคิดเมืองอัจฉริยะปรากฏครั้งแรกในปี 2003 โดยกระทรวง ICT แต่ไม่ได้รับแรงขับเคลื่อนจริงจนกระทั่ง Thailand 4.0 เปิดตัวในปี 2016 ยุทธศาสตร์ชาติ 20 ปี (2017-2036) กำหนดเมืองอัจฉริยะเป็นวาระแห่งชาติ ภูเก็ตเป็นเมืองนำร่องแรก ตามด้วยเชียงใหม่ สำนักงานเมืองอัจฉริยะตั้งขึ้นในปี 2019",
-      zh: "这个概念最早由信息通信技术部于2003年提出，但直到2016年泰国4.0启动后才真正获得动力。20年国家战略（2017-2036）正式将智慧城市确立为国家优先事项。普吉岛被指定为第一个官方试点城市，随后是清迈。智慧城市泰国办公室于2019年初成立。",
+      en: "The concept was first introduced in 2003 by MICT, but didn't gain real traction until Thailand 4.0 launched in 2016. The 20-year National Strategy (2017-2036) formally established smart cities as a national priority. MICT was reorganized into MDES in 2017. Phuket was designated as the first official pilot, followed by Chiang Mai. depa, founded in 2017, has led the work since, and a steering committee order formally set up the Smart City Thailand Office within it in 2019.",
+      th: "แนวคิดเมืองอัจฉริยะปรากฏครั้งแรกในปี 2003 โดยกระทรวง ICT แต่ไม่ได้รับแรงขับเคลื่อนจริงจนกระทั่ง Thailand 4.0 เปิดตัวในปี 2016 ยุทธศาสตร์ชาติ 20 ปี (2017-2036) กำหนดเมืองอัจฉริยะเป็นวาระแห่งชาติ ภูเก็ตเป็นเมืองนำร่องแรก ตามด้วยเชียงใหม่ depa ก่อตั้งในปี 2017 และขับเคลื่อนงานนี้เรื่อยมา ส่วนสำนักงานเมืองอัจฉริยะจัดตั้งอย่างเป็นทางการในปี 2019",
+      zh: "这个概念最早由信息通信技术部于2003年提出，但直到2016年泰国4.0启动后才真正获得动力。20年国家战略（2017-2036）正式将智慧城市确立为国家优先事项。普吉岛被指定为第一个官方试点城市，随后是清迈。depa 成立于2017年并一直推动这项工作，智慧城市泰国办公室于2019年正式设立。",
     },
   },
   {
