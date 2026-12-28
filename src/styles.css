@@ -1548,10 +1548,6 @@ main > .city-detail-hero, main > div > .city-detail-hero { padding-bottom: 0; }
  * (see .page-shell max-width) and the content column stops scaling — --w is
  * declared once in :root and is not re-stated per breakpoint, so there is a
  * single content measure at every viewport. */
-@media (min-width: 1280px) {
-  /* Typography no longer scales by viewport — the 3-size hierarchy
-   * (display / body / micro) holds across all devices per §11.7. */
-}
 
 /* ─── SPIDER ─── */
 .spider-section { margin-bottom: 1.25rem; }
@@ -13599,7 +13595,6 @@ main .prose > p { max-width: 65ch; }
 .dashboard-home .cinematic-hero-explainer { margin-block: 0 12px; color: #e0e8ed; }
 .dashboard-home .cinematic-hero-stats { margin-block: 0 12px; }
 .dashboard-home .hero-stat-label { color: #d1dce3; letter-spacing: .02em; }
-.dashboard-home .hero-slide-label { top: 70px; bottom: auto; color: #fff; background: #12354e; padding: 2px 6px; }
 .dashboard-home .home-stat-ribbon { margin-top: 0; }
 .dashboard-home .home-stat-ribbon-inner { padding-block: 12px; gap: 24px; }
 .dashboard-home .home-stat-label { color: #d1dce3; letter-spacing: .02em; }
@@ -13616,7 +13611,6 @@ main .prose > p { max-width: 65ch; }
   .dashboard-home .cinematic-hero { padding-top: 0; }
   .dashboard-home .hero-slide-wrapper { left: 60%; height: 100%; bottom: 0; }
   .dashboard-home .cinematic-hero-overlay { width: 60%; padding: 24px max(var(--gutter), calc((100% - var(--w)) / 2 + var(--gutter))); padding-right: 24px; }
-  .dashboard-home .hero-slide-label { top: auto; bottom: 8px; }
   .dashboard-home .opening-argument-grid { grid-template-columns: 1.25fr 1fr 1fr; gap: 24px; }
 }
 /* Adjacent opening regions form one reading sequence; no empty inter-band row. */
@@ -14093,49 +14087,13 @@ main .rankings-page .rankings-column > .section + .section { margin-top: 16px; }
 .dashboard-home .cinematic-hero-overlay { background: var(--bg); color: var(--ink); padding-bottom: 8px; }
 .dashboard-home .cinematic-hero-eyebrow { color: var(--gold-ink); }
 .dashboard-home .cinematic-hero-wordplay-sciti { color: var(--ink); }
-.dashboard-home .home-city-guide { display: grid; grid-template-columns: minmax(0,1fr) 144px; gap: 8px 12px; align-items: end; margin: 4px 0 8px; max-width: none; }
-.home-city-guide-message { min-width: 0; align-self: start; }
-.dashboard-home .home-city-guide .cinematic-hero-title { margin: 0 0 12px; color: var(--ink); max-width: none; text-wrap: balance; }
-.home-city-guide-copy { margin: 0 0 6px; color: var(--ink); }
-.home-city-guide-byline { margin: 0 0 10px; font: 400 var(--text-micro)/1.4 var(--font); color: var(--2); }
-.home-city-guide-visual { position: relative; min-width: 0; align-self: stretch; contain: size; }
-.home-city-guide-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom right; }
-.home-city-guide-actions { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.home-city-guide-actions a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; width: fit-content; font: 500 var(--text-body)/1.4 var(--font); color: var(--ink); white-space: nowrap; }
-.home-city-guide-actions .home-city-guide-action { padding: 8px 12px; color: var(--bg); text-decoration: none; }
 .dashboard-home .hero-reading-note > summary,
 .dashboard-home .cinematic-hero-overlay .cinematic-hero-why,
 .dashboard-home .hero-stat-label,
 .dashboard-home .cinematic-hero-overlay .hero-status-note { color: var(--2); }
 .dashboard-home .hero-stat-num { color: var(--ink); }
 .dashboard-home .cinematic-hero-overlay .hero-status-note:last-child { margin-bottom: 0; }
-@media (min-width: 960px) {
- .dashboard-home .home-city-guide { grid-template-columns: minmax(0,1fr) 160px; column-gap: 16px; }
- .home-city-guide-visual { grid-column: 2; grid-row: 1 / span 2; }
- .home-city-guide-actions { grid-column: 1; grid-row: 2; }
-}
-@media (max-width: 959px) {
- .home-city-guide-message { display: contents; }
- .home-city-guide .cinematic-hero-title { grid-column: 1 / -1; }
- .home-city-guide-reading { grid-column: 1; grid-row: 2; align-self: start; }
- .home-city-guide-visual { grid-column: 2; grid-row: 2; }
-}
-@media (max-width: 359px) {
- .dashboard-home .home-city-guide { grid-template-columns: minmax(0,1fr) 116px; }
-}
 /* A wide single-column hero can keep its action beside the portrait. */
-@media (min-width: 480px) and (max-width: 719px) {
- .dashboard-home .home-city-guide { grid-template-columns: minmax(0,1fr) 130px; column-gap: 12px; }
- .home-city-guide-message { display: block; grid-column: 1; grid-row: 1; }
- .home-city-guide-visual { grid-column: 2; grid-row: 1 / span 2; }
- .home-city-guide-actions { grid-column: 1; grid-row: 2; }
-}
-@media (min-width: 400px) and (max-width: 479px), (min-width: 720px) and (max-width: 959px) {
- .dashboard-home .home-city-guide { grid-template-columns: minmax(0,1fr) 130px; }
- .home-city-guide-message { display: block; grid-column: 1; grid-row: 1; }
- .home-city-guide-visual { grid-column: 2; grid-row: 1; }
- .home-city-guide-actions { grid-column: 1 / -1; grid-row: 2; }
-}
 
 /* Investment Atlas directory: a ruled list, one row per city. Name and a short dossier link on one
    line, meta and headline beneath, the full story behind an inline disclosure. No card, no chip pile,
@@ -14312,11 +14270,7 @@ main .invest-ccdr-inner > p.invest-ccdr-source { color: var(--amber, #f59e0b) !i
 .dashboard-home .hero-slide-wrapper { left: 0; right: 0; top: 0; bottom: 0; height: 100%; }
 .dashboard-home .cinematic-hero-overlay { position: relative; z-index: 2; width: 100%; background: linear-gradient(90deg, rgba(11,24,35,.9) 0%, rgba(11,24,35,.82) 55%, rgba(11,24,35,.35) 100%); color: #fff; padding: 20px max(var(--gutter), calc((100% - var(--w)) / 2 + var(--gutter))) 20px; }
 .dashboard-home .cinematic-hero-eyebrow { color: var(--amber, #f59e0b); }
-.dashboard-home .cinematic-hero-wordplay-sciti, .dashboard-home .home-city-guide .cinematic-hero-title, .home-city-guide-copy { color: #fff; }
-.home-city-guide-byline { color: rgba(255,255,255,.78); }
-.dashboard-home .hero-slide-label { z-index: 3; color: #fff; background: rgba(18,53,78,.92); }
-.home-city-guide-actions a { color: #fff; }
-.home-city-guide-actions .home-city-guide-action { background: #fff; color: #12354e; }
+.dashboard-home .cinematic-hero-wordplay-sciti { color: #fff; }
 .home-hero-search { display: flex; max-width: 560px; margin-top: 10px; background: #fff; }
 .home-hero-search input { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border: 0; background: transparent; color: #12354e; font: 400 var(--text-body) var(--font); }
 .home-hero-search input::placeholder { color: #4d6275; }
@@ -14348,7 +14302,6 @@ main .invest-ccdr-inner > p.invest-ccdr-source { color: var(--amber, #f59e0b) !i
 .home-strip-edition .hero-status-note { color: #d1dce3; flex-basis: 100%; }
 .home-strip-edition { color: rgba(255,255,255,.72); }
 @media (max-width: 719px) {
-  .dashboard-home .hero-slide-label { top: auto; bottom: 6px; right: 8px; }
   .dashboard-home .cinematic-hero-overlay { padding-bottom: 34px; }
   /* Display-size figures in a 2×2 stacked the strip past the phone budget.
      Body mono keeps the four counts legible, one label per line. */
@@ -14372,30 +14325,11 @@ main .invest-ccdr-inner > p.invest-ccdr-source { color: var(--amber, #f59e0b) !i
 .dashboard-home .cinematic-hero { --col-edge: max(var(--gutter), calc((100% - var(--w)) / 2 + var(--gutter))); }
 .dashboard-home .cinematic-hero-overlay { padding-bottom: 0; }
 .dashboard-home .cinematic-hero-eyebrow { margin: 0 0 8px; }
-.dashboard-home .home-city-guide { display: grid; grid-template-columns: minmax(0, 1fr) 128px; grid-template-rows: auto auto auto; gap: 0 12px; align-items: start; margin: 0; }
-.dashboard-home .home-city-guide .home-city-guide-message { display: block; grid-column: 1; grid-row: 1; padding-bottom: 12px; }
-.dashboard-home .home-city-guide .cinematic-hero-title { margin: 0 0 6px; line-height: 1.1; }
-.dashboard-home .home-city-guide .home-city-guide-reading { display: block; margin: 0; }
-.dashboard-home .home-city-guide .home-city-guide-copy { display: inline; margin: 0; color: rgba(255,255,255,.9); }
-.dashboard-home .home-city-guide .home-city-guide-byline { display: inline; margin: 0 0 0 8px; color: rgba(255,255,255,.72); white-space: nowrap; }
-.dashboard-home .home-city-guide .home-city-guide-visual { grid-column: 2; grid-row: 1; align-self: stretch; position: relative; contain: none; overflow: hidden; margin: 0; }
-.dashboard-home .home-city-guide .home-city-guide-art { position: absolute; top: auto; left: 0; bottom: -14%; width: 100%; height: auto; object-fit: initial; object-position: initial; }
-.dashboard-home .home-city-guide .home-hero-search { grid-column: 1 / -1; grid-row: 2; position: relative; z-index: 1; max-width: none; margin: 0; }
-.dashboard-home .home-city-guide .home-city-guide-actions { grid-column: 1 / -1; grid-row: 3; gap: 4px 20px; margin: 0 0 8px; }
-.dashboard-home .hero-slide-label { top: auto; bottom: 8px; right: var(--gutter); padding: 0; background: none; color: rgba(255,255,255,.8); text-shadow: 0 1px 2px rgba(0,0,0,.7); }
 @media (min-width: 720px) {
   .dashboard-home .cinematic-hero-overlay { padding-top: 18px; }
-  .dashboard-home .home-city-guide { grid-template-columns: minmax(0, 600px); }
-  .dashboard-home .home-city-guide .home-city-guide-message { padding-bottom: 14px; }
-  .dashboard-home .home-city-guide .home-hero-search { margin-bottom: 6px; }
-  .dashboard-home .home-city-guide .home-city-guide-visual { position: absolute; inset: 0; margin: 0; width: auto; overflow: visible; pointer-events: none; grid-column: auto; grid-row: auto; }
-  .dashboard-home .home-city-guide .home-city-guide-art { left: auto; right: var(--col-edge); top: auto; bottom: -26px; width: auto; height: calc(100% + 18px); max-width: 300px; }
-  .dashboard-home .hero-slide-label { top: 20px; bottom: auto; right: calc(var(--col-edge) + 300px); }
 }
 @media (max-width: 719px) {
-  .dashboard-home .home-city-guide .home-city-guide-visual { min-height: 136px; }
   .dashboard-home .cinematic-hero-overlay { padding-top: 14px; padding-bottom: 22px; }
-  .dashboard-home .hero-slide-label { left: var(--gutter); right: auto; bottom: 6px; }
 }
 
 /* The strip: facts at body size, one meaning sentence, one provenance paragraph. */
@@ -14415,26 +14349,13 @@ main .invest-ccdr-inner > p.invest-ccdr-source { color: var(--amber, #f59e0b) !i
 @media (min-width: 1200px) { .page-shell nav.topbar { padding-left: calc((100% - var(--w)) / 2 + var(--gutter)); padding-right: calc((100% - var(--w)) / 2 + var(--gutter)); } }
 
 /* Search is the one primary action: the three destinations are plain links, not a second button. */
-.dashboard-home .home-city-guide .home-city-guide-actions .home-city-guide-action { background: none; color: #fff; padding: 0; }
 .home-strip-edition a { color: inherit; }
 .rank-row-unassessed { font: 500 var(--text-body)/1.4 var(--font); }
-@media (max-width: 719px) { .dashboard-home .home-city-guide .home-city-guide-byline { display: block; margin: 2px 0 0; } }
-.dashboard-home .home-city-guide .cinematic-hero-title { grid-column: 1 / -1; grid-row: 1; position: relative; z-index: 1; }
-.dashboard-home .home-city-guide .home-hero-search { grid-row: 2; }
-.dashboard-home .home-city-guide .home-city-guide-actions { grid-row: 3; margin-bottom: 0; }
-.dashboard-home .home-city-guide .home-city-guide-reading { grid-column: 1; grid-row: 4; align-self: center; }
-.dashboard-home .home-city-guide .home-city-guide-byline { display: inline-block; white-space: nowrap; }
-.home-next-photo { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; width: auto; padding: 4px 0; color: #fff; font: 500 var(--text-micro)/1.4 var(--font); cursor: pointer; }
 .dashboard-home :is(.podium-photo-leader, .podium-photo-card) { background: #12354e; }
 .home-depth { margin-inline: auto; width: min(100%, var(--w)); padding-inline: var(--gutter); }
 .home-column > .home-depth { width: 100%; padding-inline: 0; }
 .home-depth > summary { cursor: pointer; padding-block: 8px; min-height: 44px; align-content: center; border-top: 1px solid var(--5); font-weight: 650; }
 .home-depth > summary:focus-visible { outline-offset: -2px; }
-@media (max-width: 719px) {
-  .dashboard-home .home-city-guide .home-city-guide-reading { align-self: start; padding-top: 8px; }
-  .dashboard-home .home-city-guide .home-city-guide-visual { grid-row: 4; min-height: 0; margin: 0; align-self: end; }
-  .dashboard-home .home-city-guide .home-city-guide-art { position: static; width: 100%; max-height: 100px; object-fit: contain; object-position: bottom right; }
-}
 @media print {
   .home-depth::details-content { display: block; content-visibility: visible; }
 }
@@ -14444,10 +14365,6 @@ main .invest-ccdr-inner > p.invest-ccdr-source { color: var(--amber, #f59e0b) !i
    the photo credit shares the search box's right edge instead of floating, the crown clears the header,
    and on a phone she is cropped by the screen edge as well as the search box (two frame edges, not one control). */
 @media (min-width: 720px) and (max-width: 1199px) { .page-shell:has(.dashboard-home) nav.topbar { padding-inline: max(var(--gutter), calc((100% - var(--w)) / 2 + var(--gutter))); } }
-@media (min-width: 720px) {
-  .dashboard-home .home-city-guide .home-city-guide-art { height: calc(100% + 4px); }
-  .dashboard-home .hero-slide-label { right: calc(100% - var(--col-edge) - 600px); }
-}
 @media (max-width: 719px) {
   .dashboard-home .cinematic-hero-wordplay { display: none; }
 }
@@ -14847,42 +14764,7 @@ main .map-dash-header { padding-block: 8px 6px; }
 
 /* Home: one invitation module → search → destinations. The drawing rests on
    the search field's top edge; headline, note and signature form one message. */
-.dashboard-home .home-city-guide { grid-template-columns: minmax(0, 600px); }
-.dashboard-home .home-city-guide-presenter {
-  grid-column: 1 / -1; grid-row: 1; display: grid;
-  grid-template-columns: minmax(0, 1fr) 108px; gap: 8px;
-  border-bottom: 1px solid rgba(255,255,255,.6);
-}
-.dashboard-home .home-city-guide .home-city-guide-message {
-  grid-column: 1; grid-row: 1; padding: 0 0 8px;
-}
-.dashboard-home .home-city-guide .home-city-guide-reading {
-  display: block; padding: 0; margin: 0;
-}
-.dashboard-home .home-city-guide .home-city-guide-copy { display: block; }
-.dashboard-home .home-city-guide .home-city-guide-byline { display: block; margin: 4px 0 0; }
-.dashboard-home .home-city-guide .home-city-guide-visual {
-  position: static; grid-column: 2; grid-row: 1; align-self: end;
-  contain: none; overflow: hidden; min-height: 0; width: auto; margin: 0;
-}
-.dashboard-home .home-city-guide .home-city-guide-art {
-  position: static; display: block; width: 100%; height: auto;
-  max-width: none; max-height: none; object-fit: contain;
-}
-.dashboard-home .home-city-guide .home-hero-search { grid-row: 2; }
-.dashboard-home .home-city-guide .home-city-guide-actions { grid-row: 3; }
 .home-purpose-controls button { padding-inline: 8px; }
-@media (min-width: 720px) {
-  .dashboard-home .home-city-guide-presenter { grid-template-columns: minmax(0, 1fr) 116px; }
-}
-
-.dashboard-home .home-photo-controls {
-  display: flex; align-items: center; justify-content: space-between;
-  flex-wrap: wrap; gap: 0 12px; max-width: 600px;
-}
-.dashboard-home .home-photo-controls .hero-slide-label {
-  position: static; padding: 0; background: none; text-shadow: none;
-}
 .dashboard-home .cinematic-hero-overlay { padding-bottom: 12px; }
 
 /* Use the existing menu interaction when real navigation text no longer fits. */
@@ -14906,15 +14788,6 @@ main .map-dash-header { padding-block: 8px 6px; }
 /* At enlarged text, keep the search in the first reading band. The portrait
    remains beside the heading and on the search edge; the full note follows.
    em is relative to this container's actual text size, not device width. */
-.dashboard-home .home-city-guide { container: home-invitation / inline-size; grid-template-columns: minmax(0, 480px) 108px; }
-@container home-invitation (max-width: 19em) {
-  .dashboard-home .home-city-guide-presenter,
-  .dashboard-home .home-city-guide .home-city-guide-message { display: contents; }
-  .dashboard-home .home-city-guide .cinematic-hero-title { grid-column: 1; grid-row: 1; margin-bottom: 8px; }
-  .dashboard-home .home-city-guide .home-city-guide-visual { grid-column: 2; grid-row: 1; width: 108px; }
-  .dashboard-home .home-city-guide .home-city-guide-reading { grid-column: 1 / -1; grid-row: 3; padding-top: 8px; }
-  .dashboard-home .home-city-guide .home-city-guide-actions { grid-column: 1 / -1; grid-row: 4; }
-}
 
 .dossier-tab-list { scroll-margin-top: var(--topbar-h, 52px); }
 
@@ -15015,8 +14888,7 @@ main .map-dash-header { padding-block: 8px 6px; }
 /* Thai locale fixes — must come last to win cascade over component-scoped rules.
    Thai tone marks/vowels stack above the base glyph; Latin line-heights
    clip them. These rules give Thai the vertical room its script needs. */
-html[lang="th"] .cinematic-hero-title,
-html[lang="th"] .dashboard-home .home-city-guide .cinematic-hero-title {
+html[lang="th"] .cinematic-hero-title {
   line-height: 1.4 !important;
 }
 /* The handwriting stack falls back to Plub Sriracha for Thai, whose ink runs
@@ -15302,3 +15174,48 @@ html[lang="th"] .compare-col-3d {
   text-transform: none;
 }
 .compare-col-3d:hover { border-color: var(--ink); }
+
+/* Home hero, on one grid. The left column is what a visitor does: title, search, places to go.
+   Nong Plub is the second mass: large, on the hero's own bottom edge, her palm towards that column,
+   her note beside her hand. She never stands on a control. Widths are in em of the guide, so
+   enlarged text falls back to the roomier phone order by itself. */
+.dashboard-home .cinematic-hero-overlay { padding-bottom: 0; }
+.dashboard-home .home-city-guide { container: home-invitation / inline-size; max-width: none; margin: 0; }
+.home-city-guide-presenter {
+  display: grid; grid-template-columns: minmax(0, 1fr) min(176px, 51%); grid-template-rows: auto auto auto auto 1fr; column-gap: 8px;
+  grid-template-areas: "title title" "search search" "actions actions" "note art" "photo art";
+}
+.dashboard-home .home-city-guide .cinematic-hero-title { grid-area: title; margin: 0 0 8px; max-width: none; color: #fff; line-height: 1.15; text-wrap: balance; }
+.home-city-guide .home-hero-search { grid-area: search; max-width: none; margin: 0; }
+.home-city-guide-actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.home-city-guide-actions a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font: 500 var(--text-body)/1.4 var(--font); color: #fff; white-space: nowrap; text-decoration: none; }
+.home-city-guide-actions a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.home-city-guide-reading { grid-area: note; padding-top: 8px; }
+.home-city-guide-copy { margin: 0; color: #fff; }
+.home-city-guide-byline { margin: 4px 0 0; font: 400 var(--text-micro)/1.4 var(--font); color: rgba(255,255,255,.78); }
+.home-city-guide-art { grid-area: art; align-self: end; display: block; width: 100%; height: auto; margin-top: -12px; pointer-events: none; }
+.home-photo-controls { grid-area: photo; align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding-bottom: 8px; }
+.home-next-photo { min-height: 44px; padding: 0; color: #fff; font: 500 var(--text-micro)/1.4 var(--font); cursor: pointer; }
+.dashboard-home .home-photo-controls .hero-slide-label { position: static; padding: 0; color: rgba(255,255,255,.8); background: none; }
+@container home-invitation (min-width: 40em) {
+  .home-city-guide-presenter {
+    grid-template-columns: minmax(0, 1fr) 260px; column-gap: 24px;
+    grid-template-areas: "title art" "search art" "actions art" "note art" "photo art";
+  }
+  .home-city-guide-art { margin-top: -28px; } /* her crown reaches the eyebrow's line */
+}
+@container home-invitation (min-width: 60em) {
+  .home-city-guide-presenter {
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr) 280px; column-gap: 24px;
+    grid-template-areas: "title note art" "search note art" "actions note art" ". note art" "photo note art";
+  }
+  .home-city-guide-reading { justify-self: end; max-width: 21ch; padding-top: 0; }
+}
+@media (min-width: 1040px) {
+  /* The palm meets the search field: the column to act on starts lower, she does not. */
+  .dashboard-home .cinematic-hero-overlay { padding-top: 58px; }
+  .home-city-guide-actions { gap: 0 20px; }
+}
+@container home-invitation (min-width: 60em) { .home-city-guide-art { margin-top: -68px; } }
+/* The strip above already ends the hero; a blank band and a second rule only cost scroll. */
+main .dashboard-home > .opening-argument[class] { margin-top: 0; border-top: 0; }

@@ -34,11 +34,11 @@ try {
   const checkFirstAction = async () => {
     const geometry = await page.evaluate(() => ({
       searchBottom: document.querySelector('.home-hero-search').getBoundingClientRect().bottom,
-      footingGap: Math.abs(document.querySelector('.home-city-guide-art').getBoundingClientRect().bottom-document.querySelector('.home-hero-search').getBoundingClientRect().top),
+      footingGap: Math.abs(document.querySelector('.home-city-guide-art').getBoundingClientRect().bottom-document.querySelector('.cinematic-hero').getBoundingClientRect().bottom),
       expanded: document.querySelectorAll('.home-depth[open]').length,
     }));
     assert.ok(geometry.searchBottom <= 560, 'search left the first reading band');
-    assert.ok(geometry.footingGap <= 2, 'presenter detached from city search');
+    assert.ok(geometry.footingGap <= 2, 'presenter does not stand on the hero edge');
     assert.equal(geometry.expanded, 0, 'reference sections overwhelm the initial view');
   };
   await page.evaluate(()=>document.fonts.ready);
@@ -48,8 +48,8 @@ try {
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   await checkFirstAction();
   await enlarge.evaluate(el => el.remove());
-  const regress = await page.addStyleTag({content: '.dashboard-home .home-city-guide .home-hero-search {grid-row: 5 !important}'});
-  await assert.rejects(checkFirstAction, /presenter detached|search left/, 'old search order escaped detection');
+  const regress = await page.addStyleTag({content: '.dashboard-home .home-city-guide .home-hero-search {grid-area: 9 / 1 !important}'});
+  await assert.rejects(checkFirstAction, /presenter does not|search left/, 'old search order escaped detection');
   await regress.evaluate(el => el.remove());
   for (const locale of ['en', 'th', 'zh']) {
     for (const width of [390, 730, 1024, 1280, 1440, 1980]) {

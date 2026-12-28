@@ -230,7 +230,7 @@ Law: workspace `CLAUDE.md` §11.12.1. Every page opens with one presenter band
 (`PageMascot.tsx`): the page's commissioned Nong Plub pose from
 `public/nong-plub/guide/` (built by `scripts/build-guide-figures.py`) stands on a
 hairline beside one handwritten note and one link, 104 px on phones and 128 px on
-desktop. Never shrink her to an avatar and never enlarge her into a sticker; the
+desktop. Never shrink her to an avatar and never enlarge her into a sticker (the home hero is the owner's exception, 29 Dec 2026: there she is 176 px on phones and 260-280 px on desktop, on the hero's own bottom edge, palm towards the search, never standing on a control); the
 photo context is a symbol-only camera toggle, not a text row. Ranking rows state
 a peak and trough (▲▼) instead of seven pillar bars; the full bars live on the
 city dossier. Compact lists are ruled rows, not padded cards (`.atlas-row`,
