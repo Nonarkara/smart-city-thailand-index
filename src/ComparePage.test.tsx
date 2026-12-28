@@ -44,3 +44,26 @@ it("rejects unknown IDs and preserves an intentionally empty compare basket", ()
   expect(container.querySelectorAll(".compare-column")).toHaveLength(0);
   expect(window.location.search).toBe("?basket=1&lang=en");
 });
+
+it("shows urban form and a 3D city link for placed cities, including unassessed ones, and omits them for unplaced cities", () => {
+  window.history.replaceState(null, "", "/compare/?city=phuket&city=reg-amnat-charoen&city=tai-yong");
+  const onNavigate = vi.fn();
+  const { container } = render(<ComparePage locale="en" onNavigate={onNavigate} />);
+  const columns = [...container.querySelectorAll<HTMLElement>(".compare-column")];
+  expect(columns).toHaveLength(3);
+
+  // Phuket (assessed + placed)
+  expect(columns[0].querySelector(".compare-col-form")).not.toBeNull();
+  fireEvent.click(within(columns[0]).getByRole("button", { name: /3D city/ }));
+  expect(onNavigate).toHaveBeenLastCalledWith("/city/phuket?section=form");
+
+  // Amnat Charoen Municipality (unassessed + placed): physical form shown, no SCITI score/tier/radar
+  expect(columns[1].querySelector(".compare-col-form")).not.toBeNull();
+  expect(columns[1].querySelector(".compare-radar, .compare-tier-badge, .compare-col-score-num")).toBeNull();
+  fireEvent.click(within(columns[1]).getByRole("button", { name: /3D city/ }));
+  expect(onNavigate).toHaveBeenLastCalledWith("/city/reg-amnat-charoen?section=form");
+
+  // Tai Yong (unplaced): no urban form block or 3D city link
+  expect(columns[2].querySelector(".compare-col-form")).toBeNull();
+  expect(within(columns[2]).queryByRole("button", { name: /3D city/ })).toBeNull();
+});

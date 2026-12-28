@@ -15171,3 +15171,127 @@ select {
 .page-shell .nav-toggle { padding-inline: 6px; }
 .nav-links.nav-links-open .nav-link.active * { color: inherit; opacity: 1; }
 .nav-links.nav-links-open .chat-nav-btn { height: auto; }
+
+/* ─── Overview ↔ 3D urban form lens doors & Compare urban form ─── */
+.city-form-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: .5rem 1rem;
+  margin-bottom: .75rem;
+}
+.city-form-preview-head .at-a-glance-title { margin-bottom: 0; }
+.city-form-preview-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 600 var(--text-body)/1.4 var(--font);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--depa-amber);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.city-form-preview-open:hover { text-decoration-color: currentColor; }
+.city-form-preview-open:focus-visible,
+.city-form-preview-door:focus-visible,
+.city-form-preview-more a:focus-visible,
+.compare-col-3d:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.city-form-preview-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 2px solid var(--ink);
+}
+.city-form-preview-door {
+  display: grid;
+  gap: .15rem;
+  min-height: 44px;
+  padding: .6rem .75rem .6rem 0;
+  border-bottom: 1px solid var(--5);
+  text-decoration: none;
+  color: inherit;
+}
+.city-form-preview-val {
+  font: 700 var(--text-display)/1.1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+html[lang="th"] .city-form-preview-val { line-height: 1.35; }
+.city-form-preview-label {
+  font: 400 var(--text-body)/1.4 var(--font);
+  color: var(--2);
+}
+.city-form-preview-lens {
+  font: 600 var(--text-micro)/1.4 var(--font);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--depa-amber);
+  text-underline-offset: 3px;
+}
+.city-form-preview-door:hover .city-form-preview-lens { text-decoration-color: currentColor; }
+.city-form-preview-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin-top: .5rem;
+}
+.city-form-preview-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 600 var(--text-body)/1.4 var(--font);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--4);
+  text-underline-offset: 3px;
+}
+.city-form-preview-more a:hover { text-decoration-color: currentColor; }
+.city-form-preview-note {
+  margin: .4rem 0 0;
+  font: 400 var(--text-micro)/1.5 var(--font);
+  color: var(--3);
+}
+@media (min-width: 640px) {
+  .city-form-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+}
+@media (min-width: 900px) {
+  .city-form-preview-more a { min-height: 32px; }
+}
+@media (min-width: 1024px) {
+  .city-form-preview-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media print {
+  .city-form-preview { display: none; }
+}
+
+.compare-col-form {
+  margin-top: .85rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--5);
+}
+.compare-col-form .compare-col-investment-list li { gap: .5rem; }
+.compare-col-form .compare-col-investment-list li .value { white-space: nowrap; }
+.compare-col-actions {
+  display: flex;
+  gap: .5rem;
+  margin-top: .25rem;
+  width: 100%;
+}
+.compare-col-actions .compare-col-open {
+  flex: 1 1 auto;
+  margin-top: 0;
+}
+.compare-col-3d {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: .6rem .75rem;
+  border: 1px solid var(--4);
+  background: var(--bg);
+  color: var(--ink);
+  font: 600 var(--text-body)/1.3 var(--font);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.compare-col-3d:hover { border-color: var(--ink); }

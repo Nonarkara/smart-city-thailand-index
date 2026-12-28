@@ -35,6 +35,10 @@ import { REGION_LABELS, REGIONS_ORDERED, type Region } from "./regions";
 
 import InvestorWaterBrief from "./InvestorWaterBrief";
 import { isWaterPair, MAX_SHORTLIST_CITIES, readShortlist, shortlistParams, shortlistPath, WATER_TOPIC } from "./investorShortlist";
+import { getFormRecord, type MeasureId } from "./cityForm/data";
+import { figure, measureName } from "./cityForm/copy";
+
+const FORM_COMPARE_KEYS: readonly MeasureId[] = ["built", "height", "green", "reach", "top10"];
 
 interface Props {
   locale: Locale;
@@ -391,6 +395,7 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
         >
           {selectedCities.map(city => {
             const assessed = city.assessmentStatus !== "unassessed";
+            const form = getFormRecord(city.id);
             const photo = getCityLeadPhoto(city);
             const topHighlights = city.highlights.slice(0, 3);
             return (
@@ -489,6 +494,26 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
                   </ul>
                 </div>
 
+                {form && (
+                  <div className="compare-col-form">
+                    <p className="compare-col-investment-label">
+                      {translate(locale, {
+                        en: "Urban form · 2 × 2 km",
+                        th: "รูปทรงเมือง · 2 × 2 กม.",
+                        zh: "城市形态 · 2 × 2 公里",
+                      })}
+                    </p>
+                    <ul className="compare-col-investment-list">
+                      {FORM_COMPARE_KEYS.map(key => (
+                        <li key={key}>
+                          <span className="label">{measureName(key, locale)}</span>
+                          <span className="value">{figure(key, form[key], locale)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
                 {topHighlights.length > 0 && (
                   <div className="compare-col-highlights">
                     <p className="compare-col-highlights-label">
@@ -506,18 +531,33 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
                   </div>
                 )}
 
-                <button
-                  type="button"
-                  className="compare-col-open"
-                  onClick={() => onNavigate(`/city/${city.id}`)}
-                >
-                  {translate(locale, {
-                    en: "Open profile",
-                    th: "เปิดโปรไฟล์",
-                    zh: "查看档案",
-                  })}
-                  {" \u2192"}
-                </button>
+                <div className="compare-col-actions">
+                  <button
+                    type="button"
+                    className="compare-col-open"
+                    onClick={() => onNavigate(`/city/${city.id}`)}
+                  >
+                    {translate(locale, {
+                      en: "Open profile",
+                      th: "เปิดโปรไฟล์",
+                      zh: "查看档案",
+                    })}
+                    {" \u2192"}
+                  </button>
+                  {form && (
+                    <button
+                      type="button"
+                      className="compare-col-3d"
+                      onClick={() => onNavigate(`/city/${city.id}?section=form`)}
+                    >
+                      {translate(locale, {
+                        en: "3D city \u2192",
+                        th: "เมือง 3 มิติ \u2192",
+                        zh: "3D 城市 \u2192",
+                      })}
+                    </button>
+                  )}
+                </div>
               </article>
             );
           })}

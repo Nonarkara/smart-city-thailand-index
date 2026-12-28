@@ -4,6 +4,7 @@ import { LENSES, alike, readBuildings, formIndex, getFormRecord, inLocale, loadC
 import { LENS_NAME, LENS_READING, SOURCE_LINE, allMeasures, figure, finding, headline, heightWords, measureName, others, standing, tags, type Tag } from "./cityForm/copy";
 import { getCityById } from "./cityData";
 import { getCityName, translate } from "./cityPresentation";
+import { toAppPath } from "./routing";
 import type { Locale } from "./types";
 import "./cityForm/cityForm.css";
 
@@ -147,6 +148,26 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
 
   useEffect(() => { model.current?.play(moving); }, [moving, state]);
 
+  useEffect(() => {
+    const applyLens = (next: Lens) => {
+      if (next === lensNow.current) return;
+      setPicked(null); setNear(null); if (model.current) model.current.picked = -1;
+      setPhoto("idle"); setLens(next); setAsks(n => n + 1);
+    };
+    const onPop = () => applyLens(readLens());
+    const onLensEvent = (event: Event) => {
+      const detail = (event as CustomEvent<string>).detail;
+      const found = LENSES.find(l => l === detail);
+      if (found) applyLens(found);
+    };
+    window.addEventListener("popstate", onPop);
+    window.addEventListener("sciti:form-lens", onLensEvent);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener("sciti:form-lens", onLensEvent);
+    };
+  }, []);
+
   const choose = (next: Lens) => {
     setPicked(null); setNear(null); if (model.current) model.current.picked = -1;
     setPhoto("idle"); setLens(next); setAsks(n => n + 1);
@@ -156,7 +177,15 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
   };
 
   const at = (tag: Tag) => near !== null && near.x === tag.x && near.y === tag.y;
-  const visit = (tag: Tag | null) => { const to = tag && !at(tag) ? tag : null; setNear(to); model.current?.goTo(to); };
+  const visit = (tag: Tag | null) => {
+    const to = tag && !at(tag) ? tag : null;
+    if (to && (!picked || picked.tag !== to)) {
+      setPicked(null);
+      if (model.current) model.current.picked = -1;
+    }
+    setNear(to);
+    model.current?.goTo(to);
+  };
   const zoom = (by: number) => { if (model.current?.zoom(by)) setNear(null); };
   // Sideways turns the model; up and down stays with the page on a phone.
   const drag = useRef<{ id: number; x: number; y: number; x0: number; y0: number; far: number; turning: boolean } | null>(null);
@@ -183,6 +212,7 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
     const index = now.buildingAt(px, py, reach), one = have.buildings[index];
     now.picked = one ? index : -1;
     if (!one) { setPicked(null); now.wake(); return; }
+    setNear(null);
     const ring = one.rings[0], x = ring.reduce((s, p) => s + p[0], 0) / ring.length, y = ring.reduce((s, p) => s + p[1], 0) / ring.length;
     setPicked({ index, tag: { x, y, z: one.h, title: have.file.names[index] ?? t("This building", "อาคารนี้", "这栋建筑"), value: one.h ? heightWords(one, locale) : t("an outline with no recorded height", "มีเพียงขอบอาคาร ยังไม่มีบันทึกความสูง", "只有轮廓，没有高度记录") } });
   };
@@ -205,6 +235,9 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
   /** The building you tapped is the dot; the named places keep their numbers. */
   const pin = (i: number) => (picked ? (i ? i : "•") : i + 1);
   const kin = alike(cityId).flatMap(id => { const city = getCityById(id), form = getFormRecord(id); return city && form ? [{ id, name: getCityName(city, locale), form }] : []; });
+  const compareKinPath = kin.length > 0
+    ? `/compare?${[cityId, ...kin.map(k => k.id)].map(id => `city=${encodeURIComponent(id)}`).join("&")}`
+    : null;
   const main = headline(lens), place3 = main ? placeOf(cityId, main) : null, order = main ? standing(cityId, main, locale) : null;
   const count = file ? file.counts.landmarks + file.counts.nodes + file.counts.districts : 0;
   return (
@@ -234,6 +267,17 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
             {lens !== "figure" && <button type="button" onClick={() => setMoving(v => !v)} aria-label={moving ? t("Pause the movement", "หยุดการเคลื่อนไหว", "暂停") : t("Start the movement", "เริ่มการเคลื่อนไหว", "播放")}>{moving ? "❙❙" : "▶\uFE0E"}</button>}
             <button type="button" onClick={() => zoom(1.22)} aria-label={t("Zoom out", "ซูมออก", "缩小")}>−</button>
             <button type="button" onClick={() => zoom(0.82)} aria-label={t("Zoom in", "ซูมเข้า", "放大")}>+</button>
+            {near && (
+              <button
+                type="button"
+                className="city-form-reset"
+                onClick={() => visit(null)}
+                aria-label={t("Back to whole square", "กลับสู่มุมมองทั้งพื้นที่", "返回全貌")}
+                title={t("Back to whole square", "กลับสู่มุมมองทั้งพื้นที่", "返回全貌")}
+              >
+                ↺
+              </button>
+            )}
           </div>}
         </div>
         {state === "ready" && <ol className="city-form-key" aria-label={t("Places on the model. Choose one to fly there, again to come back.", "สถานที่บนแบบจำลอง เลือกเพื่อเข้าไปดูใกล้ ๆ เลือกซ้ำเพื่อกลับ", "模型上的地点。选择即可飞近查看，再选一次返回。")}>
@@ -254,7 +298,18 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
           {others(lens).length > 0 && <dl>{others(lens).map(id => <div key={id}><dt>{measureName(id, locale)}</dt><dd>{figure(id, record[id], locale)}</dd></div>)}</dl>}
           {lens === "image" && file && <dl className="is-lynch">{([["paths", t("Paths", "เส้นทาง", "路径")], ["edges", t("Edges", "ขอบ", "边界")], ["districts", t("Districts", "ย่าน", "区域")], ["nodes", t("Nodes", "ชุมทาง", "节点")], ["landmarks", t("Landmarks", "ที่หมายตา", "地标")]] as const).map(([k, name]) => <div key={k} data-element={k}><dt>{name}</dt><dd>{k === "edges" ? (file.counts.edges ? "✓" : "—") : file.counts[k]}</dd></div>)}</dl>}
           <div className="city-form-kin">
-            <h4>{t("Most alike in shape", "เมืองที่รูปทรงใกล้เคียงที่สุด", "形态最相近的城市")}</h4>
+            <div className="city-form-kin-head">
+              <h4>{t("Most alike in shape", "เมืองที่รูปทรงใกล้เคียงที่สุด", "形态最相近的城市")}</h4>
+              {compareKinPath && (
+                <a
+                  className="city-form-kin-compare"
+                  href={toAppPath(compareKinPath)}
+                  onClick={e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); onNavigate(compareKinPath); }}
+                >
+                  {t(`Compare these ${kin.length + 1} →`, `เทียบทั้ง ${kin.length + 1} เมือง →`, `对比这 ${kin.length + 1} 座城市 →`)}
+                </a>
+              )}
+            </div>
             <ul>{kin.map(({ id, name, form }) => <li key={id}><a href={`/city/${id}?section=form&lens=${lens}`} onClick={e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); onNavigate(`/city/${id}?section=form&lens=${lens}`); }}>{name}</a>{main && <span>{figure(main, form[main], locale)}</span>}</li>)}</ul>
           </div>
           <p className="city-form-reading">{LENS_READING[lens][locale]}</p>

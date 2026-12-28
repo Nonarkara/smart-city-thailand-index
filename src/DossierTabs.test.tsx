@@ -80,3 +80,31 @@ it("Back returns to the previous tab instead of leaving the city", async () => {
   await waitFor(() => expect(screen.getByRole("tab", { name: "Execution" })).toHaveAttribute("aria-selected", "true"));
   expect(window.location.search).toBe("?section=execution");
 });
+
+it("opens the 3D city tab directly on the requested lens and emits sciti:form-lens", () => {
+  window.history.replaceState(null, "", "/city/phuket");
+  const seen: string[] = [];
+  const onLens = (event: Event) => seen.push((event as CustomEvent<string>).detail);
+  window.addEventListener("sciti:form-lens", onLens);
+  try {
+    const labels = ["Overview", "3D city", "Analysis", "Execution", "Evidence", "Next Steps"];
+    render(
+      <DossierTabs locale="en" labels={labels}>
+        {[
+          <a key="door" href="?section=form&lens=walk" data-dossier-tab="form" data-form-lens="walk">On foot →</a>,
+          <p key="form">3D content</p>,
+          <p key="a">Analysis</p>,
+          <p key="e">Execution</p>,
+          <p key="v">Evidence</p>,
+          <p key="n">Next Steps</p>,
+        ]}
+      </DossierTabs>,
+    );
+    fireEvent.click(screen.getByRole("link", { name: "On foot →" }));
+    expect(screen.getByRole("tab", { name: "3D city" })).toHaveAttribute("aria-selected", "true");
+    expect(window.location.search).toBe("?section=form&lens=walk");
+    expect(seen).toEqual(["walk"]);
+  } finally {
+    window.removeEventListener("sciti:form-lens", onLens);
+  }
+});

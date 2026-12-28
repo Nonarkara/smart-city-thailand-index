@@ -37,6 +37,7 @@
 /* The far side of the board is small and high up, so the top right is always sky. */
 .city-form-tools { position: absolute; right: 0; top: 0; display: flex; }
 .city-form-tools button { width: 44px; height: 44px; font: 600 var(--text-body)/1 var(--font); color: #111314; background: #fff; }
+.city-form-tools button.city-form-reset { background: var(--depa-amber); color: #111314; }
 .city-form-tools output { padding: 0 .6rem; font: 700 var(--text-body)/44px var(--mono); font-variant-numeric: tabular-nums; color: #111314; background: var(--depa-amber); }
 
 .city-form-says { padding-top: .75rem; }
@@ -52,7 +53,11 @@
 .city-form-says dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; border-top: 1px solid var(--5); }
 .city-form-says dt { font: 400 var(--text-body)/1.45 var(--font); color: var(--2); }
 .city-form-says dd { margin: 0; white-space: nowrap; font: 600 var(--text-body)/1.45 var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
-.city-form-kin h4 { margin: 1rem 0 0; letter-spacing: 0; text-transform: none; color: inherit; font: 600 var(--text-body)/1.45 var(--font); }
+.city-form-kin-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 .75rem; margin-top: 1rem; }
+.city-form-kin h4 { margin: 0; letter-spacing: 0; text-transform: none; color: inherit; font: 600 var(--text-body)/1.45 var(--font); }
+.city-form-kin-compare { display: inline-flex; align-items: center; min-height: 44px; font: 600 var(--text-body)/1.45 var(--font); color: var(--ink); text-decoration: underline; text-decoration-color: var(--depa-amber); text-underline-offset: 3px; }
+.city-form-kin-compare:hover { text-decoration-color: currentColor; }
+.city-form-kin-compare:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 .city-form-kin ul { list-style: none; margin: .25rem 0 0; padding: 0; }
 .city-form-kin li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid var(--5); }
 .city-form-kin a { flex: 1; display: flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--4); text-underline-offset: 3px; }
@@ -74,6 +79,7 @@ html[lang="th"] .city-form-finding strong { line-height: 1.35; }
 
 @media (min-width: 900px) {
   .city-form-kin a { min-height: 32px; }
+  .city-form-kin-compare { min-height: 32px; }
   .city-form-head { grid-template-columns: auto 1fr; align-items: center; gap: 1.5rem; margin-bottom: .75rem; }
   .city-form-lenses { justify-self: end; }
   .city-form-lenses button { min-height: 36px; }

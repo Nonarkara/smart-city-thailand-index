@@ -65,16 +65,29 @@ export default function DossierTabs({ labels, children, locale }: Props) {
     }
   }, []);
 
-  const selectTab = (index: number) => {
-    if (index === active) return;
-    setActive(index);
-    const root = listRef.current?.parentElement, list = listRef.current;
-    toStart.current = !!root && !!list && list.getBoundingClientRect().top > root.getBoundingClientRect().top + 1;
+  const selectTab = (index: number, nextLens?: string | null) => {
+    const isForm = sectionIds[index] === "form";
+    const sameTab = index === active;
+    if (sameTab && !(isForm && nextLens)) return;
+    if (!sameTab) {
+      setActive(index);
+      const root = listRef.current?.parentElement, list = listRef.current;
+      toStart.current = !!root && !!list && list.getBoundingClientRect().top > root.getBoundingClientRect().top + 1;
+    }
     const url = new URL(window.location.href);
     if (index === 0) url.searchParams.delete("section");
     else url.searchParams.set("section", sectionIds[index]);
-    if (sectionIds[index] !== "form") url.searchParams.delete("lens");
-    window.history.pushState(window.history.state, "", url);
+    if (isForm) {
+      if (nextLens) url.searchParams.set("lens", nextLens);
+    } else {
+      url.searchParams.delete("lens");
+    }
+    if (url.href !== window.location.href) {
+      window.history.pushState(window.history.state, "", url);
+    }
+    if (isForm && nextLens) {
+      window.dispatchEvent(new CustomEvent("sciti:form-lens", { detail: nextLens }));
+    }
   };
 
   // A link elsewhere in the dossier can open a tab: <a href="?section=form" data-dossier-tab="form">
@@ -84,7 +97,10 @@ export default function DossierTabs({ labels, children, locale }: Props) {
       const index = sectionIds.indexOf(link?.getAttribute("data-dossier-tab") ?? "");
       if (index < 0 || event.metaKey || event.ctrlKey) return;
       event.preventDefault();
-      selectTab(index);
+      const attrLens = link?.getAttribute("data-form-lens");
+      const href = link?.getAttribute("href");
+      const hrefLens = href ? new URL(href, window.location.href).searchParams.get("lens") : null;
+      selectTab(index, attrLens || hrefLens);
       listRef.current?.scrollIntoView?.({ block: "start" });
       document.getElementById(`dossier-tab-${index}`)?.focus({ preventScroll: true });
     };

@@ -212,9 +212,37 @@ try {
     await ready(page);
     await page.close();
   };
+  const orchestration = async () => {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" }), asked = [];
+    page.on("request", r => { if (/data\/form\/|arcgisonline|engine-/.test(r.url())) asked.push(r.url()); });
+    await page.goto(`${origin}/city/phuket`, { waitUntil: "networkidle" });
+    assert.ok(await page.locator(".city-form-preview-door").count() === 4, "overview should show four primary urban-form lens doors");
+    assert.deepEqual(asked, [], "overview urban-form preview fetched the 3D engine early");
+    // Open the 3D tab directly on the walk lens via the Overview door.
+    await page.locator('.city-form-preview-door[data-form-lens="walk"]').click();
+    await ready(page);
+    await page.waitForFunction(() => document.querySelector(".city-form-stage")?.getAttribute("data-lens") === "walk");
+    assert.match(page.url(), /section=form/);
+    assert.match(page.url(), /lens=walk/);
+    // Clicking a place in the key reveals the conditional reset button (after Pause/Play), and clicking reset clears it.
+    assert.match(await page.locator(".city-form-tools button").first().innerText(), /▶|❙❙/, "Pause/Play must stay first in .city-form-tools");
+    await page.locator(".city-form-key button").first().click();
+    await page.locator(".city-form-reset").waitFor({ state: "visible" });
+    assert.equal(await page.locator(".city-form-key button").first().getAttribute("aria-pressed"), "true");
+    await page.locator(".city-form-reset").click();
+    await page.waitForFunction(() => !document.querySelector(".city-form-reset"));
+    assert.equal(await page.locator(".city-form-key button").first().getAttribute("aria-pressed"), "false");
+    // Clicking Compare these 4 opens /compare with all four cities showing urban form.
+    await page.locator(".city-form-kin-compare").click();
+    await page.waitForURL(/\/compare\?/);
+    await page.locator(".compare-column").first().waitFor();
+    assert.equal(await page.locator(".compare-column").count(), 4, "compare link should load the city plus three kin");
+    assert.equal(await page.locator(".compare-col-form").count(), 4, "every compared kin column should show urban form");
+    await page.close();
+  };
   // Two at a time: every page here is drawn in software on a build machine.
   await Promise.all([thumb(), asks(), tower()]);
-  await Promise.all([lenses(390, 844, "th"), without()]);
+  await Promise.all([lenses(390, 844, "th"), without(), orchestration()]);
   await Promise.all([lenses(1440, 900, "en"), holds(), around()]);
   console.log("PASS city form: nothing fetched early, six lenses drawn and distinct at 390 and 1440, thumb scrolls, still means still, pause holds, a lost picture returns, land lies around the model, no-3D and unplaced fallbacks");
 } finally { await browser?.close(); await server?.close(); }
