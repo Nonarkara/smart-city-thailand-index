@@ -19,6 +19,8 @@ function json(body: Record<string, unknown>, status: number, extraHeaders?: Head
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "no-referrer",
+      "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
       "X-Request-Id": (body.requestId as string) || "static",
       ...Object.fromEntries(new Headers(extraHeaders)),
     },
@@ -159,6 +161,8 @@ export async function onRequest(context: PagesContext): Promise<Response> {
         "Content-Type": "application/json; charset=utf-8",
         "Cache-Control": READ_CACHE_CONTROL,
         "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
         "X-Request-Id": requestId,
       },
     });

@@ -10,7 +10,7 @@ const PAPER_FILES: Record<string, string> = {
 function error(message: string, status: number, extra: HeadersInit = {}) {
   return new Response(JSON.stringify({ success: false, error: message }), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...Object.fromEntries(new Headers(extra)) },
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'", ...Object.fromEntries(new Headers(extra)) },
   });
 }
 
@@ -42,7 +42,7 @@ export async function onRequest({ request, env }: Context): Promise<Response> {
     if (!asset.ok || !asset.headers.get("Content-Type")?.includes("application/json")) return error("Research snapshot not found", 404);
     return new Response(request.method === "HEAD" ? null : asset.body, {
       status: 200,
-      headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=31536000, immutable", "X-Content-Type-Options": "nosniff" },
+      headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=31536000, immutable", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'" },
     });
   } catch {
     return error("Research snapshot unavailable", 502);

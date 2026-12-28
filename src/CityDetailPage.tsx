@@ -36,6 +36,8 @@ import { DIMENSION_LABELS, PILLAR_COLORS, PILLAR_LABELS, PILLAR_WEIGHTS, TIER_LA
 import { computeDevelopability, getGlobalComparison, getMoneyballProfile, getTailoredSteps, getFinancingAdvice } from "./cityAnalytics";
 import { allCities } from "./cityData";
 import { getCityFacts } from "./cityFacts";
+import { getFormRecord, inLocale, type Lens } from "./cityForm/data";
+import { LENS_NAME, figure, measureName } from "./cityForm/copy";
 import DossierTabs from "./DossierTabs";
 import InvestmentFit from "./InvestmentFit";
 // Its own chunk: the figures come with it, the 3D engine only when the tab is on screen.
@@ -1004,7 +1006,7 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
               "minValue": 0,
               "description": "Research estimate, not a consumer rating or service certification."
             }
-          })
+          }).replace(/</g, "\\u003c")
         }}
       />
 
@@ -1365,6 +1367,72 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
                 </div>
               ))}
             </dl>
+          </section>
+        );
+      })()}
+
+      {(() => {
+        const form = getFormRecord(cityId);
+        if (!form) return null;
+        const anchor = inLocale(form.name, locale);
+        const primaryDoors: { lens: Lens; label: string; value: string }[] = [
+          { lens: "height", label: measureName("height", locale), value: figure("height", form.height, locale) },
+          { lens: "green", label: measureName("green", locale), value: figure("green", form.green, locale) },
+          { lens: "walk", label: measureName("reach", locale), value: figure("reach", form.reach, locale) },
+          { lens: "syntax", label: measureName("top10", locale), value: figure("top10", form.top10, locale) },
+        ];
+        const secondaryLenses: Lens[] = ["photo", "figure", "image"];
+        return (
+          <section className="section city-form-preview" aria-labelledby={`city-form-preview-${cityId}`}>
+            <div className="city-form-preview-head">
+              <div>
+                <p className="eyebrow">{translate(locale, { en: "Urban form · 2 × 2 km", th: "รูปทรงเมือง · 2 × 2 กม.", zh: "城市形态 · 2 × 2 公里" })}</p>
+                <h2 id={`city-form-preview-${cityId}`} className="at-a-glance-title">
+                  {translate(locale, {
+                    en: `Two kilometres around ${anchor}`,
+                    th: `สองกิโลเมตรรอบ${anchor}`,
+                    zh: `${anchor}周边两公里`,
+                  })}
+                </h2>
+              </div>
+              <a href="?section=form" data-dossier-tab="form" className="city-form-preview-open">
+                {translate(locale, { en: "Open 3D model →", th: "เปิดแบบจำลอง 3 มิติ →", zh: "打开三维模型 →" })}
+              </a>
+            </div>
+            <div className="city-form-preview-grid">
+              {primaryDoors.map(item => (
+                <a
+                  key={item.lens}
+                  href={`?section=form&lens=${item.lens}`}
+                  data-dossier-tab="form"
+                  data-form-lens={item.lens}
+                  className="city-form-preview-door"
+                >
+                  <span className="city-form-preview-val">{item.value}</span>
+                  <span className="city-form-preview-label">{item.label}</span>
+                  <span className="city-form-preview-lens">{LENS_NAME[item.lens][locale]} →</span>
+                </a>
+              ))}
+            </div>
+            <div className="city-form-preview-more">
+              {secondaryLenses.map(l => (
+                <a
+                  key={l}
+                  href={`?section=form&lens=${l}`}
+                  data-dossier-tab="form"
+                  data-form-lens={l}
+                >
+                  {LENS_NAME[l][locale]} →
+                </a>
+              ))}
+            </div>
+            <p className="city-form-preview-note">
+              {translate(locale, {
+                en: "Measured with Cityhub · 6 km aerial surroundings · not part of the SCITI score.",
+                th: "วัดด้วย Cityhub · ภาพถ่ายอากาศรอบพื้นที่ 6 กม. · ไม่นำไปคิดคะแนน SCITI",
+                zh: "由 Cityhub 测量 · 周边 6 公里航拍底图 · 不计入 SCITI 评分。",
+              })}
+            </p>
           </section>
         );
       })()}
