@@ -15177,7 +15177,7 @@ html[lang="th"] .compare-col-3d {
 
 /* Home hero, on one grid. The left column is what a visitor does: title, search, places to go.
    Nong Plub is the second mass: large, on the hero's own bottom edge, her palm towards that column,
-   her note beside her hand. She never stands on a control. Widths are in em of the guide, so
+   her note beside her hand. She never stands on a control. Widths are in rem, so
    enlarged text falls back to the roomier phone order by itself. */
 .dashboard-home .cinematic-hero-overlay { padding-bottom: 0; }
 .dashboard-home .home-city-guide { container: home-invitation / inline-size; max-width: none; margin: 0; }
@@ -15197,25 +15197,25 @@ html[lang="th"] .compare-col-3d {
 .home-photo-controls { grid-area: photo; align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding-bottom: 8px; }
 .home-next-photo { min-height: 44px; padding: 0; color: #fff; font: 500 var(--text-micro)/1.4 var(--font); cursor: pointer; }
 .dashboard-home .home-photo-controls .hero-slide-label { position: static; padding: 0; color: rgba(255,255,255,.8); background: none; }
-@container home-invitation (min-width: 40em) {
+@container home-invitation (min-width: 35rem) {
   .home-city-guide-presenter {
     grid-template-columns: minmax(0, 1fr) 260px; column-gap: 24px;
     grid-template-areas: "title art" "search art" "actions art" "note art" "photo art";
   }
   .home-city-guide-art { margin-top: -28px; } /* her crown reaches the eyebrow's line */
 }
-@container home-invitation (min-width: 60em) {
+@container home-invitation (min-width: 61rem) {
   .home-city-guide-presenter {
     grid-template-columns: minmax(0, 520px) minmax(0, 1fr) 280px; column-gap: 24px;
     grid-template-areas: "title note art" "search note art" "actions note art" ". note art" "photo note art";
   }
   .home-city-guide-reading { justify-self: end; max-width: 21ch; padding-top: 0; }
 }
-@media (min-width: 1040px) {
+@media (min-width: 1040px) { /* = 61rem of guide, so both switch together */
   /* The palm meets the search field: the column to act on starts lower, she does not. */
   .dashboard-home .cinematic-hero-overlay { padding-top: 58px; }
   .home-city-guide-actions { gap: 0 20px; }
 }
-@container home-invitation (min-width: 60em) { .home-city-guide-art { margin-top: -68px; } }
+@container home-invitation (min-width: 61rem) { .home-city-guide-art { margin-top: -68px; } }
 /* The strip above already ends the hero; a blank band and a second rule only cost scroll. */
 main .dashboard-home > .opening-argument[class] { margin-top: 0; border-top: 0; }
