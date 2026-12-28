@@ -11,7 +11,7 @@
  *              data-go-th-open-data-tabular      % of those offered as a downloadable CSV
  *
  * Two publishers, each with its own catalogue:
- *   สำนักงานปลัดกระทรัฐ กระทรวงพลังงาน — via gdcatalog.energy.go.th
+ *   สำนักงานปลัดกระทรวงพลังงาน — via gdcatalog.energy.go.th
  *   สำนักงานพัฒนารัฐบาลดิจิทัล (องค์การมหาชน) — via data.go.th
  *
  * The data is COMMITTED, not fetched at build time — the site must never
@@ -38,7 +38,7 @@ export const ENERGY_GOVERNANCE_BASELINE: BaselineIndicator[] = [
     },
     "dimension": "energy",
     "unit": "kWh per person per year",
-    "publisher": "สำนักงานปลัดกระทรัฐ กระทรวงพลังงาน / Office of the Permanent Secretary, Ministry of Energy",
+    "publisher": "สำนักงานปลัดกระทรวงพลังงาน / Office of the Permanent Secretary, Ministry of Energy",
     "dataset": "7fc9e90f-0433-4612-81ab-7f1d689f9271",
     "table": "ปริมาณการใช้ไฟฟ้ารายจังหวัดสาขา-66",
     "catalogUrl": "https://gdcatalog.energy.go.th/dataset/7fc9e90f-0433-4612-81ab-7f1d689f9271",
@@ -136,7 +136,7 @@ export const ENERGY_GOVERNANCE_BASELINE: BaselineIndicator[] = [
     },
     "dimension": "energy",
     "unit": "%",
-    "publisher": "สำนักงานปลัดกระทรัฐ กระทรวงพลังงาน / Office of the Permanent Secretary, Ministry of Energy",
+    "publisher": "สำนักงานปลัดกระทรวงพลังงาน / Office of the Permanent Secretary, Ministry of Energy",
     "dataset": "7fc9e90f-0433-4612-81ab-7f1d689f9271",
     "table": "ปริมาณการใช้ไฟฟ้ารายจังหวัดสาขา-66",
     "catalogUrl": "https://gdcatalog.energy.go.th/dataset/7fc9e90f-0433-4612-81ab-7f1d689f9271",

@@ -266,7 +266,7 @@ export function buildFacets(cities: SmartCity[]): FacetDef[] {
       unit: "µg/m³",
       source: {
         en: "Pollution Control Department — annual mean of the province's monitoring stations",
-        th: "กรมควบคุมมลพิษษ — ค่าเฉลี่ยของสถานีตรวจวัดในจังหวัดต่อปี",
+        th: "กรมควบคุมมลพิษ — ค่าเฉลี่ยของสถานีตรวจวัดในจังหวัดต่อปี",
         zh: "泰国污染控制厅 — 省内监测站年均值",
       },
       vintage: String(provinceMeta("pcd-pm25-annual")?.year ?? ""),
@@ -280,7 +280,7 @@ export function buildFacets(cities: SmartCity[]): FacetDef[] {
       unit: "%",
       source: {
         en: "Royal Forest Department — forest area as a share of province area",
-        th: "กรมป่าไม้และสัตว์ป่า — สัดส่วนพื้นที่ป่าต่อพื้นที่จังหวัด",
+        th: "กรมป่าไม้ — สัดส่วนพื้นที่ป่าต่อพื้นที่จังหวัด",
         zh: "泰国皇家林业厅 — 森林面积占省域比例",
       },
       vintage: String(provinceMeta("rfd-forest-coverage")?.year ?? ""),

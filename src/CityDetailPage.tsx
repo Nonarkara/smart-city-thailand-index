@@ -15,13 +15,12 @@ import { getNongPlubRecord } from "./nongPlubData";
 import { computeNeedsLadder } from "./needsLadderEngine";
 import { getCityById } from "./cityData";
 import { getDepaOfficial } from "./depaOfficialData";
-import { getPopulationDensityPerKm2, getResolvedLandAreaKm2, getResolvedPopulationThousand } from "./adminBaselines";
+import { getLaborForceScope, getPopulationDensityPerKm2, getResolvedLandAreaKm2, getResolvedPopulationThousand } from "./adminBaselines";
 import { getCityContext } from "./cityContext";
 import { INSTRUMENT_NAME_ZH, getCityExternalResearchLinks, getCityFactsCsv, getCitySummariesCsv } from "./cityCdp";
 import { downloadCsv } from "./csvDownload";
 import { useCityDetail } from "./cityApi";
-import { getCityPhotoSet, hasExplicitCityPhotoAsset } from "./cityMedia";
-import { getCityHeritage } from "./cityHeritage";
+import { getCityLeadPhoto } from "./cityHeritage";
 import { getLocalizedList, getLocalizedText, resolveCityResearch } from "./cityResearch";
 import {
   getCityName,
@@ -481,23 +480,11 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
     const leadStepLabel = leadStep ? compactStepLabel(leadStep.label[locale]) : city.deliveryProfile.recommendedLeadStep;
     const confidence = city.dataConfidence ?? "medium";
     const confidenceLabel = DATA_CONFIDENCE_LABELS[confidence][locale];
-    const operatingSummary = city.reality === "operational"
-      ? translate(locale, {
-          en: `${readySteps.length} of 5 delivery steps already read as ready. This city behaves more like an operating system than a logo-only program.`,
-          th: `${readySteps.length} จาก 5 ขั้นการส่งมอบอยู่ในสถานะพร้อมแล้ว เมืองนี้จึงเริ่มทำงานเหมือนระบบปฏิบัติการของเมืองจริง มากกว่าจะเป็นโครงการที่มีแค่โลโก้.`,
-          zh: `五个交付步骤中已有 ${readySteps.length} 个达到就绪状态。这座城市更像一个正在运行的系统，而不只是挂着标识的计划。`,
-        })
-      : city.reality === "partial"
-        ? translate(locale, {
-            en: `${readySteps.length} of 5 delivery steps are already live, but ${buildingSteps.length + gapSteps.length} still need to harden before the city becomes durable.`,
-            th: `${readySteps.length} จาก 5 ขั้นเริ่มเดินแล้ว แต่ยังมีอีก ${buildingSteps.length + gapSteps.length} ขั้นที่ต้องทำให้แข็งแรงกว่านี้ก่อนจะกลายเป็นเมืองที่ยืนระยะได้จริง.`,
-            zh: `五个交付步骤中已有 ${readySteps.length} 个开始落地，但仍有 ${buildingSteps.length + gapSteps.length} 个步骤需要继续夯实，城市能力才会真正稳固。`,
-          })
-        : translate(locale, {
-            en: `This city still leans on plans, pilots, or assets. Only ${readySteps.length} of 5 delivery steps read as truly ready today.`,
-            th: `เมืองนี้ยังพึ่งพาแผน นำร่อง หรือทรัพย์สินที่ตั้งไว้ล่วงหน้าอยู่ โดยวันนี้มีเพียง ${readySteps.length} จาก 5 ขั้นที่อ่านได้ว่าพร้อมจริง.`,
-            zh: `这座城市目前仍更多依赖规划、试点或预置资产。今天真正达到就绪状态的交付步骤只有五个中的 ${readySteps.length} 个。`,
-          });
+    const operatingSummary = translate(locale, {
+      en: `${readySteps.length} of 5 delivery steps are assessed as ready, ${buildingSteps.length} as in progress and ${gapSteps.length} as missing.`,
+      th: `จาก 5 ขั้นการส่งมอบ ประเมินว่าพร้อมแล้ว ${readySteps.length} กำลังดำเนินการ ${buildingSteps.length} และยังไม่มี ${gapSteps.length}`,
+      zh: `五个交付步骤中，评估为就绪 ${readySteps.length} 个，推进中 ${buildingSteps.length} 个，缺失 ${gapSteps.length} 个。`,
+    });
     const gapSummary = nextCriticalSteps.length > 0
       ? translate(locale, {
           en: `The current reality gap sits in ${nextCriticalSteps.join(" · ")}. Until those steps harden, smart-city branding will outrun operating capacity.`,
@@ -612,13 +599,7 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
   const cityTagline = getCityTagline(city, locale);
   const tierSymbol = city.tier === "alpha" ? "α" : city.tier === "beta" ? "β" : "γ";
   const overallGrade = statGrade(city.compositeScore);
-  const photoSet = getCityPhotoSet(city);
-  // Replace documented stand-ins, not the authored city photography.
-  const standIn = ["phra-ram-4", "bang-saray", "phitsanulok-nu", "phitsanulok-ppao", "ubon-muni", "wangchan-valley", "mae-moh", "nikhom-phatthana", "phlapphla", "thep-paraj", "tai-yong", "khao-khun-song", "phuket-tinicon"].includes(city.id);
-  const culturalHero = standIn || !hasExplicitCityPhotoAsset(city.id)
-    ? getCityHeritage(city).find(record => record.verifiedAt && record.scope !== "regional")
-    : undefined;
-  const cityPhoto = culturalHero ? { src: culturalHero.image, objectPosition: "center center" } : photoSet.hero;
+  const { culturalHero, ...cityPhoto } = getCityLeadPhoto(city);
   /* She stands in this city's photograph in the clothes this city's record
    * gives her, so the guide in the picture and the guide in the dossier
    * below it are the same person. */
@@ -682,6 +663,13 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
   const resolvedDensity = getPopulationDensityPerKm2(city, cityContext?.landArea);
   const hasPopulationBaseline = resolvedPopulation.value !== undefined && resolvedPopulation.value > 0;
   const landArea = resolvedLandArea.value;
+  const areaIsProvince = resolvedLandArea.baseline?.scope === "province" && resolvedDensity.value === undefined;
+  const provinceAreaNote = translate(locale, {
+    en: "Whole province. This city’s own area is not on file.",
+    th: "พื้นที่ทั้งจังหวัด ยังไม่มีข้อมูลพื้นที่ของเมืองนี้เอง",
+    zh: "为全府面积，尚无本市自身面积数据。",
+  });
+  const laborScope = getLaborForceScope(city);
   // The Rama IV population and area seeds have unresolved boundaries.
   const hasConflictingScale = city.id === "phra-ram-4";
   const density = hasConflictingScale ? null : resolvedDensity.value ?? null;
@@ -731,11 +719,11 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
   });
   const basicDataFields = [
     { label: translate(locale, { en: "Population", th: "ประชากร", zh: "人口" }), available: hasPopulationBaseline },
-    { label: translate(locale, { en: "Land area", th: "พื้นที่", zh: "土地面积" }), available: Boolean(landArea) },
+    { label: translate(locale, { en: "Land area", th: "พื้นที่", zh: "土地面积" }), available: Boolean(landArea) && !areaIsProvince },
     { label: translate(locale, { en: "Avg. income", th: "รายได้เฉลี่ย", zh: "平均收入" }), available: city.metrics.avgMonthlyIncome != null },
     { label: translate(locale, { en: "GPP per capita", th: "GPP ต่อหัว", zh: "人均GPP" }), available: city.metrics.gppPerCapita != null },
     { label: translate(locale, { en: "Growth rate", th: "อัตราเติบโต", zh: "增长率" }), available: city.metrics.gppGrowthRate != null },
-    { label: translate(locale, { en: "Labor force", th: "กำลังแรงงาน", zh: "劳动力" }), available: city.metrics.laborForce != null },
+    { label: translate(locale, { en: "Labor force", th: "กำลังแรงงาน", zh: "劳动力" }), available: laborScope === "city" },
     { label: translate(locale, { en: "Industry mix", th: "โครงสร้างอุตสาหกรรม", zh: "产业结构" }), available: Boolean(city.metrics.industryComposition) },
     { label: translate(locale, { en: "PM2.5", th: "PM2.5", zh: "PM2.5" }), available: city.metrics.pm25Annual != null },
     { label: translate(locale, { en: "Hospital beds", th: "เตียงโรงพยาบาล", zh: "医院床位" }), available: city.metrics.hospitalBedsPer10k != null },
@@ -798,7 +786,7 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
           th: `${formatAreaKm2(landArea)} · ${formatDensity(density)}`,
           zh: `${formatAreaKm2(landArea)} · ${formatDensity(density)}`,
         })
-      : formatAreaKm2(landArea)
+      : areaIsProvince ? provinceAreaNote : formatAreaKm2(landArea)
     : missingAreaShortNote);
   const dataCoverageValue = `${availableBasicFields.length}/${basicDataFields.length}`;
   const factbookGroups: FactGroup[] = [
@@ -855,12 +843,12 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
           label: translate(locale, { en: "Land area", th: "พื้นที่", zh: "土地面积" }),
           value: landArea ? formatAreaKm2(landArea) : pendingValue,
           // The next row states the density; repeating it here cost a line.
-          note: unverifiedScale ?? (landArea ? (density ? undefined : densityMethodNote) : missingAreaLongNote),
+          note: unverifiedScale ?? (areaIsProvince ? provinceAreaNote : landArea ? (density ? undefined : densityMethodNote) : missingAreaLongNote),
         },
         {
           label: translate(locale, { en: "Population density", th: "ความหนาแน่นประชากร", zh: "人口密度" }),
           value: density ? formatDensity(density) : pendingValue,
-          note: unverifiedScale ?? (density ? densityMethodNote : missingAreaLongNote),
+          note: unverifiedScale ?? (areaIsProvince ? provinceAreaNote : density ? densityMethodNote : missingAreaLongNote),
         },
         {
           label: translate(locale, { en: "Region", th: "ภูมิภาค", zh: "区域" }),
@@ -900,9 +888,11 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
               value: formatPercent(city.metrics.gppGrowthRate),
             }
           : null,
-        city.metrics.laborForce
+        city.metrics.laborForce && laborScope
           ? {
-              label: translate(locale, { en: "Labor force", th: "กำลังแรงงาน", zh: "劳动力规模" }),
+              label: laborScope === "province"
+                ? translate(locale, { en: "Labor force, whole province", th: "กำลังแรงงานทั้งจังหวัด", zh: "全府劳动力规模" })
+                : translate(locale, { en: "Labor force", th: "กำลังแรงงาน", zh: "劳动力规模" }),
               value: formatCompactPeople(city.metrics.laborForce),
             }
           : null,

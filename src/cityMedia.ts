@@ -233,9 +233,9 @@ const CITY_CHAPTER_BREAKS: Record<string, CityChapterBreak[]> = {
     {
       after: "what",
       asset: { src: enc("/Nakhon Si Thammarat/1763875143668.jpg"), objectPosition: "center 50%" },
-      captionEn: "Live flood CCTV monitoring. 10-hour advance warning. Zero fatalities since 2021.",
-      captionTh: "เฝ้าระวัง CCTV น้ำท่วมสด เตือนล่วงหน้า 10 ชั่วโมง ไม่มีผู้เสียชีวิตตั้งแต่ปี 2564",
-      captionZh: "洪涝 CCTV 实时监控。提前 10 小时预警。2021 年起零死亡。",
+      captionEn: "Flood CCTV monitoring. The municipality reports up to 10 hours of advance warning.",
+      captionTh: "เฝ้าระวังน้ำท่วมผ่าน CCTV เทศบาลรายงานว่าเตือนล่วงหน้าได้ถึง 10 ชั่วโมง",
+      captionZh: "洪涝 CCTV 监控。市政府称可提前最多 10 小时预警。",
     },
     {
       after: "how",

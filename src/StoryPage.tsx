@@ -102,7 +102,7 @@ const spotlights: Spotlight[] = [
     vibe: { en: "Bottom-up innovation. Less flash, more infrastructure.", th: "นวัตกรรมจากล่างขึ้นบน แฟลชน้อยกว่า แต่โครงสร้างแน่นกว่า", zh: "自下而上的创新。少点噱头，多点基础设施。" },
     body: {
       en: "Khon Kaen is the 'people's city'. While others wait for central budgets, Khon Kaen builds its own Smart Bus and pushes for LRT via community-led investment. It scores high in Wellbeing and Economy through sheer local grit.",
-      th: "ขอนแก่นคือ 'เมืองของประชาชน' ในขณะที่เมืองอื่นรอสมาธิจากส่วนกลาง ขอนแก่นสร้าง Smart Bus ของตัวเองและผลักดัน LRT ผ่านการลงทุนที่นำโดยชุมชน คะแนนสูงในด้านคุณภาพชีวิตและเศรษฐกิจ ด้วยความใจสู้ของคนในพื้นที่",
+      th: "ขอนแก่นคือ 'เมืองของประชาชน' ในขณะที่เมืองอื่นรองบประมาณจากส่วนกลาง ขอนแก่นสร้าง Smart Bus ของตัวเองและผลักดัน LRT ผ่านการลงทุนที่นำโดยชุมชน คะแนนสูงในด้านคุณภาพชีวิตและเศรษฐกิจ ด้วยความใจสู้ของคนในพื้นที่",
       zh: "孔敬是“人民的城市”。当其他城市在等待中央预算时，孔敬建立了自己的智慧巴士，并通过社区主导的投资推动轻轨建设。凭借地方韧性，它在福祉与经济方面得分很高。",
     },
     metric: "66.6",

@@ -22,7 +22,7 @@ const bundleResult = await esbuild.build({
   stdin: {
     contents: [
       `export { allCities } from "./src/cityData.ts";`,
-      `export { getCityPhotoAsset } from "./src/cityMedia.ts";`,
+      `export { getCityLeadPhoto } from "./src/cityHeritage.ts";`,
     ].join("\n"),
     loader: "ts",
     resolveDir: root,
@@ -43,7 +43,7 @@ const bundleResult = await esbuild.build({
 
 const tmpFile = join(tmpdir(), `sciti-og-${process.pid}.mjs`);
 writeFileSync(tmpFile, bundleResult.outputFiles[0].text);
-const { allCities, getCityPhotoAsset } = await import(pathToFileURL(tmpFile).href);
+const { allCities, getCityLeadPhoto } = await import(pathToFileURL(tmpFile).href);
 unlinkSync(tmpFile);
 
 // ---------------------------------------------------------------------------
@@ -53,8 +53,9 @@ const template = readFileSync(join(root, "dist/index.html"), "utf8");
 const BASE_URL = "https://sciti.nonarkara.org";
 
 // Rank cities by compositeScore descending (mirrors the rankings page logic).
-const sorted = [...allCities].sort((a, b) => b.compositeScore - a.compositeScore);
-const rankMap = new Map(sorted.map((c, i) => [c.id, i + 1]));
+// Only assessed cities have a score or a rank; the rest hold placeholders that must never leave the bundle.
+const assessed = allCities.filter((c) => c.status !== "registered");
+const rankOf = (city) => assessed.filter((c) => c.compositeScore > city.compositeScore).length + 1;
 
 // ---------------------------------------------------------------------------
 // 3. For each city, replace OG meta and write dist/city/{id}/index.html.
@@ -70,18 +71,16 @@ function escHtml(str) {
 let count = 0;
 
 for (const city of allCities) {
-  const asset = getCityPhotoAsset(city);
+  const asset = getCityLeadPhoto(city);
   const photoSrc = asset?.src ?? "/smart_city_thailand_logo.jpg";
   const ogImage = BASE_URL + (photoSrc.startsWith("/") ? photoSrc : "/" + photoSrc);
 
-  const rank = rankMap.get(city.id);
-  const score = city.compositeScore.toFixed(0);
-  const rankStr = rank ? `Ranked #${rank} in Thailand. ` : "";
 
   const ogTitle = `${city.nameEn} | Smart City Thailand Index (SCITI)`;
-  const ogDesc =
-    `${city.nameEn} smart city profile — composite score ${score}/100. ` +
-    `${rankStr}Explore pillar scores, city highlights, and investment signals.`;
+  const ogDesc = city.status === "registered"
+    ? `${city.nameEn}: registered smart city proposal, assessment pending. See the plan, its sources and what is still unknown.`
+    : `${city.nameEn}: SCITI score ${city.compositeScore.toFixed(1)}/100, ranked ${rankOf(city)} of ${assessed.length} assessed cities. Research estimates, with sources and gaps shown.`;
+  const ogAlt = asset.culturalHero ? asset.culturalHero.title.en : `${city.nameEn} cityscape`;
   // Trailing slash: Cloudflare Pages serves the static dir at /city/<id>/
   // directly (200) and 308-redirects the slashless form. Canonical, og:url,
   // and the sitemap all use the direct-200 form so crawlers never follow a
@@ -101,7 +100,7 @@ for (const city of allCities) {
     // Replace image + remove fixed width/height (unknown for city photos)
     .replace(
       /<meta property="og:image" content="[^"]*" \/>\n\s*<meta property="og:image:width" content="[^"]*" \/>\n\s*<meta property="og:image:height" content="[^"]*" \/>\n\s*<meta property="og:image:alt" content="[^"]*" \/>/,
-      `<meta property="og:image" content="${escHtml(ogImage)}" />\n    <meta property="og:image:alt" content="${escHtml(city.nameEn + " cityscape")}" />`
+      `<meta property="og:image" content="${escHtml(ogImage)}" />\n    <meta property="og:image:alt" content="${escHtml(ogAlt)}" />`
     )
     .replace(
       /<meta name="twitter:title" content="[^"]*" \/>/,
@@ -126,6 +125,7 @@ for (const city of allCities) {
     `\n    <meta property="og:url" content="${cityUrl}" />`;
   html = html.replace("</head>", inject + "\n  </head>");
 
+  if (city.status === "registered" && /score \d|ranked|\/100/i.test(ogDesc)) throw new Error(`${city.id}: an unassessed city must not carry a score or rank`);
   const outDir = join(root, "dist/city", city.id);
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, "index.html"), html);

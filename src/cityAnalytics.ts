@@ -82,21 +82,21 @@ export function computeDevelopability(city: SmartCity): DevelopabilityScore {
     investabilityScore = Math.min(100, Math.max(0, investabilityScore));
 
     if (investabilityScore >= 75) {
-      investabilityLabel = "Asymmetric Gem";
-      investabilityLabelTh = "โอกาสทองแบบอสมมาตร";
-      investabilityLabelZh = "非对称黄金机遇";
+      investabilityLabel = "Low land cost for its score";
+      investabilityLabelTh = "ราคาที่ดินต่ำเมื่อเทียบคะแนน";
+      investabilityLabelZh = "相对得分地价较低";
     } else if (investabilityScore >= 60) {
-      investabilityLabel = "High Yield Potential";
-      investabilityLabelTh = "ศักยภาพผลตอบแทนสูง";
-      investabilityLabelZh = "高收益潜力";
+      investabilityLabel = "Moderate land cost for its score";
+      investabilityLabelTh = "ราคาที่ดินปานกลางเมื่อเทียบคะแนน";
+      investabilityLabelZh = "相对得分地价适中";
     } else if (investabilityScore >= 45) {
-      investabilityLabel = "Balanced Entry";
-      investabilityLabelTh = "ทางเข้าที่สมดุล";
-      investabilityLabelZh = "平衡入口";
+      investabilityLabel = "Land cost in line with its score";
+      investabilityLabelTh = "ราคาที่ดินสมกับคะแนน";
+      investabilityLabelZh = "地价与得分相当";
     } else {
-      investabilityLabel = "Premium / High Barrier";
-      investabilityLabelTh = "ระดับพรีเมียม / กำแพงสูง";
-      investabilityLabelZh = "溢价 / 高壁垒";
+      investabilityLabel = "High land cost for its score";
+      investabilityLabelTh = "ราคาที่ดินสูงเมื่อเทียบคะแนน";
+      investabilityLabelZh = "相对得分地价较高";
     }
   }
 

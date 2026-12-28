@@ -106,7 +106,7 @@ export const SOURCE_REGISTRY: readonly SourceRecord[] = [
   },
   {
     id: "air4thai",
-    publisher: "กรมควบคุมมลพิษษ / PCD — Pollution Control Department",
+    publisher: "กรมควบคุมมลพิษ / PCD — Pollution Control Department",
     title: "Air4Thai real-time AQI station feed",
     url: "https://air4thai.pcd.go.th/services/getNewAQI_JSON.php",
     verified: "200",
@@ -123,7 +123,7 @@ export const SOURCE_REGISTRY: readonly SourceRecord[] = [
   },
   {
     id: "pcd-pm25-annual",
-    publisher: "กรมควบคุมมลพิษษ / PCD — Pollution Control Department",
+    publisher: "กรมควบคุมมลพิษ / PCD — Pollution Control Department",
     title: "Annual average PM2.5 concentration by monitoring station, 2015–2024",
     url: "https://data.go.th/dataset/fc3b51fd-91e3-4788-8241-32d418e636d4",
     verified: "200",
@@ -146,7 +146,7 @@ export const SOURCE_REGISTRY: readonly SourceRecord[] = [
   },
   {
     id: "rfd-forest-area",
-    publisher: "กรมป่าไม้และสัตว์ป่า / RFD — Royal Forest Department",
+    publisher: "กรมป่าไม้ / RFD — Royal Forest Department",
     title: "Province forest area and forest area as a share of province area, BE 2564 (2021)",
     url: "https://data.forest.go.th/dataset/46cf6f8b-dee3-42d8-9c38-02690af49cc0",
     verified: "200",
@@ -292,7 +292,7 @@ export const SOURCE_REGISTRY: readonly SourceRecord[] = [
   },
   {
     id: "dga-gdx",
-    publisher: "กรมกิจการดิจิทัลฯ / DGA",
+    publisher: "สำนักงานพัฒนารัฐบาลดิจิทัล (องค์การมหาชน) / DGA",
     title: "Government Data Exchange / catalogue gallery",
     url: "https://gdx.dga.or.th/catalog/gallery/dataset",
     verified: "200",
@@ -302,7 +302,7 @@ export const SOURCE_REGISTRY: readonly SourceRecord[] = [
 
   {
     id: "moe-province-electricity",
-    publisher: "สำนักงานปลัดกระทรัฐ กระทรวงพลังงาน / Office of the Permanent Secretary, Ministry of Energy",
+    publisher: "สำนักงานปลัดกระทรวงพลังงาน / Office of the Permanent Secretary, Ministry of Energy",
     title: "Electricity consumed per province per tariff class, BE 2566 (2023)",
     url: "https://gdcatalog.energy.go.th/dataset/7fc9e90f-0433-4612-81ab-7f1d689f9271",
     verified: "200",

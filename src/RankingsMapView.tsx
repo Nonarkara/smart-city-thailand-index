@@ -29,7 +29,6 @@ type LayerKey = "flood" | "fire" | "pm25" | "forest";
 
 interface LayerDef {
   key: LayerKey;
-  icon: string;
   label: { en: string; th: string; zh: string };
   description: { en: string; th: string; zh: string };
   /** Tile URL template (ArcGIS REST /tile/{z}/{y}/{x}) */
@@ -43,7 +42,6 @@ interface LayerDef {
 const LAYERS: LayerDef[] = [
   {
     key: "flood",
-    icon: "🌊",
     label: { en: "Flood-prone areas", th: "พื้นที่เสี่ยงน้ำท่วม", zh: "易涝区域" },
     description: {
       en: "GISTDA repeat-flood polygons 2005–2016. Darker = more frequently inundated.",
@@ -57,7 +55,6 @@ const LAYERS: LayerDef[] = [
   },
   {
     key: "fire",
-    icon: "🔥",
     label: { en: "Active fire hotspots", th: "จุดความร้อนล่าสุด", zh: "活跃热点" },
     description: {
       en: "GISTDA daily MODIS Terra/Aqua hotspot points — live wildfire/agricultural burning.",
@@ -71,7 +68,6 @@ const LAYERS: LayerDef[] = [
   },
   {
     key: "pm25",
-    icon: "💨",
     label: { en: "Air pollution (PM2.5)", th: "ฝุ่น PM2.5", zh: "空气污染 PM2.5" },
     description: {
       en: "GISTDA daily air quality stations across Thailand. Hot spots show poor air quality.",
@@ -85,7 +81,6 @@ const LAYERS: LayerDef[] = [
   },
   {
     key: "forest",
-    icon: "🌳",
     label: { en: "Forest coverage", th: "พื้นที่ป่าไม้", zh: "森林覆盖" },
     description: {
       en: "GISTDA forest cover at 50k scale — Royal Forest Department classification.",
@@ -271,7 +266,6 @@ export default function RankingsMapView({ locale, cities, onNavigate }: Props) {
               aria-pressed={active}
               title={t(def.description)}
             >
-              <span className="ranking-map-toggle-icon" aria-hidden="true">{def.icon}</span>
               <span className="ranking-map-toggle-label">{t(def.label)}</span>
               <span className="ranking-map-toggle-dot" style={{ background: active ? def.accent : "transparent", borderColor: def.accent }} aria-hidden="true" />
             </button>

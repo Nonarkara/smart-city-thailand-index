@@ -318,13 +318,29 @@ export function getResolvedLandAreaKm2(
   };
 }
 
+/** The population on file covers the province, not one municipality or district inside it. */
+export function hasProvincialPopulation(city: Pick<SmartCity, "id" | "province" | "metrics" | "status">): boolean {
+  const people = getResolvedPopulationThousand(city).value, province = getProvinceBaseline(city.province)?.populationThousand;
+  return people !== undefined && province !== undefined && people > province * 0.75;
+}
+
+/** The workforce comes from provincial surveys. Null where it fits neither the city nor its province. */
+export function getLaborForceScope(city: Pick<SmartCity, "id" | "province" | "metrics" | "status">): "city" | "province" | null {
+  const workers = city.metrics.laborForce, province = getProvinceBaseline(city.province)?.populationThousand;
+  if (!workers) return null;
+  if (workers <= (getResolvedPopulationThousand(city).value ?? 0) * 0.7) return "city";
+  return province !== undefined && workers >= province * 0.3 && workers <= province * 0.8 ? "province" : null;
+}
+
 export function getPopulationDensityPerKm2(
   city: Pick<SmartCity, "id" | "province" | "metrics" | "status">,
   contextLandAreaKm2?: number,
 ): ResolvedBaselineValue {
   const population = getResolvedPopulationThousand(city);
   const landArea = getResolvedLandAreaKm2(city, contextLandAreaKm2);
-  const value = population.value !== undefined && population.value > 0 && landArea.value !== undefined && landArea.value > 0
+  // One municipality's people over a whole province's land is not a density.
+  const mixed = landArea.baseline?.scope === "province" && !hasProvincialPopulation(city);
+  const value = !mixed && population.value !== undefined && population.value > 0 && landArea.value !== undefined && landArea.value > 0
     ? (population.value * 1000) / landArea.value
     : undefined;
 

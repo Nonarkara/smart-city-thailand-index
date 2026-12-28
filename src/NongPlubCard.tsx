@@ -2,7 +2,7 @@ import React from "react";
 import { PILLAR_LABELS, type Locale, type SmartCity } from "./types";
 import { getNongPlubProfile } from "./nongPlubProfile";
 import { SCITI_DATA_CUTOFF_ISO } from "./methodologySpec";
-import { getNongPlubRecord, getNongPlubOutfitLabel, NONG_PLUB_AVATAR } from "./nongPlubData";
+import { getNongPlubRecord, getNongPlubOutfitLabel } from "./nongPlubData";
 import { getCityName } from "./cityPresentation";
 
 interface NongPlubCardProps {
@@ -72,68 +72,5 @@ export function NongPlubCard({ city, locale, className = "" }: NongPlubCardProps
         </div>
       </div>
     </aside>
-  );
-}
-
-/**
- * Compact preview stamp for city cards in directory or gallery view.
- */
-export function NongPlubMiniBadge({
-  city,
-  locale,
-  asTag = false,
-  onOpen,
-}: {
-  city: SmartCity;
-  locale: Locale;
-  asTag?: boolean;
-  onOpen?: () => void;
-}) {
-  const record = getNongPlubRecord(city);
-  const t = (en: string, th: string, zh: string) => {
-    if (locale === "th") return th;
-    if (locale === "zh") return zh;
-    return en;
-  };
-
-  const content = (
-    <>
-      <img
-        src={NONG_PLUB_AVATAR}
-        alt=""
-        className="nong-plub-badge-avatar"
-        width={20}
-        height={20}
-      />
-      <span className="nong-plub-badge-text">{record.siteName[locale]}</span>
-    </>
-  );
-
-  if (asTag || !onOpen) {
-    return (
-      <span
-        className="nong-plub-mini-badge nong-plub-mini-tag"
-        title={`${t("Provincial visual context:", "ภาพบริบทระดับจังหวัด:", "省级视觉背景:")} ${record.siteName[locale]}`}
-      >
-        {content}
-      </span>
-    );
-  }
-
-  return (
-    <button
-      type="button"
-      className="nong-plub-mini-badge"
-      onClick={event => {
-        if (onOpen) {
-          event.stopPropagation();
-          onOpen();
-        }
-      }}
-      title={`${t("Provincial visual context:", "ภาพบริบทระดับจังหวัด:", "省级视觉背景:")} ${record.siteName[locale]}`}
-      aria-label={`${t("Open city dossier:", "เปิดแฟ้มเมือง:", "打开城市档案:")} ${record.siteName[locale]}`}
-    >
-      {content}
-    </button>
   );
 }
