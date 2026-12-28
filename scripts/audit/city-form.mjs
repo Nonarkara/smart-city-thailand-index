@@ -85,6 +85,15 @@ try {
     await page.locator(".city-form-stage").focus(); await page.keyboard.press("Enter"); await page.waitForTimeout(300);
     const dot = await page.evaluate(() => [".city-form-floats .is-picked", ".city-form-key .is-picked i"].map(q => { const e = document.querySelector(q); return e && getComputedStyle(e).backgroundColor; }));
     assert.ok(dot[0] && dot[0] === dot[1], `the tapped building and its line in the key differ: ${dot}`);
+    // A name in the key takes you there: its pin comes to the middle, and choosing it again goes back.
+    const where = () => page.evaluate(() => { const s = document.querySelector(".city-form-stage").getBoundingClientRect(), p = document.querySelector(".city-form-floats > div").querySelector("i").getBoundingClientRect(); return Math.round(p.left - s.left - s.width / 2); });
+    await page.locator(".city-form-lenses button").first().click(); await page.waitForTimeout(300);
+    const before = await where(), place = page.locator(".city-form-key button").first();
+    await place.click(); await page.waitForTimeout(400);
+    assert.ok(Math.abs(await where()) < 12 && Math.abs(before) > 12, `the key does not take you there: ${before}px from the middle, then ${await where()}px`);
+    assert.equal(await place.getAttribute("aria-pressed"), "true");
+    await place.click(); await page.waitForTimeout(400);
+    assert.ok(Math.abs(await where() - before) < 3 && await place.getAttribute("aria-pressed") === "false", "choosing it again does not go back");
     // Page tabs, title and views sit in three rows: the views must not pass for a second row of tabs.
     const keys = await page.evaluate(() => { const on = getComputedStyle(document.querySelector('.city-form-lenses [aria-pressed="true"]')), off = getComputedStyle(document.querySelector('.city-form-lenses [aria-pressed="false"]')), tab = getComputedStyle(document.querySelector('.dossier-tab[aria-selected="true"]')); return { on: on.backgroundColor, off: off.backgroundColor, tab: tab.backgroundColor, line: on.borderBottomWidth }; });
     assert.ok(keys.on !== keys.off && keys.on !== keys.tab && keys.line === "0px", `the views look like the page tabs: ${JSON.stringify(keys)}`);

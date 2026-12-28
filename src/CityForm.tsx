@@ -26,6 +26,7 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
   const [moving, setMoving] = useState(() => !wantsStill());
   const [photo, setPhoto] = useState<"idle" | "loading" | "failed">("idle");
   const [picked, setPicked] = useState<{ index: number; tag: Tag } | null>(null);
+  const [near, setNear] = useState<Tag | null>(null);
   const [asks, setAsks] = useState(0), [life, setLife] = useState(0);
   const [narrow, setNarrow] = useState(false);
   const stage = useRef<HTMLDivElement>(null), floats = useRef<HTMLDivElement>(null), minutes = useRef<HTMLSpanElement>(null);
@@ -144,13 +145,16 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
   useEffect(() => { model.current?.play(moving); }, [moving, state]);
 
   const choose = (next: Lens) => {
-    setPicked(null); if (model.current) model.current.picked = -1;
+    setPicked(null); setNear(null); if (model.current) model.current.picked = -1;
     setPhoto("idle"); setLens(next); setAsks(n => n + 1);
     const url = new URL(window.location.href);
     url.searchParams.set("lens", next);
     window.history.replaceState(window.history.state, "", url);
   };
 
+  const at = (tag: Tag) => near !== null && near.x === tag.x && near.y === tag.y;
+  const visit = (tag: Tag | null) => { const to = tag && !at(tag) ? tag : null; setNear(to); model.current?.goTo(to); };
+  const zoom = (by: number) => { if (model.current?.zoom(by)) setNear(null); };
   // Sideways turns the model; up and down stays with the page on a phone.
   const drag = useRef<{ id: number; x: number; y: number; x0: number; y0: number; far: number; turning: boolean } | null>(null);
   // Turning by hand ends the slow turn, not the walkers or the clock.
@@ -182,7 +186,7 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
   const onKey = (e: React.KeyboardEvent) => {
     const host = stage.current;
     if (e.target !== host) return;
-    const step: Record<string, () => void> = { ArrowLeft: () => model.current?.turnBy(-12), ArrowRight: () => model.current?.turnBy(12), ArrowUp: () => model.current?.turnBy(0, 6), ArrowDown: () => model.current?.turnBy(0, -6), "+": () => model.current?.zoom(0.82), "=": () => model.current?.zoom(0.82), "-": () => model.current?.zoom(1.22), Enter: () => host && pickAt(host.clientWidth / 2, host.clientHeight / 2, 40) };
+    const step: Record<string, () => void> = { ArrowLeft: () => model.current?.turnBy(-12), ArrowRight: () => model.current?.turnBy(12), ArrowUp: () => model.current?.turnBy(0, 6), ArrowDown: () => model.current?.turnBy(0, -6), "+": () => zoom(0.82), "=": () => zoom(0.82), "-": () => zoom(1.22), Escape: () => visit(null), Enter: () => host && pickAt(host.clientWidth / 2, host.clientHeight / 2, 40) };
     if (!step[e.key]) return;
     e.preventDefault(); step[e.key]();
     if (e.key.startsWith("Arrow")) rest();
@@ -214,7 +218,7 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
           aria-label={t(`3D model of ${anchor}. ${LENS_READING[lens].en} Arrow keys turn it, plus and minus zoom, Enter names the building in the middle.`, `แบบจำลองสามมิติของ${anchor} ${LENS_READING[lens].th} ใช้ปุ่มลูกศรเพื่อหมุน บวกลบเพื่อซูม Enter เพื่อดูอาคารตรงกลาง`, `${anchor}三维模型。${LENS_READING[lens].zh}方向键旋转，加减键缩放，回车键说明中央的建筑。`)}
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { drag.current = null; }} onKeyDown={onKey}>
           <div className="city-form-floats" ref={floats} aria-hidden="true">
-            {state === "ready" && labels.map((tag, i) => <div key={`${lens}-${i}-${tag.title}`} className={picked && i === 0 ? "is-picked" : undefined}>{pin(i)}<i /></div>)}
+            {state === "ready" && labels.map((tag, i) => <div key={`${lens}-${i}-${tag.title}`} className={(picked && i === 0) || at(tag) ? "is-picked" : undefined}>{pin(i)}<i /></div>)}
           </div>
           <p className="visually-hidden" role="status">{picked ? `${picked.tag.title}, ${picked.tag.value}` : ""}</p>
           {state !== "ready" && <p className="city-form-note" role="status">{
@@ -225,12 +229,12 @@ export default function CityForm({ cityId, cityName, locale, onNavigate }: { cit
           {state === "ready" && <div className="city-form-tools">
             {lens === "walk" && <output><span ref={minutes}>0</span> {t("min", "นาที", "分钟")}</output>}
             {lens !== "figure" && <button type="button" onClick={() => setMoving(v => !v)} aria-label={moving ? t("Pause the movement", "หยุดการเคลื่อนไหว", "暂停") : t("Start the movement", "เริ่มการเคลื่อนไหว", "播放")}>{moving ? "❙❙" : "▶\uFE0E"}</button>}
-            <button type="button" onClick={() => model.current?.zoom(1.22)} aria-label={t("Zoom out", "ซูมออก", "缩小")}>−</button>
-            <button type="button" onClick={() => model.current?.zoom(0.82)} aria-label={t("Zoom in", "ซูมเข้า", "放大")}>+</button>
+            <button type="button" onClick={() => zoom(1.22)} aria-label={t("Zoom out", "ซูมออก", "缩小")}>−</button>
+            <button type="button" onClick={() => zoom(0.82)} aria-label={t("Zoom in", "ซูมเข้า", "放大")}>+</button>
           </div>}
         </div>
-        {state === "ready" && <ol className="city-form-key">
-          {labels.map((tag, i) => <li key={`${lens}-${i}-${tag.title}`} className={picked && i === 0 ? "is-picked" : undefined}><i aria-hidden="true">{pin(i)}</i><b lang={thai(tag.title)}>{tag.title}</b> <span lang={thai(tag.value)}>{tag.value}</span></li>)}
+        {state === "ready" && <ol className="city-form-key" aria-label={t("Places on the model. Choose one to fly there, again to come back.", "สถานที่บนแบบจำลอง เลือกเพื่อเข้าไปดูใกล้ ๆ เลือกซ้ำเพื่อกลับ", "模型上的地点。选择即可飞近查看，再选一次返回。")}>
+          {labels.map((tag, i) => <li key={`${lens}-${i}-${tag.title}`} className={(picked && i === 0) || at(tag) ? "is-picked" : undefined}><button type="button" aria-pressed={at(tag)} onClick={() => visit(tag)}><i aria-hidden="true">{pin(i)}</i><span><b lang={thai(tag.title)}>{tag.title}</b> <span lang={thai(tag.value)}>{tag.value}</span></span></button></li>)}
         </ol>}
         </div>
         <div className="city-form-says" aria-live="polite">

@@ -12,8 +12,8 @@ export const LENS_NAME: Record<Lens, Say> = {
   photo: say("Photo", "ภาพถ่าย", "实景"),
   figure: say("Figure-ground", "ตึกกับที่ว่าง", "图底关系"),
   green: say("Green", "สีเขียว", "绿地"),
-  image: say("Lynch", "ลินช์", "林奇"),
-  syntax: say("Hillier", "ฮิลลิเออร์", "希列尔"),
+  image: say("ImageC", "จินตภาพเมือง", "城市意象"),
+  syntax: say("Space Syntax", "สเปซซินแทกซ์", "空间句法"),
   walk: say("On foot", "เดินเท้า", "步行"),
 };
 
@@ -23,7 +23,7 @@ export const LENS_READING: Record<Lens, Say> = {
   photo: say("A satellite photo laid over the measured buildings.", "ภาพถ่ายดาวเทียมวางทับอาคารที่วัดไว้", "卫星照片覆盖在实测建筑之上。"),
   figure: say("Black is building, paper is everything else: streets, yards, water. Architects read a town’s grain from it.", "สีดำคืออาคาร สีกระดาษคือที่เหลือทั้งหมด ถนน ลาน น้ำ สถาปนิกใช้อ่านเนื้อเมือง", "黑色是建筑，纸色是其余一切：街道、院落、水面。建筑师用它读城市肌理。"),
   green: say("Dark green is tree cover, light green is grass and shrubs, seen by satellite in 10 m squares.", "เขียวเข้มคือเรือนยอดไม้ เขียวอ่อนคือหญ้าและพุ่มไม้ เห็นจากดาวเทียมเป็นช่องละ 10 เมตร", "深绿是树冠，浅绿是草地和灌木，由卫星以 10 米方格识别。"),
-  image: say("Kevin Lynch’s five elements: paths, edges, districts, nodes, landmarks. Read from an open map, not from residents’ own sketches.", "องค์ประกอบ 5 อย่างของเควิน ลินช์ เส้นทาง ขอบ ย่าน ชุมทาง ที่หมายตา อ่านจากแผนที่เปิด ไม่ใช่แผนที่ในใจที่ชาวเมืองวาดเอง", "凯文·林奇五要素：路径、边界、区域、节点、地标。取自开放地图，并非居民手绘的心理地图。"),
+  image: say("Image of the City, after Kevin Lynch: paths, edges, districts, nodes, landmarks. Read from an open map, not from residents’ own sketches.", "จินตภาพเมือง (Image of the City) ของเควิน ลินช์ มี 5 องค์ประกอบ เส้นทาง ขอบ ย่าน ชุมทาง ที่หมายตา อ่านจากแผนที่เปิด ไม่ใช่แผนที่ในใจที่ชาวเมืองวาดเอง", "凯文·林奇《城市意象》（Image of the City）五要素：路径、边界、区域、节点、地标。取自开放地图，并非居民手绘的心理地图。"),
   syntax: say("Bill Hillier’s space syntax: bright streets lie on the most ways with the least turning. A model of the network, not a count of people.", "สเปซซินแทกซ์ของบิล ฮิลลิเออร์ ถนนยิ่งสว่าง ยิ่งมีเส้นทางที่เลี้ยวน้อยที่สุดผ่านมาก เป็นแบบจำลองโครงข่าย ไม่ใช่การนับคน", "比尔·希列尔的空间句法：越亮的街道，处在越多“转弯最少”的路线上。这是路网模型，不是人流统计。"),
   walk: say("Streets light up as they are reached at 4.8 km/h from the centre. Dark streets take longer than 12 minutes.", "ถนนสว่างขึ้นเมื่อเดินไปถึง ที่ 4.8 กม./ชม. จากจุดกลาง ถนนที่ยังมืดใช้เวลาเกิน 12 นาที", "以每小时 4.8 公里从中心步行，走到的街道逐一亮起。仍暗的街道需要 12 分钟以上。"),
 };
@@ -45,7 +45,7 @@ const MEASURE: Record<MeasureId, { name: Say; unit: Say; digits: number; more: S
   water: { name: say("Water", "ผืนน้ำ", "水面"), unit: say("%", "%", "%"), digits: 0, more: say("More water than", "น้ำมากกว่า", "水面多于"), less: say("Less water than", "น้ำน้อยกว่า", "水面少于") },
   reach: { name: say("Reached in 10 minutes", "เดินถึงใน 10 นาที", "10 分钟可达"), unit: say("%", "%", "%"), digits: 0, more: say("Clearly easier to cross on foot than", "เดินถึงกันได้มากกว่าอย่างชัดเจน เมื่อเทียบกับ", "步行可达性明显高于"), less: say("Clearly harder to cross on foot than", "เดินถึงกันได้น้อยกว่าอย่างชัดเจน เมื่อเทียบกับ", "步行可达性明显低于") },
   detour: { name: say("Walk per straight metre", "เดินจริงต่อระยะตรง", "步行绕行系数"), unit: say("×", " เท่า", " 倍"), digits: 2, more: say("Clearly longer detours than", "ต้องอ้อมมากกว่าอย่างชัดเจน เมื่อเทียบกับ", "绕行明显多于"), less: say("Clearly shorter detours than", "อ้อมน้อยกว่าอย่างชัดเจน เมื่อเทียบกับ", "绕行明显少于") },
-  turns: { name: say("Turning between streets", "การเลี้ยวระหว่างถนน", "街道间转弯"), unit: say(" × 90°", " × 90°", " × 90°"), digits: 1, more: say("More turning than", "เลี้ยวมากกว่า", "转弯多于"), less: say("Less turning than", "เลี้ยวน้อยกว่า", "转弯少于") },
+  turns: { name: say("Right angles turned between streets", "จำนวนมุมฉากที่เลี้ยวระหว่างถนน", "街道间转过的直角数"), unit: say("", "", ""), digits: 1, more: say("More turning than", "เลี้ยวมากกว่า", "转弯多于"), less: say("Less turning than", "เลี้ยวน้อยกว่า", "转弯少于") },
   top10: { name: say("Modelled routes on the busiest tenth", "เส้นทางจำลองบนถนนหลักหนึ่งในสิบ", "最繁忙十分之一街道的模拟路线"), unit: say("%", "%", "%"), digits: 0, more: say("More concentrated than", "กระจุกตัวกว่า", "集中度高于"), less: say("More spread out than", "กระจายตัวกว่า", "分散度高于") },
 };
 export const figure = (id: MeasureId, value: number | null, locale: Locale) => (value === null ? "—" : num(value, MEASURE[id].digits) + MEASURE[id].unit[locale]);
