@@ -96,7 +96,9 @@ const textFaults = (page) => page.evaluate(() => {
     if (el.closest("svg, [class*=map], .leaflet-container, .city-form-stage, .city-hero-photo-overlay, [class*=cinematic], .bingo-card-back")) continue;
     let clip = null;
     for (let e = el; e && e.tagName !== "MAIN"; e = e.parentElement) if (getComputedStyle(e).overflowY !== "visible") { clip = e.getBoundingClientRect(); break; }
-    for (const m of text.matchAll(/[A-Za-z]{4,}/g)) {
+    // A soft hyphen is an authored break point, so a word that carries one may break.
+    for (const m of text.matchAll(/[A-Za-z\u00ad]{4,}/g)) {
+      if (m[0].includes("\u00ad")) continue;
       range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
       const parts = [...range.getClientRects()].filter(r => r.width > 1);
       if (parts.length > 1 && parts.at(-1).top > parts[0].top + 4) out.add(`split word "${m[0]}" in ${name(el)}`);

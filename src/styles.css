@@ -10615,10 +10615,10 @@ body:has(.bingo-page) { overflow: hidden; }
   font: 600 var(--text-micro)/1.15 var(--font);
   text-align: center;
   /* break-word let the engine split anywhere ("Healthcar-e") before
-     hyphenation got a chance; overflow-wrap only breaks as a last resort,
-     after hyphens: auto has produced "Health-care". */
+     hyphenation got a chance. Automatic hyphens are off as well: Safari then
+     broke words that fit ("Plat-form"). Long words carry their own soft hyphen. */
   overflow-wrap: break-word;
-  hyphens: auto;
+  hyphens: manual;
   color: var(--ink);
   max-width: 100%;
 }
@@ -15141,7 +15141,6 @@ main .city-dossier-panel, main .investability-panel { padding: .6rem .75rem; min
   .bingo-main-area { padding-inline: max(32px, calc((100% - 1120px) / 2 + 32px)) !important; }
   .bingo-board-wrap { padding-inline: 0 !important; }
   .bingo-board-wrap .bingo-grid { margin-inline: 0 !important; }
-  .bingo-cell-text { hyphens: manual; }
 }
 /* The city name starts where every other page title and the dossier text start. */
 @media screen {
@@ -15163,3 +15162,28 @@ main .city-dossier-lead { padding: .6rem .75rem; }
 .bingo-card-back .bingo-logo-img { height: 42%; }
 @media (max-width: 640px) { .bingo-back-label { max-width: 100%; font-weight: 600; letter-spacing: -.04em; } .bingo-cell-wrong .bingo-card-back { outline-width: 2px; outline-offset: -2px; } }
 @media (max-width: 375px) { .bingo-back-label { letter-spacing: -.065em; } }
+@media (max-width: 375px) { .bingo-cell-text { letter-spacing: -.04em; } }
+@media (max-width: 340px) { .bingo-cell-text { hyphens: auto; } }
+/* Safari draws a bare <select> as a rounded pill about 24px tall. One square, tappable menu everywhere. */
+select {
+  appearance: none !important;
+  border-radius: 0 !important;
+  padding-inline-end: 26px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b7a8a' stroke-width='1.5'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 9px center !important;
+  background-size: 10px 6px !important;
+}
+@media (max-width: 719px) { select { min-height: 44px !important; } }
+.rankings-page .page-guide::after { inset-inline: 0; }
+/* Phone menu: theme, assistant and language share one row instead of three icon-only bars. */
+@media (max-width: 768px) {
+  .nav-links.nav-links-open { flex-flow: row wrap; }
+  .nav-links.nav-links-open .nav-groups { flex: 0 0 100%; }
+  .nav-links.nav-links-open :is(.theme-toggle, .chat-nav-btn) { flex: 0 0 48px; width: 48px; }
+  .nav-links.nav-links-open .locale-segmented { flex: 1 1 0; width: auto; }
+}
+@media (max-width: 600px) { .rankings-page .directory-toolbar .btn-tab { min-height: 44px; } }
+.page-shell .nav-toggle { padding-inline: 6px; }
+.nav-links.nav-links-open .nav-link.active * { color: inherit; opacity: 1; }
+.nav-links.nav-links-open .chat-nav-btn { height: auto; }

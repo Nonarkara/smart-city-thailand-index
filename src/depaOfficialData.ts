@@ -360,7 +360,7 @@ export const DEPA_OFFICIAL: Record<string, DepaOfficialRecord> = {
     vision: "A sustainable island smart city — managing the tension between large-scale resort tourism and the quality of life of 65,000 permanent residents.",
     visionTh: "เมืองท่องเที่ยวเกาะอัจฉริยะที่ยั่งยืน สมดุลระหว่างการท่องเที่ยวและคุณภาพชีวิตชุมชน",
     keyProjects: [
-      "Island water and waste management: smart utilities for a no-grid island",
+      "Island water and waste management: smart utilities for an island",
       "Smart tourism: passenger flow management at Samui Airport and the ferry terminals",
       "Coastal resilience: sea-level and coral reef monitoring around Koh Samui and Koh Tao",
     ],
