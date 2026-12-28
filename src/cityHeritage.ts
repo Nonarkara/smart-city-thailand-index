@@ -1,6 +1,7 @@
 import { heritageCollection as CURATED_HERITAGE, type CuratedHeritage } from "./heritageCollection";
 import { WIKIMEDIA_PHOTO_CREDITS } from "./photoCredits";
 import { resolveProvince } from "./dimensionScores";
+import { getCityPhotoAsset, hasExplicitCityPhotoAsset, type CityPhotoAsset } from "./cityMedia";
 import type { SmartCity } from "./types";
 type HeritageRecord = Omit<CuratedHeritage, "verifiedAt"> & { verifiedAt: string | null };
 
@@ -27,4 +28,14 @@ export function getCityHeritage(city: Pick<SmartCity,"province">):HeritageRecord
   const sourceKey = (url: string) => decodeURIComponent(url).replace(/_/g, " ");
   // A verified derivative and the same legacy photograph are one visual record.
   return candidates.filter((record,index)=>candidates.findIndex(other=>sourceKey(other.sourceUrl)===sourceKey(record.sourceUrl))===index);
+}
+
+/** Cities whose mapped photograph was borrowed from somewhere else. */
+const STAND_INS = new Set(["phra-ram-4", "bang-saray", "phitsanulok-nu", "phitsanulok-ppao", "ubon-muni", "wangchan-valley", "mae-moh", "nikhom-phatthana", "phlapphla", "thep-paraj", "tai-yong", "khao-khun-song", "phuket-tinicon"]);
+/** The one photograph to show for a city: its own, or a verified record of its province. Never another city's. */
+export function getCityLeadPhoto(city: Pick<SmartCity, "id" | "region" | "province">): CityPhotoAsset & { culturalHero?: HeritageRecord } {
+  const culturalHero = STAND_INS.has(city.id) || !hasExplicitCityPhotoAsset(city.id)
+    ? getCityHeritage(city).find(record => record.verifiedAt && record.scope !== "regional")
+    : undefined;
+  return culturalHero ? { src: culturalHero.image, objectPosition: "center center", culturalHero } : getCityPhotoAsset(city);
 }

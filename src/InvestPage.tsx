@@ -489,9 +489,9 @@ const checklist: ChecklistItem[] = [
       th: "เปรียบเทียบกับ SCITI ไม่ใช่สไลด์การตลาด",
       zh: "以SCITI为基准，而非营销材料" },
     desc: {
-      en: "Our index is designed to be the brutally honest mirror. Use the pillar scores, data confidence ratings, and tier classifications as your baseline — not the city's own promotional material.",
-      th: "ดัชนีของเราถูกออกแบบให้เป็นกระจกสะท้อนความจริงอย่างตรงไปตรงมา ใช้คะแนนเสาหลัก ระดับความเชื่อมั่นข้อมูล และการจัดระดับเป็นพื้นฐาน ไม่ใช่สื่อโฆษณาของเมืองเอง",
-      zh: "我们的指数旨在成为残酷诚实的镜子。以支柱评分、数据置信度评级和层级分类作为基准——而非城市自身的宣传材料。" },
+      en: "Compare the pillar scores, data confidence ratings and tiers with the city’s own promotional material. They are research estimates, so treat a difference as a question to ask.",
+      th: "เทียบคะแนนแต่ละเสาหลัก ระดับความเชื่อมั่นข้อมูล และระดับเมือง กับสื่อประชาสัมพันธ์ของเมือง คะแนนเป็นประมาณการจากการวิจัย ถ้าต่างกันให้ถือเป็นคำถามที่ต้องถามต่อ",
+      zh: "将支柱评分、数据置信度和层级与城市自身的宣传材料对照。评分是研究估计，若有出入，应视为需要追问的问题。" },
   },
 ];
 
@@ -1154,9 +1154,9 @@ export default function InvestPage({ locale, onNavigate }: Props) {
             zh: "该指数是此前缺失的尽职调查层。",
           })}</h2>
           <p>{translate(locale, {
-            en: "SCITI scores cities on operational reality — not marketing decks, not ribbon-cutting ceremonies. Use it as your baseline.",
-            th: "SCITI ให้คะแนนเมืองจากความเป็นจริงในการดำเนินงาน ไม่ใช่สไลด์การตลาด ไม่ใช่พิธีตัดริบบิ้น ใช้มันเป็นพื้นฐานของคุณ",
-            zh: "SCITI根据运营现实为城市评分——而非营销材料，也非剪彩仪式。以此作为您的基准线。",
+            en: "SCITI scores are curated research estimates with their sources and gaps shown. Use them to decide what to check first, then verify on site.",
+            th: "คะแนน SCITI เป็นประมาณการจากการวิจัย แสดงแหล่งที่มาและช่องว่างข้อมูลไว้ด้วย ใช้เพื่อเลือกว่าควรตรวจสอบอะไรก่อน แล้วไปยืนยันในพื้นที่",
+            zh: "SCITI 评分是经整理的研究估计，并标明来源与数据缺口。请用它决定先核查什么，再到实地验证。",
           })}</p>
           <div style={{ display: "flex", gap: ".75rem", flexWrap: "wrap", marginTop: ".75rem" }}>
             <button className="cta-button" onClick={() => onNavigate("/rankings")}>

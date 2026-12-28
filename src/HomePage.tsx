@@ -6,7 +6,8 @@ import HomeDecisionGuide from "./HomeDecisionGuide";
 import { getHomeRoadEvidence } from "./homeRoadEvidence";
 import { useCitySummaries } from "./cityApi";
 import { summarizeCities } from "./cityCollections";
-import { getCityPhotoAsset, HOME_HERO_ASSETS } from "./cityMedia";
+import { HOME_HERO_ASSETS } from "./cityMedia";
+import { getCityLeadPhoto } from "./cityHeritage";
 import {
   getCityName,
   getProvinceName,
@@ -235,7 +236,7 @@ export default function HomePage({ locale, onNavigate }: Props) {
           const leader = top5[0];
           const leaderStats = (["livability", "economy", "safety"] as const)
             .map(pillar => `${PILLAR_LABELS[locale][pillar]} ${leader.scores[pillar]}/100`);
-          const leaderPhoto = getCityPhotoAsset(leader);
+          const leaderPhoto = getCityLeadPhoto(leader);
           return (
             <section ref={podiumRef} className={`reveal stagger-2 ${podiumVisible ? "visible" : ""}`}>
               <p className="eyebrow">{t({ en: "Top five · curated scores", th: "ห้าอันดับแรก · คะแนนวิจัย", zh: "前五名 · 编辑研究评分" })}</p>
@@ -273,7 +274,7 @@ export default function HomePage({ locale, onNavigate }: Props) {
                 </a>
                 <div className="podium-photo-grid">
                   {top5.slice(1).map((city, i) => {
-                    const photo = getCityPhotoAsset(city);
+                    const photo = getCityLeadPhoto(city);
                     const cityStats = (["livability"] as const)
                       .map(pillar => `${PILLAR_LABELS[locale][pillar]} ${city.scores[pillar]}/100`);
                     return (
@@ -286,6 +287,7 @@ export default function HomePage({ locale, onNavigate }: Props) {
                           sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 25vw"
                           style={{ objectPosition: photo.objectPosition }}
                         />
+                        {photo.culturalHero && <span className="photo-place">{t({ en: "Photo:", th: "ภาพ:", zh: "图：" })} {photo.culturalHero.title[locale]}</span>}
                         <div className="podium-photo-card-overlay">
                           <div className="podium-photo-card-head">
                             <div className="podium-rank">{String(i + 2).padStart(2, "0")}</div>

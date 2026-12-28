@@ -5,9 +5,8 @@ import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 // out of the rankings page's initial load.
 const ComparisonGrid = lazy(() => import("./ComparisonGrid"));
 import CityFingerprint from "./CityFingerprint";
-import { NongPlubMiniBadge } from "./NongPlubCard";
 const RankingsMapView = lazy(() => import("./RankingsMapView"));
-import { getCityPhotoAsset } from "./cityMedia";
+import { getCityLeadPhoto } from "./cityHeritage";
 import { ResponsiveImage } from "./mediaAssets";
 import { useCitySummaries } from "./cityApi";
 import { getMoneyballProfile } from "./cityAnalytics";
@@ -500,9 +499,9 @@ export default function RankingsPage({ locale, onNavigate, guide }: Props) {
             </Suspense>
           ) : viewMode === "gallery" ? (
             /* ─── GALLERY VIEW — editorial photo + fingerprint cards ─── */
-            <div className="rankings-gallery">
-              {sorted.map(({ city, lensScore }) => {
-                const photo = getCityPhotoAsset(city);
+            <><div className="rankings-gallery">
+              {visibleSorted.map(({ city, lensScore }) => {
+                const photo = getCityLeadPhoto(city);
                 const provinceName = getDistinctProvinceName(city, locale);
                 const cityName = getCityName(city, locale);
                 const tierSym = city.tier === "alpha" ? "α" : city.tier === "beta" ? "β" : "γ";
@@ -546,12 +545,17 @@ export default function RankingsPage({ locale, onNavigate, guide }: Props) {
                         {provinceName && <span className="gallery-card-province">{provinceName}</span>}
                         {lensScore !== null && <span className={`gallery-card-tier gallery-card-tier-${city.tier}`}>{tierSym} {TIER_LABELS[locale][city.tier]}</span>}
                       </div>
-                      <NongPlubMiniBadge city={city} locale={locale} asTag={true} />
+                      {photo.culturalHero && <span className="gallery-card-photo-note">{t({ en: "Photo:", th: "ภาพ:", zh: "图：" })} {photo.culturalHero.title[locale]}</span>}
                     </div>
                   </button>
                 );
               })}
             </div>
+            {capped && <div className="rank-list-more">
+              <button type="button" className="filter-chip rank-list-more-btn" onClick={() => setShowAll(true)}>
+                {t({ en: `Show all ${sorted.length}`, th: `ดูทั้งหมด ${sorted.length}`, zh: `显示全部 ${sorted.length}` })}
+              </button>
+            </div>}</>
           ) : (<>
           <div className="directory-toolbar">
 

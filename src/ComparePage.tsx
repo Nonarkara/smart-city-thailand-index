@@ -16,7 +16,7 @@ import {
   getProvinceName,
   translate,
 } from "./cityPresentation";
-import { getCityPhotoAsset } from "./cityMedia";
+import { getCityLeadPhoto } from "./cityHeritage";
 import { ResponsiveImage } from "./mediaAssets";
 import { SCITI_DATA_CUTOFF_ISO } from "./methodologySpec";
 import { SCORING_PILLARS } from "./scoring";
@@ -391,7 +391,7 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
         >
           {selectedCities.map(city => {
             const assessed = city.assessmentStatus !== "unassessed";
-            const photo = getCityPhotoAsset(city);
+            const photo = getCityLeadPhoto(city);
             const topHighlights = city.highlights.slice(0, 3);
             return (
               <article
@@ -415,6 +415,7 @@ export default function ComparePage({ locale, onNavigate, guide }: Props) {
                     style={{ objectPosition: photo.objectPosition ?? "center center" }}
                     loading="lazy"
                   />
+                  {photo.culturalHero && <span className="photo-place">{translate(locale, { en: "Photo:", th: "ภาพ:", zh: "图：" })} {photo.culturalHero.title[locale]}</span>}
                 </button>
 
                 <header className="compare-col-header">

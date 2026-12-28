@@ -15,7 +15,7 @@ describe("cityAnalytics - Developability & Investability", () => {
     // Bangkok has high land price (250k = normalised price 1.0)
     // Multiplier is (1.2 - 0.8 * 1.0) = 0.4. Investability is total * 0.4
     expect(dev.investabilityScore).toBe(Math.round(dev.total * 0.4));
-    expect(dev.investabilityLabel).toContain("Barrier");
+    expect(dev.investabilityLabel).toBe("High land cost for its score");
   });
 
   it("computes developability and investability correctly for Khon Kaen", () => {

@@ -1,6 +1,7 @@
 import { translate } from "./cityPresentation";
 import type { Locale, ScoringPillar } from "./types";
-import { PILLAR_COLORS, PILLAR_LABELS, PILLAR_WEIGHTS } from "./types";
+import { PILLAR_COLORS, PILLAR_LABELS, TIER_LABELS } from "./types";
+import { getCityById } from "./cityData";
 import { ResponsiveImage } from "./mediaAssets";
 import GrandSlamCircuit from "./GrandSlamCircuit";
 import DossierTabs from "./DossierTabs";
@@ -221,26 +222,19 @@ const PILLAR_ORDER: ScoringPillar[] = [
   "livability", "economy", "safety", "wellbeing", "environment", "hospitality", "digital",
 ];
 
-/** Nakhon Si Thammarat SCITI 2026 pillar scores */
-const NST_SCORES: Record<ScoringPillar, number> = {
-  livability: 64, economy: 58, safety: 61, wellbeing: 62,
-  environment: 62, hospitality: 74, digital: 50,
-};
+/** The dossier's own record, so this page can never grade the city differently. */
+const NST = getCityById("nakhon-si-thammarat")!;
 
 function ShowcasePillarProfile({ locale }: { locale: Locale }) {
-  const composite = PILLAR_ORDER.reduce(
-    (sum, p) => sum + NST_SCORES[p] * (PILLAR_WEIGHTS[p] / 100), 0
-  );
-
   return (
     <div className="showcase-pillar-profile">
       <div className="showcase-pillar-header">
-        <span className="showcase-pillar-tier">α</span>
+        <span className="showcase-pillar-tier">{{ alpha: "α", beta: "β", gamma: "γ" }[NST.tier]}</span>
         <span className="showcase-pillar-composite">
-          {composite.toFixed(1)}
+          {NST.compositeScore.toFixed(1)}
         </span>
         <span className="showcase-pillar-tier-label">
-          {translate(locale, { en: "Alpha tier", th: "ระดับอัลฟา", zh: "Alpha 层级" })}
+          {TIER_LABELS[locale][NST.tier]}
         </span>
       </div>
       <div className="showcase-pillar-bars">
@@ -253,12 +247,12 @@ function ShowcasePillarProfile({ locale }: { locale: Locale }) {
               <div
                 className="showcase-pillar-fill"
                 style={{
-                  width: `${NST_SCORES[pillar]}%`,
+                  width: `${NST.scores[pillar]}%`,
                   background: PILLAR_COLORS[pillar],
                 }}
               />
             </div>
-            <span className="showcase-pillar-value">{NST_SCORES[pillar]}</span>
+            <span className="showcase-pillar-value">{NST.scores[pillar]}</span>
           </div>
         ))}
       </div>
@@ -615,9 +609,9 @@ export default function ShowcasePage({ locale, onNavigate }: Props) {
             </p>
             <p>
               {translate(locale, {
-                en: "When these three were connected — sensor to camera to alert — the city gained a 10-hour warning window before flood levels became dangerous. Enough time for residents to move vehicles, secure property, and evacuate the elderly. The 2020 flood lasted four days. Every flood since 2021 has produced zero fatalities. The cameras did not change the weather. They changed what the city knew, and when it knew it.",
-                th: "เมื่อสามสิ่งนี้ถูกเชื่อมเข้าหากัน — เซ็นเซอร์ กล้อง การแจ้งเตือน — เมืองได้หน้าต่างเตือนภัย 10 ชั่วโมงก่อนระดับน้ำจะอันตราย เพียงพอสำหรับให้ประชาชนย้ายรถ เก็บทรัพย์สิน และพาผู้สูงอายุออกจากพื้นที่ น้ำท่วมปี 2563 กินเวลาสี่วัน ทุกน้ำท่วมตั้งแต่ปี 2564 มีผู้เสียชีวิตเป็นศูนย์ กล้องไม่ได้เปลี่ยนอากาศ มันเปลี่ยนสิ่งที่เมืองรู้ และรู้เมื่อไหร่",
-                zh: "当这三者被连接起来——传感器、摄像头、预警——城市获得了10小时的预警窗口，在洪水达到危险水位之前。足够居民转移车辆、保护财产、撤离老人。2020年的洪水持续了四天。2021年以来的每次洪水，死亡人数均为零。摄像头没有改变天气，它改变了城市知道什么、以及什么时候知道。",
+                en: "When these three were connected — sensor to camera to alert — the city gained a 10-hour warning window before flood levels became dangerous. Enough time for residents to move vehicles, secure property, and evacuate the elderly. The 2020 flood lasted four days. The cameras did not change the weather. They changed what the city knew, and when it knew it.",
+                th: "เมื่อสามสิ่งนี้ถูกเชื่อมเข้าหากัน — เซ็นเซอร์ กล้อง การแจ้งเตือน — เมืองได้หน้าต่างเตือนภัย 10 ชั่วโมงก่อนระดับน้ำจะอันตราย เพียงพอสำหรับให้ประชาชนย้ายรถ เก็บทรัพย์สิน และพาผู้สูงอายุออกจากพื้นที่ น้ำท่วมปี 2563 กินเวลาสี่วัน กล้องไม่ได้เปลี่ยนอากาศ มันเปลี่ยนสิ่งที่เมืองรู้ และรู้เมื่อไหร่",
+                zh: "当这三者被连接起来——传感器、摄像头、预警——城市获得了10小时的预警窗口，在洪水达到危险水位之前。足够居民转移车辆、保护财产、撤离老人。2020年的洪水持续了四天。摄像头没有改变天气，它改变了城市知道什么、以及什么时候知道。",
               })}
             </p>
           </section>
@@ -683,12 +677,12 @@ export default function ShowcasePage({ locale, onNavigate }: Props) {
                 <div className="showcase-progress-delta">−56%</div>
               </div>
 
-              {/* Flood fatalities */}
+              {/* Flood warning. No casualty claim: the ministry reported nine flood deaths in the province in November 2025. */}
               <div className="showcase-progress-block">
-                <div className="showcase-progress-label">{translate(locale, { en: "Flood fatalities", th: "ผู้เสียชีวิตจากน้ำท่วม", zh: "洪灾死亡人数" })}</div>
+                <div className="showcase-progress-label">{translate(locale, { en: "Flood warning", th: "เตือนน้ำท่วมล่วงหน้า", zh: "洪水预警" })}</div>
                 <div className="showcase-zero-stat">
-                  <span className="showcase-zero-num">0</span>
-                  <span className="showcase-zero-sub">{translate(locale, { en: "since 2021 — 10-hour warning live", th: "ตั้งแต่ปี 2564 — ระบบเตือน 10 ชั่วโมงทำงาน", zh: "自 2021 年预警系统上线以来" })}</span>
+                  <span className="showcase-zero-num">10</span>
+                  <span className="showcase-zero-sub">{translate(locale, { en: "hours ahead at most, reported by the municipality", th: "ชั่วโมงล่วงหน้าสูงสุด ตามรายงานของเทศบาล", zh: "小时，市政府报告的最长提前量" })}</span>
                 </div>
               </div>
             </div>
@@ -841,9 +835,9 @@ export default function ShowcasePage({ locale, onNavigate }: Props) {
             <h2>{translate(locale, { en: "The 10-Hour Flood Warning Workflow", th: "กระบวนการเตือนน้ำท่วม 10 ชั่วโมง", zh: "10小时洪水预警工作流" })}</h2>
             <p className="section-intro">
               {translate(locale, {
-                en: "This is not a theoretical diagram. This is the exact data path that reduced flood fatalities from a statistical certainty to absolute zero since 2021.",
-                th: "นี่ไม่ใช่แผนภาพทฤษฎี นี่คือเส้นทางข้อมูลจริงที่ลดผู้เสียชีวิตจากน้ำท่วมให้เหลือศูนย์ตั้งแต่ปี 2564",
-                zh: "这不是一个理论图表。这正是自2021年以来将洪水死亡人数降至绝对零的数据路径。",
+                en: "How a reading upstream becomes a message on a resident’s phone, as the municipality describes it.",
+                th: "ค่าที่วัดได้ต้นน้ำกลายเป็นข้อความในมือถือของประชาชนอย่างไร ตามคำอธิบายของเทศบาล",
+                zh: "据市政府介绍，上游的一次读数如何变成居民手机上的一条信息。",
               })}
             </p>
             
@@ -877,8 +871,8 @@ export default function ShowcasePage({ locale, onNavigate }: Props) {
               <div className="flow-node" style={{ borderColor: 'var(--amber)' }}>
                 <div className="flow-node-icon" style={{ color: "var(--gold-text, #946B0C)" }}>4</div>
                 <div className="flow-node-content">
-                  <div className="flow-node-title" style={{ color: 'var(--gold-text, #946B0C)' }}>{translate(locale, { en: "4. Zero Fatalities (Outcome)", th: "4. ไม่มีผู้เสียชีวิต (ผลลัพธ์)", zh: "4. 零伤亡（结果）" })}</div>
-                  <div className="flow-node-desc">{translate(locale, { en: "The physical flood still happens, but the human disaster is averted. Technology bought the city time.", th: "น้ำท่วมทางกายภาพยังคงเกิดขึ้น แต่หายนะต่อชีวิตถูกป้องกันไว้ เทคโนโลยีช่วยซื้อเวลาให้เมือง", zh: "物理上的洪水依然发生，但人类的灾难被避免了。技术为城市赢得了时间。" })}</div>
+                  <div className="flow-node-title" style={{ color: 'var(--gold-text, #946B0C)' }}>{translate(locale, { en: "4. Time to act (Outcome)", th: "4. มีเวลาเตรียมตัว (ผลลัพธ์)", zh: "4. 赢得时间（结果）" })}</div>
+                  <div className="flow-node-desc">{translate(locale, { en: "The flood still comes. The warning gives people time to move.", th: "น้ำยังท่วมเหมือนเดิม แต่คำเตือนทำให้ผู้คนมีเวลาขนย้าย", zh: "洪水依然会来，但预警让人们有时间转移。" })}</div>
                 </div>
               </div>
             </div>

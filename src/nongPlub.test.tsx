@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render } from "@testing-library/react";
 import fs from "node:fs";
 import path from "node:path";
 import { allCities } from "./cityData";
 import { getCityHeritage } from "./cityHeritage";
 import { getNongPlubRecord, NONG_PLUB_ASSETS, NONG_PLUB_AVATAR } from "./nongPlubData";
-import { NongPlubCard, NongPlubMiniBadge } from "./NongPlubCard";
+import { NongPlubCard } from "./NongPlubCard";
 import type { Locale } from "./types";
 
 const ROOT = process.cwd();
@@ -81,14 +81,5 @@ describe("Nong Plub Crayon Travel Companion", () => {
     expect(container.querySelector("blockquote")).toBeNull();
     expect(container.querySelector("details summary")).toBeDefined();
     expect(container.querySelector(`a[href="${record.sourceUrl}"]`)).toBeTruthy();
-  });
-
-  it("renders the NongPlubMiniBadge in tag mode without nested button", () => {
-    const phuket = allCities.find(c => c.id === "phuket")!;
-    const { container } = render(<NongPlubMiniBadge city={phuket} locale="en" asTag={true} />);
-
-    expect(container.querySelector("span.nong-plub-mini-badge")).toBeDefined();
-    expect(container.querySelector("button")).toBeNull();
-    expect(screen.getAllByText(getNongPlubRecord(phuket).siteName.en).length).toBeGreaterThanOrEqual(1);
   });
 });

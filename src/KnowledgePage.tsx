@@ -311,9 +311,9 @@ const FAQS: FAQ[] = [
       zh: "哪个城市是泰国的最佳榜样？",
     },
     a: {
-      en: "Nakhon Si Thammarat. It proves smart cities work without being rich. 10-hour flood warning, 92% citizen satisfaction, 0 flood fatalities since 2021, and affordable replication across the South. It focuses on solving local pain points with appropriate tech — not buying expensive platforms.",
-      th: "นครศรีธรรมราช พิสูจน์ว่าเมืองอัจฉริยะทำงานได้โดยไม่ต้องรวย เตือนภัยน้ำท่วมล่วงหน้า 10 ชม. ความพึงพอใจ 92% ไม่มีผู้เสียชีวิตจากน้ำท่วมตั้งแต่ 2021 สามารถจำลองได้ทั่วภาคใต้ในราคาประหยัด เน้นแก้ปัญหาด้วยเทคโนโลยีที่เหมาะสม ไม่ใช่ซื้อแพลตฟอร์มแพง",
-      zh: "洛坤府。它证明智慧城市不需要富有也能运作。10小时洪水预警、92%市民满意度、自2021年以来零洪水死亡，且可在南部经济实惠地复制。专注用适当技术解决本地痛点——不是购买昂贵的平台。",
+      en: "No single one, but Nakhon Si Thammarat is the case we study most. The municipality reports a flood warning up to 10 hours ahead and 92% user satisfaction; neither figure has been independently audited. What other cities can copy is the method: start from a local problem and use technology the city can afford to run.",
+      th: "ไม่มีเมืองเดียวที่ดีที่สุด แต่นครศรีธรรมราชคือกรณีที่เราศึกษามากที่สุด เทศบาลรายงานว่าเตือนน้ำท่วมล่วงหน้าได้ถึง 10 ชั่วโมง และผู้ใช้พึงพอใจ 92% ตัวเลขทั้งสองยังไม่ผ่านการตรวจสอบอิสระ สิ่งที่เมืองอื่นนำไปใช้ได้คือวิธีทำงาน เริ่มจากปัญหาในพื้นที่ แล้วใช้เทคโนโลยีที่เมืองดูแลเองไหว",
+      zh: "没有唯一的最佳城市，但洛坤是我们研究最多的案例。市政府称可提前最多 10 小时发出洪水预警，用户满意度为 92%；这两个数字均未经独立审计。其他城市可以借鉴的是方法：从本地问题出发，采用城市自己负担得起的技术。",
     },
   },
   {

@@ -556,7 +556,7 @@ export default function App() {
           <section className="news-section">
             <div className="section">
               <p className="eyebrow">{locale === "th" ? "ข่าวสาร" : locale === "zh" ? "资讯" : "News feed"}</p>
-              <h2>{locale === "th" ? "ข่าวล่าสุด" : locale === "zh" ? "最新动态" : "Latest"}</h2>
+              <h2>{locale === "th" ? "ข่าวที่คัดไว้" : locale === "zh" ? "精选报道" : "Selected coverage"}</h2>
               <div className="news-grid">
                 {newsItems.map((item, i) => (
                   <a key={i} href={item.url} target="_blank" rel="noopener noreferrer" className="news-item">

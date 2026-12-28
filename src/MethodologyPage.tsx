@@ -718,9 +718,9 @@ export default function MethodologyPage({ locale, onNavigate }: Props) {
         </ul>
         <p style={{ fontSize: "var(--text-body)", color: "var(--3)", marginBottom: "2rem" }}>
           {translate(locale, {
-            en: "Scores are normalized to a 0-10 scale. >7.5 is \"Strong Buy\" (Tier 1), 6.5-7.5 is \"Buy\" (Tier 2), and <6.5 is \"Emerging\" (Tier 3).",
-            th: "คะแนนถูกปรับให้เป็นสเกล 0-10 >7.5 คือ \"ซื้อแข็งแกร่ง\" (กลุ่ม 1), 6.5-7.5 คือ \"ซื้อ\" (กลุ่ม 2) และ <6.5 คือ \"ตลาดเกิดใหม่\" (กลุ่ม 3)",
-            zh: "分数标准化为0-10分制。>7.5 为“强力推荐”（第一梯队），6.5-7.5 为“推荐”（第二梯队），<6.5 为“新兴”（第三梯队）。",
+            en: "Scores are normalized to a 0–10 scale and grouped in three: Tier 1 above 7.5, Tier 2 from 6.5 to 7.5, Tier 3 below 6.5. The groups order cities for research; they are not investment recommendations.",
+            th: "คะแนนปรับเป็นสเกล 0–10 และแบ่งเป็นสามกลุ่ม กลุ่ม 1 สูงกว่า 7.5 กลุ่ม 2 ตั้งแต่ 6.5 ถึง 7.5 และกลุ่ม 3 ต่ำกว่า 6.5 ใช้จัดลำดับเมืองเพื่อการวิจัย ไม่ใช่คำแนะนำการลงทุน",
+            zh: "分数标准化为 0–10 分制，并分为三组：第一组高于 7.5，第二组 6.5 至 7.5，第三组低于 6.5。分组仅用于研究排序，不构成投资建议。",
           })}
         </p>
 

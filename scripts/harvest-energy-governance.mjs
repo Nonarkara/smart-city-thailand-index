@@ -185,7 +185,7 @@ const ENERGY_CATALOG_URL = `${ENERGY_CATALOG}/dataset/${ENERGY_DATASET}`;
 const ENERGY_XLSX_URL = `${ENERGY_CATALOG}/dataset/${ENERGY_DATASET}/resource/${ENERGY_RESOURCE_66}/download/untitled.xlsx`;
 
 const ENERGY_PUBLISHER =
-  "สำนักงานปลัดกระทรัฐ กระทรวงพลังงาน / Office of the Permanent Secretary, Ministry of Energy";
+  "สำนักงานปลัดกระทรวงพลังงาน / Office of the Permanent Secretary, Ministry of Energy";
 
 const GOV_PUBLISHER =
   "สำนักงานพัฒนารัฐบาลดิจิทัล (องค์การมหาชน) / Digital Government Development Agency (DGA) — data.go.th";
@@ -391,7 +391,7 @@ async function main() {
  *              data-go-th-open-data-tabular      % of those offered as a downloadable CSV
  *
  * Two publishers, each with its own catalogue:
- *   สำนักงานปลัดกระทรัฐ กระทรวงพลังงาน — via gdcatalog.energy.go.th
+ *   สำนักงานปลัดกระทรวงพลังงาน — via gdcatalog.energy.go.th
  *   สำนักงานพัฒนารัฐบาลดิจิทัล (องค์การมหาชน) — via data.go.th
  *
  * The data is COMMITTED, not fetched at build time — the site must never

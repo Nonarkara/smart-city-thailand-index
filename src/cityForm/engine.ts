@@ -80,7 +80,8 @@ layout(location=0) in vec2 p; uniform mat4 vp; uniform float size; void main(){ 
 const DOT_F = `#version 300 es
 precision mediump float; out vec4 o; uniform float show; void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard; o=vec4(1.,1.,1.,show*smoothstep(.5,.34,d)); }`;
 
-export interface Camera { turn: number; pitch: number; dist: number }
+/** x, y, z: the spot the camera looks at and turns about. */
+export interface Camera { turn: number; pitch: number; dist: number; x: number; y: number; z: number }
 export interface Projected { x: number; y: number; ground: number; front: boolean }
 
 function program(gl: WebGL2RenderingContext, vert: string, frag: string) {
@@ -114,7 +115,7 @@ function mesh(buildings: Building[]) {
 }
 
 export class CityModel {
-  readonly camera: Camera = { turn: 24, pitch: 32, dist: 3500 };
+  readonly camera: Camera = { turn: 24, pitch: 32, dist: 3500, x: 0, y: 0, z: 0 };
   private aim: Camera = { ...this.camera };
   private readonly gl: WebGL2RenderingContext;
   private main; private pick; private dots;
@@ -170,7 +171,7 @@ export class CityModel {
     const view = VIEW[lens];
     this.tall = view.tall;
     Object.assign(this.camera, { pitch: view.pitch, dist: view.dist * (still ? 1 : 1.25), turn: view.plan ? 0 : 24 });
-    this.aim = { pitch: view.pitch, dist: view.dist, turn: this.camera.turn };
+    this.aim = { ...this.camera, dist: view.dist };
     this.turning = this.moving && !view.plan;
     if (still) this.rise = 1;
   }
@@ -195,7 +196,7 @@ export class CityModel {
     this.from = this.lens; this.lens = lens; this.blend = this.still ? 1 : 0; this.picked = -1; this.minuteAt = this.moving ? 0 : 12;
     // The short way round to north, and back to an angle when leaving a plan.
     const north = Math.round(this.camera.turn / 360) * 360;
-    this.aim = { pitch: VIEW[lens].pitch, dist: VIEW[lens].dist, turn: plan ? north : was ? north + 24 : this.camera.turn };
+    this.aim = { pitch: VIEW[lens].pitch, dist: VIEW[lens].dist, turn: plan ? north : was ? north + 24 : this.camera.turn, x: 0, y: 0, z: 0 };
     this.turning = this.moving && !plan;
     this.wake();
   }
@@ -205,7 +206,20 @@ export class CityModel {
     this.aim.pitch = this.camera.pitch = Math.max(16, Math.min(90, this.camera.pitch + pitch));
     this.wake();
   }
-  zoom(by: number) { this.aim.dist = Math.max(900, Math.min(5200, this.aim.dist * by)); this.wake(); }
+  /** Zooming back out to the whole square also returns to its middle. Says whether that happened. */
+  zoom(by: number) {
+    this.aim.dist = Math.max(900, Math.min(5200, this.aim.dist * by));
+    const whole = by > 1 && this.aim.dist > 2600; // two steps back from a house, one from a tower
+    if (whole) this.aim.x = this.aim.y = this.aim.z = 0;
+    this.wake();
+    return whole;
+  }
+  /** Fly to one place, or back to the whole square. A tower is looked at halfway up, from further off. */
+  goTo(spot: { x: number; y: number; z: number } | null) {
+    const up = (spot?.z ?? 0) * RAISED * VIEW[this.lens].tall;
+    Object.assign(this.aim, spot ? { x: spot.x, y: spot.y, z: up / 2, dist: 1500 + up * 2.4 } : { x: 0, y: 0, z: 0, dist: VIEW[this.lens].dist });
+    this.wake();
+  }
   get minutes() { return Math.min(12, Math.max(0, this.minuteAt)); }
 
   resize(w: number, h: number, ratio: number) {
@@ -220,7 +234,7 @@ export class CityModel {
   /** Whether anything will look different next frame. */
   private get busy() {
     const { camera: c, aim: a } = this;
-    return this.turning || this.blend < 1 || this.rise < 1 || Math.abs(c.dist - a.dist) > 1 || Math.abs(c.pitch - a.pitch) > 0.05 || Math.abs(c.turn - a.turn) > 0.05
+    return this.turning || this.blend < 1 || this.rise < 1 || Math.abs(c.dist - a.dist) > 1 || Math.abs(c.x - a.x) + Math.abs(c.y - a.y) + Math.abs(c.z - a.z) > 0.5 || Math.abs(c.pitch - a.pitch) > 0.05 || Math.abs(c.turn - a.turn) > 0.05
       || Math.abs(this.tall - VIEW[this.lens].tall) > 0.004 || (this.moving && (this.lens === "syntax" || (this.lens === "walk" && this.minuteAt < 12)));
   }
   moving = true;
@@ -240,6 +254,7 @@ export class CityModel {
     if (this.turning) a.turn += dt * 3.2;
     c.turn += (a.turn - c.turn) * (this.turning && Math.abs(a.turn - c.turn) < 3 ? 1 : ease);
     c.pitch += (a.pitch - c.pitch) * ease; c.dist += (a.dist - c.dist) * ease;
+    c.x += (a.x - c.x) * ease; c.y += (a.y - c.y) * ease; c.z += (a.z - c.z) * ease;
     this.tall += (VIEW[this.lens].tall - this.tall) * ease;
     this.blend = Math.min(1, this.blend + (this.still ? 1 : dt / 0.9));
     this.rise = Math.min(1, this.rise + dt / 1.9);
@@ -263,6 +278,7 @@ export class CityModel {
     const lift = 0.13 * Math.cos(p);
     const x = row(r, f / (w / h)), zc = row(b, A), wc = row(b, -1), y = row(u, f).map((v, i) => v + wc[i] * lift);
     this.vp.set([x[0], y[0], zc[0], wc[0], x[1], y[1], zc[1], wc[1], x[2], y[2], zc[2], wc[2], 0, away * lift, -away * A + B, away]);
+    for (let i = 0; i < 4; i++) this.vp[12 + i] -= this.vp[i] * this.camera.x + this.vp[4 + i] * this.camera.y + this.vp[8 + i] * this.camera.z;
   }
   project(x: number, y: number, z: number): Projected {
     const m = this.vp, at = (q: number) => { const w = m[3] * x + m[7] * y + m[11] * q + m[15]; return [(((m[0] * x + m[4] * y + m[8] * q + m[12]) / w) * 0.5 + 0.5) * this.size.w, (0.5 - ((m[1] * x + m[5] * y + m[9] * q + m[13]) / w) * 0.5) * this.size.h, w]; };

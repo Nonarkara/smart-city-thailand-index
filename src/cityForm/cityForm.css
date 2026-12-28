@@ -25,14 +25,17 @@
 .city-form-stage:is([data-lens="syntax"], [data-lens="walk"]) .city-form-floats > div { color: #111314; background: #fff; }
 .city-form-stage:is([data-lens="syntax"], [data-lens="walk"]) .city-form-floats i { background: #fff; }
 .city-form-stage[data-lens] .city-form-floats > div.is-picked, .city-form-key .is-picked i { color: #111314; background: var(--depa-amber); }
-.city-form-key { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; margin: .5rem 0 0; padding: 0; list-style: none; font: 400 var(--text-body)/1.45 var(--font); }
-.city-form-key li { position: relative; padding-left: 28px; }
-.city-form-key i { position: absolute; left: 0; top: 0; }
-.city-form-key span { color: var(--2); }
+.city-form-key { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: .25rem 0 0; padding: 0; list-style: none; }
+.city-form-key button { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0; text-align: left; font: 400 var(--text-body)/1.45 var(--font); color: var(--2); }
+.city-form-key i { flex: none; }
+.city-form-key b { color: var(--ink); text-decoration: underline; text-decoration-color: var(--4); text-underline-offset: 3px; }
+.city-form-key button:hover b { text-decoration-color: currentColor; }
+.city-form-key button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 [data-theme="dark"] .city-form-key li:not(.is-picked) i { color: #111314; background: #fff; }
-@media (max-width: 899px) { .city-form-key li { flex: 0 0 100%; } }
+@media (max-width: 899px) { .city-form-key li { flex: 0 0 100%; } .city-form-key button { width: 100%; min-height: 44px; } }
 .city-form-note { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; padding: .4rem .7rem; max-width: 34ch; font: 400 var(--text-body)/1.5 var(--font); color: #111314; background: #fff; }
-.city-form-tools { position: absolute; right: .5rem; bottom: .5rem; display: flex; gap: .25rem; align-items: center; }
+/* The far side of the board is small and high up, so the top right is always sky. */
+.city-form-tools { position: absolute; right: 0; top: 0; display: flex; }
 .city-form-tools button { width: 44px; height: 44px; font: 600 var(--text-body)/1 var(--font); color: #111314; background: #fff; }
 .city-form-tools output { padding: 0 .6rem; font: 700 var(--text-body)/44px var(--mono); font-variant-numeric: tabular-nums; color: #111314; background: var(--depa-amber); }
 
@@ -77,6 +80,7 @@ html[lang="th"] .city-form-finding strong { line-height: 1.35; }
   .city-form-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1.5rem; align-items: start; }
   .city-form-view { min-width: 0; }
   .city-form-stage { height: min(68vh, 640px); }
+  .city-form-tools { flex-direction: column; align-items: flex-end; }
   .city-form-says { padding-top: 0; display: flex; flex-direction: column; min-height: min(68vh, 640px); }
   .city-form-source { margin-top: auto; padding-top: .75rem; }
   .city-form-finding { grid-template-columns: 1fr; gap: .4rem; }

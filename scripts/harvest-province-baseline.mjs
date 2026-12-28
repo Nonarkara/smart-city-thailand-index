@@ -481,7 +481,7 @@ async function harvestRfdForest() {
     label: { en: "Forest area as a share of province area", th: "สัดส่วนพื้นที่ป่าต่อพื้นที่จังหวัด" },
     dimension: "environment",
     unit: "%",
-    publisher: "กรมป่าไม้และสัตว์ป่า / RFD — Royal Forest Department",
+    publisher: "กรมป่าไม้ / RFD — Royal Forest Department",
     dataset: "46cf6f8b-dee3-42d8-9c38-02690af49cc0",
     table: "t2564-4.csv",
     catalogUrl: "https://data.forest.go.th/dataset/46cf6f8b-dee3-42d8-9c38-02690af49cc0",
