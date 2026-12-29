@@ -43,7 +43,7 @@ As permitted by Section 0 of the scripture, the following specific stylistic dec
   - Ground / Stage: Dark Tyrian Blue (`#12354e`) and Crisp Paper (`#FFFFFF` / `#F8FAFC`).
   - Primary Accent: Yellow Orange (`#f99d1b` / `#d98218`) — stated job: highlights, focus states, and priority signals.
   - Secondary Accent: Wada Yellow (`#fff200`) — stated job: depa institutional identity and key eyebrow anchors.
-  - Status Scale: Wada Antwarp Blue (`#007190` — Operational/Certified), Yellow Orange (`#d98218` — Building/Partial), Dr Non's About Red (`#a72144` — Planned/Risk: classy & dangerous).
+  - Status Scale: Wada Antwarp Blue (`#007190` — Operational/Certified), Yellow Orange (`#d98218` — Building/Partial; use `--beta-text` for WCAG AA text contrast on light surfaces), Dr Non's About Red (`#a72144` — Planned/Risk: classy & dangerous).
   - Single Amber Focus: `#f59e0b`.
 
 ### B. Typography Stack
@@ -55,16 +55,23 @@ As permitted by Section 0 of the scripture, the following specific stylistic dec
   - Latin Body & System: High-legibility system UI (SF Pro on macOS, Segoe UI on Windows) disappearing into the OS, or Jost / Source Sans 3.
   - Latin Display: Josefin Sans or Jost display.
   - Thai Typography (Non-looped only): `IBM Plex Sans Thai` as primary, `Prompt` or `Kanit` as display alternate. Looped Thai faces (`Sarabun`, `TH Sarabun New`) are strictly forbidden.
-  - Numerals: `IBM Plex Mono` / `JetBrains Mono` with tabular numbers (`tnum`).
+  - Numerals & Safari Thai Mono Guard: `IBM Plex Mono` / `JetBrains Mono` with tabular numbers (`tnum`). Under `html[lang="th"]`, `--mono` MUST list `IBM Plex Sans Thai` immediately after `IBM Plex Mono` (before `SF Mono` / `ui-monospace`) so WebKit/Safari never sets Thai labels in fixed-width monospace cells (`src/thaiTypography.test.ts`).
 
 ### C. Zero Tokens Law (Phase 17)
 - **Corner Radius:** `0px` site-wide (`--radius: 0`, `--radius-sm: 0`, `--radius-xs: 0`). No rounded cards, buttons, or input boxes.
 - **Drop Shadows:** `none` site-wide (`--shadow-premium: none`, `--card-shadow: none`). Only `inset` hairline borders or focus rings.
 - **Gradients:** Zero decorative gradients. Only dark-over-photo legibility scrims on photographic heroes (`.cinematic-hero-overlay`).
 
-### D. Commissioned Mascot Integration (Nong Plub Presenter Band)
+### D. Commissioned Mascot Integration (Nong Plub Presenter Band & Home Hero)
 - **Mascot Doctrine:** Commissioned crayon drawings by local artists. Nong Plub is an editorial companion, never a sticker cut and pasted into white space.
-- **Presenter Band Contract:** She stands firmly on the closing hairline of the band (`.page-guide::after` / border hairline), with her lower body merging into the line on which her frame sits (104px on phone, 128px on desktop). The handwritten note and action link sit beside her. She appears at most once per page.
+- **Home Hero Contract (PR #42):** On `/`, Nong Plub owns the hero at full presence, standing on the hero baseline with her palm toward the search control and her crown clear of the sticky header across every width (`320`–`1980px`). Gated by `scripts/audit/plub-density.mjs`.
+- **Presenter Band Contract:** On interior pages, she stands firmly on the closing hairline of the band (`.page-guide::after` / border hairline), with her lower body merging into the line on which her frame sits (104px on phone, 128px on desktop). The handwritten note and action link sit beside her. She appears at most once per page.
+
+### E. 3D City Form Surface (`CityForm` / `src/cityForm/*`, PRs #33, #38–#41)
+- **Lazy & Bounded:** Mounted as a dossier tab on every city; model data is fetched only when opened, never on initial dossier load. Touch swipes over the canvas must not trap page scroll.
+- **Lenses & Button Grammar:** Seven analytical lenses (including **ImageC** and **Space Syntax**) rendered as distinct buttons, never as a second row of tabs.
+- **Clean Canvas & Key:** No word labels directly on the 3D model — use numbered pins on the geometry with place names in a key below. Tapped buildings keep an orange marker dot on dark 3D views; tall towers stay whole when flying to a selection; real surrounding land (`ground.ts`) anchors the model.
+- **Motion & Fallbacks:** Respects `prefers-reduced-motion` (still by default), pauses cleanly, and degrades honestly when WebGL or coordinates are unavailable. Gated by `scripts/audit/city-form.mjs`.
 
 ---
 
