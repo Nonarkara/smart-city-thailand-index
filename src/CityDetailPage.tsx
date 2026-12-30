@@ -15,7 +15,7 @@ import { getNongPlubRecord } from "./nongPlubData";
 import { computeNeedsLadder } from "./needsLadderEngine";
 import { getCityById } from "./cityData";
 import { getDepaOfficial } from "./depaOfficialData";
-import { getLaborForceScope, getPopulationDensityPerKm2, getResolvedLandAreaKm2, getResolvedPopulationThousand } from "./adminBaselines";
+import { laborForceLabel, getPopulationDensityPerKm2, getResolvedLandAreaKm2, getResolvedPopulationThousand } from "./adminBaselines";
 import { getCityContext } from "./cityContext";
 import { INSTRUMENT_NAME_ZH, getCityExternalResearchLinks, getCityFactsCsv, getCitySummariesCsv } from "./cityCdp";
 import { downloadCsv } from "./csvDownload";
@@ -611,6 +611,8 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
   const storySourceId = city.id === "phra-ram-4" ? "phra-ram-4-2021-depa-plan"
     : city.id === "cmu-smart-city" ? "cmu-purple-shuttle-2026-07" : undefined;
   const storySource = storySourceId && research.sources?.find(source => source.id === storySourceId);
+  const cultureSource = research.sources?.find(source =>
+    source.id === "nakhon-shadow-puppets" || source.id === "southern-nora-unesco");
   const comparison = getGlobalComparison(city.id);
   const developability = computeDevelopability(city);
   const steps = getTailoredSteps(city);
@@ -671,7 +673,6 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
     th: "พื้นที่ทั้งจังหวัด ยังไม่มีข้อมูลพื้นที่ของเมืองนี้เอง",
     zh: "为全府面积，尚无本市自身面积数据。",
   });
-  const laborScope = getLaborForceScope(city);
   // The Rama IV population and area seeds have unresolved boundaries.
   const hasConflictingScale = city.id === "phra-ram-4";
   const density = hasConflictingScale ? null : resolvedDensity.value ?? null;
@@ -725,7 +726,7 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
     { label: translate(locale, { en: "Avg. income", th: "รายได้เฉลี่ย", zh: "平均收入" }), available: city.metrics.avgMonthlyIncome != null },
     { label: translate(locale, { en: "GPP per capita", th: "GPP ต่อหัว", zh: "人均GPP" }), available: city.metrics.gppPerCapita != null },
     { label: translate(locale, { en: "Growth rate", th: "อัตราเติบโต", zh: "增长率" }), available: city.metrics.gppGrowthRate != null },
-    { label: translate(locale, { en: "Labor force", th: "กำลังแรงงาน", zh: "劳动力" }), available: laborScope === "city" },
+    { label: translate(locale, { en: "Labor force", th: "กำลังแรงงาน", zh: "劳动力" }), available: city.metrics.laborForce != null },
     { label: translate(locale, { en: "Industry mix", th: "โครงสร้างอุตสาหกรรม", zh: "产业结构" }), available: Boolean(city.metrics.industryComposition) },
     { label: translate(locale, { en: "PM2.5", th: "PM2.5", zh: "PM2.5" }), available: city.metrics.pm25Annual != null },
     { label: translate(locale, { en: "Hospital beds", th: "เตียงโรงพยาบาล", zh: "医院床位" }), available: city.metrics.hospitalBedsPer10k != null },
@@ -890,11 +891,9 @@ export default function CityDetailPage({ cityId, locale, onNavigate }: Props) {
               value: formatPercent(city.metrics.gppGrowthRate),
             }
           : null,
-        city.metrics.laborForce && laborScope
+        city.metrics.laborForce != null
           ? {
-              label: laborScope === "province"
-                ? translate(locale, { en: "Labor force, whole province", th: "กำลังแรงงานทั้งจังหวัด", zh: "全府劳动力规模" })
-                : translate(locale, { en: "Labor force", th: "กำลังแรงงาน", zh: "劳动力规模" }),
+              label: laborForceLabel(city)[locale],
               value: formatCompactPeople(city.metrics.laborForce),
             }
           : null,
@@ -1831,7 +1830,12 @@ const DOSSIER_TAB_LABELS: Record<Locale, string[]> = {
           </div>
           <div className="city-research-card">
             <span className="city-research-label">{translate(locale, { en: "Fun fact", th: "เกร็ดสนุก", zh: "趣味事实" })}</span>
-            <p className="city-research-body">{getLocalizedText(locale, research.funFact)}</p>
+            <p className="city-research-body">
+              {getLocalizedText(locale, research.funFact)}
+              {cultureSource && <>{" "}<a href={cultureSource.url} target="_blank" rel="noopener noreferrer">
+                {cultureSource.label[locale]} ↗
+              </a></>}
+            </p>
           </div>
         </div>
       </section>

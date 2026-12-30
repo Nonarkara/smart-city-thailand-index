@@ -765,7 +765,17 @@ const CITY_RESEARCH_PROFILES: Record<string, CityResearchProfile> = {
     industries: CITY_INDUSTRY_TAGS["nakhon-si-thammarat"],
     dailyLife: { en: "Government offices, rubber tapping at dawn, shadow puppet workshops, and a night market scene that serves southern Thai food fiercer than anything in Bangkok.", th: "สำนักงานราชการ กรีดยางตอนเช้า โรงหนังตะลุง และตลาดกลางคืนที่เสิร์ฟอาหารใต้แรงกว่าอะไรก็ตามในกรุงเทพฯ", zh: "政府机关、黎明割胶、皮影戏作坊、以及比曼谷任何地方都猛烈的南部泰餐夜市。" },
     signatureStory: { en: "NST won the ASEAN Smart City Showcase because its citizen-centric approach — bottom-up governance, real data loops — proved smart city works without massive budgets.", th: "นครฯ ชนะ ASEAN Smart City Showcase เพราะแนวทางเน้นประชาชน — ปกครองจากล่างขึ้นบน วงจรข้อมูลจริง — พิสูจน์ว่าเมืองอัจฉริยะทำงานได้โดยไม่ต้องงบมหาศาล", zh: "NST赢得东盟智慧城市展示赛，因为它以公民为中心的方式——自下而上治理、真实数据循环——证明智慧城市不需要巨额预算也能运作。" },
-    funFact: { en: "Nang Talung (southern shadow puppetry) has been performed here for 400+ years — and the city is now digitizing puppet master lineages as cultural data preservation.", th: "หนังตะลุงแสดงที่นี่มากกว่า 400 ปี — และเมืองกำลังแปลงสายตระกูลหนังตะลุงเป็นดิจิทัลเพื่ออนุรักษ์ข้อมูลวัฒนธรรม", zh: "南部皮影戏在这里已演出400多年——城市正在将皮影大师的传承谱系数字化保存。" },
+    funFact: {
+      en: "Suchat Sapsin’s family museum in Nakhon Si Thammarat displays shadow puppets from across Thailand and abroad.",
+      th: "พิพิธภัณฑ์หนังตะลุงของครอบครัวสุชาติ ทรัพย์สิน ในเมืองนครศรีธรรมราช จัดแสดงตัวหนังจากหลายภาคของไทยและต่างประเทศ",
+      zh: "洛坤市苏察·萨辛家族的皮影博物馆收藏了泰国各地和海外的皮影人偶。",
+    },
+    sources: [{
+      id: "nakhon-shadow-puppets",
+      category: "official",
+      label: genericSourceLabel("Cultural Promotion Fund · shadow puppet museum", "กองทุนส่งเสริมงานวัฒนธรรม · พิพิธภัณฑ์หนังตะลุง", "文化推广基金 · 皮影博物馆"),
+      url: "https://www.culture.go.th/cul_fund/download/open/suchat/suchat1.pdf#page=5",
+    }],
     compareNote: { en: "The poster child for citizen-centric smart city on a budget — if this model doesn't scale, nothing will.", th: "ตัวอย่างเมืองอัจฉริยะเน้นประชาชนด้วยงบจำกัด — ถ้าโมเดลนี้ขยายไม่ได้ ไม่มีอะไรทำได้", zh: "公民导向智慧城市的标杆——如果这个模型无法扩展，那什么都不行。" },
   },
   yala: {
@@ -1242,24 +1252,30 @@ const CITY_RESEARCH_PROFILES: Record<string, CityResearchProfile> = {
   "tai-yong": {
     industries: CITY_INDUSTRY_TAGS["tai-yong"],
     dailyLife: {
-      en: "An 18K-person sub-district in Nakhon Si Thammarat where rice paddies and fruit orchards stretch to the hills. The tambon office is the center of gravity, and the smart city program is essentially a digital layer on top of village governance.",
-      th: "ตำบล 18K คนในนครศรีธรรมราชที่นาข้าวและสวนผลไม้ทอดยาวถึงเนินเขา สำนักงานตำบลคือศูนย์กลาง และโปรแกรมเมืองอัจฉริยะเป็นชั้นดิจิทัลบนปกครองหมู่บ้าน",
-      zh: "一个位于洛坤的1.8万人乡镇，稻田和果园延伸到山丘。乡办公室是重心，智慧城市计划本质上是在村庄治理上加了一层数字层。",
+      en: "The index records Nakhon Si Thammarat as the province. Confirm the local authority and service area before using this profile for a site decision.",
+      th: "ดัชนีระบุจังหวัดนครศรีธรรมราช ควรตรวจสอบหน่วยงานท้องถิ่นและเขตบริการก่อนใช้ข้อมูลนี้เลือกทำเล",
+      zh: "指数记录的省份为洛坤府。选址前请核实当地主管机构与服务范围。",
     },
     signatureStory: {
-      en: "Tai Yong is a proof point for tambon-scale digital governance — community-level apps for complaints, land use, and agricultural support. If this works, it could scale to thousands of Thai sub-districts.",
-      th: "ไทยวังเป็นหลักฐานของปกครองดิจิทัลระดับตำบล — แอปชุมชนสำหรับร้องเรียน ใช้ที่ดิน และสนับสนุนเกษตร ถ้าใช้ได้ อาจขยายไปตำบลไทยหลายพัน",
-      zh: "太勇是乡镇级数字治理的概念验证——社区级应用用于投诉、土地使用和农业支持。如果有效，可以推广到泰国数千个乡镇。",
+      en: "For the proposed digital services, ask the local authority for a service directory and a dated usage report.",
+      th: "สำหรับบริการดิจิทัลที่เสนอ ควรขอรายชื่อบริการและรายงานการใช้งานที่ระบุวันที่จากหน่วยงานท้องถิ่น",
+      zh: "请向当地机构索取拟议数字服务的目录及注明日期的使用报告。",
     },
     funFact: {
-      en: "Nakhon Si Thammarat's shadow puppets (nang talung) are UNESCO-recognized intangible heritage — making this province one of the few places where smart governance coexists with thousand-year-old leather art.",
-      th: "หนังตะลุงของนครศรีธรรมราชเป็นมรดกทางวัฒนธรรมที่จับต้องไม่ได้ของ UNESCO — ทำให้จังหวัดนี้เป็นหนึ่งในไม่กี่ที่ที่ปกครองอัจฉริยะอยู่ร่วมกับศิลปะหนังพันปี",
-      zh: "洛坤的皮影戏(nang talung)是联合国教科文组织认可的非物质遗产——使这个省成为少数智慧治理与千年皮革艺术共存的地方之一。",
+      en: "Southern Thailand has two distinct performance traditions. Nang Talung uses shadow puppets. UNESCO inscribed Nora dance drama in 2021.",
+      th: "หนังตะลุงเป็นการแสดงเงาจากตัวหนัง ส่วนโนราเป็นศิลปะการแสดงภาคใต้ที่ยูเนสโกขึ้นทะเบียนในปี 2564",
+      zh: "泰南皮影戏以人偶投影表演。另一种南部表演艺术诺拉舞剧于2021年列入联合国教科文组织名录。",
     },
+    sources: [{
+      id: "southern-nora-unesco",
+      category: "official",
+      label: genericSourceLabel("UNESCO · Nora dance drama", "ยูเนสโก · โนรา", "联合国教科文组织 · 诺拉舞剧"),
+      url: "https://ich.unesco.org/en/RL/nora-dance-drama-in-southern-thailand-01587",
+    }],
     compareNote: {
-      en: "18K people, 3 dimensions, digital 35. The smallest southern smart city — but the tambon governance model is replicable at scale if anyone pays attention.",
-      th: "ประชากร 18K 3 มิติ ดิจิทัล 35 เมืองอัจฉริยะใต้เล็กสุด — แต่โมเดลปกครองตำบลขยายได้ถ้ามีคนสนใจ",
-      zh: "1.8万人，3个维度，数字35。最小的南部智慧城市——但乡镇治理模式如果有人关注是可以规模化复制的。",
+      en: "The digital estimate is 35/100. Check the service boundary before comparing this figure with another area.",
+      th: "คะแนนดิจิทัลประเมินไว้ที่ 35 จาก 100 ควรตรวจสอบเขตบริการก่อนเปรียบเทียบกับพื้นที่อื่น",
+      zh: "数字化估分为35分（满分100）。跨地区比较前请核实服务范围。",
     },
   },
 

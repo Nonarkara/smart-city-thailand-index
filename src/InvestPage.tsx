@@ -386,13 +386,13 @@ const checklist: ChecklistItem[] = [
   {
     num: "01",
     title: {
-      en: "Verify SCITI tier independently",
-      th: "ตรวจสอบระดับ SCITI อย่างอิสระ",
-      zh: "独立验证SCITI层级" },
+      en: "Check delivery evidence",
+      th: "ตรวจสอบผลการดำเนินงาน",
+      zh: "核实项目实施情况" },
     desc: {
-      en: "Don't rely on depa certification alone. Check the SCITI composite score, pillar breakdown, and data confidence rating.",
-      th: "อย่าพึ่งพาเฉพาะการรับรอง depa ตรวจสอบคะแนนรวม SCITI การแยกตามเสาหลัก และระดับความเชื่อมั่นของข้อมูล",
-      zh: "不要仅依赖depa认证。检查SCITI综合评分、支柱分解和数据置信度评级。" },
+      en: "depa certification records approval of a city plan. Check which services operate at your site, then review SCITI’s estimates and their sources.",
+      th: "การรับรองของ depa ยืนยันการเห็นชอบแผนเมือง ตรวจสอบบริการที่ใช้งานจริงในพื้นที่โครงการ แล้วพิจารณาค่าประเมินของ SCITI และแหล่งข้อมูล",
+      zh: "depa 认证表明城市规划已获批准。请核实拟选地点已有的服务，再查阅 SCITI 的估算及来源。" },
   },
   {
     num: "02",

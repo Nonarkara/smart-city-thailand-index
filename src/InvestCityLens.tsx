@@ -38,23 +38,23 @@ export default function InvestCityLens({ locale, onNavigate }: Props) {
     <section className="section reveal visible invest-city-lens">
       <p className="eyebrow">
         {t(locale, {
-          en: "City by City — Where the Money Goes",
-          th: "รายเมือง — เงินไปที่ไหน",
-          zh: "逐城 — 资金去向",
+          en: "Project finance",
+          th: "การเงินโครงการ",
+          zh: "项目融资",
         })}
       </p>
       <h2>
         {t(locale, {
-          en: "Where to put the money: a Thailand-specific lens",
-          th: "ควรวางเงินที่ไหน: เลนส์เฉพาะประเทศไทย",
-          zh: "资金该投哪里：泰国专属视角",
+          en: "Financing options to investigate",
+          th: "ทางเลือกด้านเงินทุนที่ควรตรวจสอบ",
+          zh: "值得核实的融资选项",
         })}
       </h2>
       <p className="section-intro">
         {t(locale, {
-          en: "The ASEAN Smart City Financing Toolkit (FIRST) gives the regional map. SCITI adds the Thailand-specific city data on top: which financing vehicle actually works in which province, what comparable ASEAN city used the same instrument, and where the climate constraint bites. Eight cities, with the EEC provinces shown against non-EEC, ASCN members against the rest, tourism against industrial.",
-          th: "ASEAN Smart City Financing Toolkit (FIRST) ให้แผนที่ระดับภูมิภาค SCITI เพิ่มข้อมูลเฉพาะประเทศไทย: เครื่องมือการเงินใดทำงานได้จริงในจังหวัดใด เมืองอาเซียนเปรียบเทียบใช้เครื่องมือเดียวกันอย่างไร และข้อจำกัดด้านภูมิอากาศกัดที่ไหน 8 เมือง เปรียบเทียบ EEC กับนอก EEC สมาชิก ASCN กับที่เหลือ ท่องเที่ยวกับอุตสาหกรรม",
-          zh: "ASEAN 智能城市融资工具包（FIRST）提供区域地图。SCITI 在其上添加泰国特定的城市数据：哪个融资工具在哪个府真正可用、哪个可比较的东盟城市使用过相同工具、以及气候约束在哪里产生影响。八座城市，EEC 与非 EEC 对比，ASCN 成员与其它对比，旅游与工业对比。",
+          en: "Compare eight Thai locations with ASEAN examples. Check each project’s eligibility, financing terms and climate risks with the responsible institutions.",
+          th: "เปรียบเทียบพื้นที่ไทย 8 แห่งกับกรณีศึกษาในอาเซียน ตรวจสอบคุณสมบัติโครงการ เงื่อนไขเงินทุน และความเสี่ยงด้านภูมิอากาศกับหน่วยงานที่เกี่ยวข้อง",
+          zh: "对照东盟案例，比较泰国八个地区。向相关机构核实各项目的资格、融资条件和气候风险。",
         })}
       </p>
 

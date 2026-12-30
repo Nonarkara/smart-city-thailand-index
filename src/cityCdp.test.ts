@@ -135,15 +135,20 @@ describe("city export units and provenance", () => {
     }
   });
 
-  it("never exports a provincial workforce as if it were the city's", () => {
-    let provincial = 0;
-    for (const city of allCities) {
-      const row = getCityDetail(city.id)!.metricBlocks.flatMap(block => block.observations).find(item => item.metricKey === "laborForce");
-      if (!row) continue;
-      const scope = getLaborForceScope(city);
-      expect(row.label.en === "Labor force").toBe(scope === "city");
-      if (scope === "province") { provincial++; expect(row.label.en).toContain("whole province"); }
+  it("carries workforce scope and uncertainty through the public index, dossier and both CSVs", () => {
+    const rows = parse(getCityFactsCsv(), { columns: true }).filter(row => row.metric_key_or_recommendation_key === "laborForce");
+    expect(rows).toHaveLength(49);
+    expect(rows.filter(row => row.metric_scope === "whole province (inferred)")).toHaveLength(27);
+    for (const row of rows) {
+      const city = getPublicCityDetail(row.city_id)!;
+      const observation = city.metricBlocks.flatMap(block => block.observations).find(item => item.metricKey === "laborForce")!;
+      const provincial = getLaborForceScope(city) === "province";
+      expect(city.laborForceScope).toBe(provincial ? "province_estimate" : "unconfirmed");
+      expect(row.metric_label).toBe(observation.label.en);
+      expect(row.metric_scope).toBe(provincial ? "whole province (inferred)" : "area not confirmed");
+      expect(row.period_label).toContain("not independently verified");
+      const individual = parse(getCityFactsCsv(city.id), { columns: true });
+      expect(individual.find(item => item.metric_key_or_recommendation_key === "laborForce")).toEqual(row);
     }
-    expect(provincial).toBeGreaterThan(0);
   });
 });

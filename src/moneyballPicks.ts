@@ -8,11 +8,12 @@
 // they are not inferred from a score, annual air value or provincial GPP.
 // ---------------------------------------------------------------------------
 
+import { laborForceLabel } from "./adminBaselines";
 import type { LocalizedText } from "./cityCdp";
 import type { SmartCity } from "./types";
 
 export interface MoneyballChip {
-  label: LocalizedText;
+  label: LocalizedText | ((city: SmartCity) => LocalizedText);
   value: (city: SmartCity) => string; // current record, never a duplicated editorial constant
   anchor: LocalizedText;  // provenance qualification
 }
@@ -246,7 +247,7 @@ export const MONEYBALL_PICKS: MoneyballPick[] = [
         },
       },
       {
-        label: { en: "Labour force", th: "แรงงาน", zh: "劳动力" },
+        label: laborForceLabel,
         value: city => formatPickValue(city.metrics.laborForce, " thousand people"),
         anchor: {
           en: "Curated baseline · check sources and dates in dossier",

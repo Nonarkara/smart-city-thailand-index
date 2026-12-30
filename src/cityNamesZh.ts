@@ -131,7 +131,7 @@ export const CITY_NAME_ZH: Record<string, string> = {
   "thep-paraj": "乍班智慧城市",
   "nikhom-phatthana": "尼空帕他那智慧城市",
   "nakhon-si-thammarat": "洛坤智慧城市",
-  "tai-yong": "泰勇智慧城市",
+  "tai-yong": "Tai Yong（地名待核实）",
   // ─── CERTIFIED BATCH 4 (2025) ───
   "phuket-tinicon": "普吉廷尼肯谷",
   // ─── PROMOTION ZONES ───
@@ -261,7 +261,7 @@ export const CITY_TAGLINE_ZH: Record<string, string> = {
   "thep-paraj": "北柳府EEC小型子区——EEC三省中预计水资源缺口最大。这里的智慧农业物联网不只是为了提高产量：在面临60%以上供水缺口的地区，水效率是生存条件。",
   "nikhom-phatthana": "毗邻玛塔普特的工业区。环境监测至关重要。世界银行CCDR 2025：罗勇到2037年面临2.92亿立方米水资源缺口，仅37%的EEC废水得到处理。对于石化工业区而言，水循环利用不是可选项。",
   "nakhon-si-thammarat": "拥有真实防洪技术的古城。真实的智慧治理和遗产保护。SLIC的大本营。",
-  "tai-yong": "小型子区智慧城市。社区规模的数字治理和农业技术。真实但规模很小。",
+  "tai-yong": "当地名称和边界待核实。此条目采用洛坤府的背景资料。",
   "phuket-tinicon": "最新认证城市——但这是一个发展规划，而非运转中的城市。徽标授予了一个概念。",
   "bang-saray": "芭提雅附近的沿海社区，拥有渔村智慧科技。规模不大，但数字治理真实可信。",
   "phitsanulok-ppao": "覆盖整个披集洛府的省级智慧治理。数字服务延伸至农村地区。",

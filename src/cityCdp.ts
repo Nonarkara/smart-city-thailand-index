@@ -1,4 +1,4 @@
-import { getLaborForceScope } from "./adminBaselines.ts";
+import { getLaborForceScope, laborForceLabel } from "./adminBaselines.ts";
 import { getCitedProvincialGpp, investmentMetrics, isInvestmentMetric } from "./investmentMetrics.ts";
 import { getLandPriceNote } from "./provincialLandPriceData.ts";
 import { filterCitySummaries } from "./cityListQuery.ts";
@@ -207,6 +207,7 @@ export interface CitySummaryDTO extends SmartCity {
   /** "unassessed": the public API (PublicCity) carries no score, composite, tier or finance signal for it. */
   assessmentStatus: "curated_estimate" | "unassessed";
   provenance: BaselineProvenance;
+  laborForceScope: "province_estimate" | "unconfirmed" | null;
   rawMetricUnits: { population: "thousand people"; laborForce: "thousand people"; fdiInflow: "million THB" };
   keyMetrics: CityKeyMetric[];
   shortTailoredNote: LocalizedText;
@@ -577,15 +578,6 @@ function formatMetricValue(metricKey: string, value: number | string | undefined
   return { text: `${value}`, unit: "" };
 }
 
-/** Many workforce figures are the whole province's. The export says which, as the city page does. */
-function laborForceLabel(city: SmartCity): LocalizedText {
-  const scope = getLaborForceScope(city);
-  if (scope === "city") return metricLabel("laborForce");
-  return scope === "province"
-    ? localized("Labor force (whole province)", "กำลังแรงงาน (ทั้งจังหวัด)", "劳动力（全府）")
-    : localized("Labor force (area not confirmed)", "กำลังแรงงาน (ยังไม่ยืนยันขอบเขตพื้นที่)", "劳动力（统计范围未确认）");
-}
-
 function latestDate(values: string[]): string {
   const filtered = values.filter(Boolean);
   if (!filtered.length) return DEFAULT_OBSERVED_AT;
@@ -726,8 +718,6 @@ function metricLabel(metricKey: string): LocalizedText {
       return localized("Forest coverage", "พื้นที่ป่าไม้", "森林覆盖率");
     case "industryComposition":
       return localized("Industry mix", "สัดส่วนอุตสาหกรรม", "产业结构");
-    case "laborForce":
-      return localized("Labor force", "กำลังแรงงาน", "劳动力");
     default:
       return localized(metricKey, metricKey, metricKey);
   }
@@ -762,7 +752,7 @@ function metricMethod(metricKey: string): string {
     case "industryComposition":
       return "NESDC sectoral breakdown; shows what the economy actually does, not what plans say it will do.";
     case "laborForce":
-      return "NSO provincial employed population (thousands); human-scale economic capacity measure.";
+      return "Curated workforce estimate. NSO is a source family. Geographic scope is inferred from population ratios and requires confirmation.";
     case "landPriceBaht":
       return "Treasury Department official land appraisal values per square meter. Acts as investment entry-barrier signal.";
     default:
@@ -874,9 +864,9 @@ function buildMetricBlocks(city: SmartCity, observations: CityMetricObservation[
       id: "extended-indicators",
       title: localized("Extended indicators", "ตัวชี้วัดเชิงลึก", "扩展指标"),
       summary: localized(
-        "Ground-truth trajectory data most indices ignore: growth direction, environmental trends, real investment flows.",
-        "ข้อมูลทิศทางจากพื้นจริงที่ดัชนีส่วนใหญ่ละเลย: ทิศทางการเติบโต แนวโน้มสิ่งแวดล้อม กระแสการลงทุนจริง",
-        "大多数指数忽略的实地趋势数据：增长方向、环境走势、真实投资流向。",
+        "Research estimates for growth, environmental trends, investment and employment. Check the original period and area for each figure.",
+        "ค่าประมาณด้านการเติบโต สิ่งแวดล้อม การลงทุน และแรงงาน ตรวจสอบช่วงเวลาและขอบเขตพื้นที่ของแต่ละตัวเลข",
+        "增长、环境趋势、投资和就业的研究估算。请核实各项数据的原始时期和范围。",
       ),
       observations: observations.filter(item =>
         ["gppGrowthRate", "pm25Trend", "waterQuality", "forestCoverage", "fdiInflow", "industryComposition", "laborForce"].includes(item.metricKey),
@@ -1635,9 +1625,11 @@ function buildExportRows(
     observed_at: item.observedAt,
     confidence: String(item.confidence),
     version: item.version,
-    metric_label: isInvestmentMetric(item.metricKey) ? item.label.en : undefined,
-    period_label: isInvestmentMetric(item.metricKey) ? item.periodLabel : undefined,
-    metric_scope: item.metricKey === "gppPerCapita" ? "provincial output per resident"
+    metric_label: isInvestmentMetric(item.metricKey) || item.metricKey === "laborForce" ? item.label.en : undefined,
+    period_label: isInvestmentMetric(item.metricKey) || item.metricKey === "laborForce" ? item.periodLabel : undefined,
+    metric_scope: item.metricKey === "laborForce"
+      ? getLaborForceScope(city) === "province" ? "whole province (inferred)" : "area not confirmed"
+      : item.metricKey === "gppPerCapita" ? "provincial output per resident"
       : item.metricKey === "landPriceBaht" ? getLandPriceNote(city.province, "en")
       : item.metricKey === "fdiInflow" ? "unverified scope and measure" : undefined,
   }));
@@ -1703,6 +1695,8 @@ function buildCitySummary(
     ...city,
     assessmentStatus: city.status === "registered" ? "unassessed" : "curated_estimate",
     provenance: BASELINE_PROVENANCE,
+    laborForceScope: city.metrics.laborForce == null ? null
+      : getLaborForceScope(city) === "province" ? "province_estimate" : "unconfirmed",
     rawMetricUnits: { population: "thousand people", laborForce: "thousand people", fdiInflow: "million THB" },
     dataConfidence: applyEvidenceConfidenceCap(classifyDataConfidence(dataConfidenceScore), evidenceCount, city.status),
     keyMetrics: buildKeyMetrics(city, observations),

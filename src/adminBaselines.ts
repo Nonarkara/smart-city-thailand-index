@@ -324,12 +324,20 @@ export function hasProvincialPopulation(city: Pick<SmartCity, "id" | "province" 
   return people !== undefined && province !== undefined && people > province * 0.75;
 }
 
-/** The workforce comes from provincial surveys. Null where it fits neither the city nor its province. */
-export function getLaborForceScope(city: Pick<SmartCity, "id" | "province" | "metrics" | "status">): "city" | "province" | null {
+/** A size check can flag a likely provincial proxy. It cannot establish a city boundary. */
+export function getLaborForceScope(city: Pick<SmartCity, "id" | "province" | "metrics" | "status">): "province" | null {
   const workers = city.metrics.laborForce, province = getProvinceBaseline(city.province)?.populationThousand;
   if (!workers) return null;
-  if (workers <= (getResolvedPopulationThousand(city).value ?? 0) * 0.7) return "city";
+  if (workers <= (getResolvedPopulationThousand(city).value ?? 0) * 0.7) return null;
   return province !== undefined && workers >= province * 0.3 && workers <= province * 0.8 ? "province" : null;
+}
+
+/** Keep the inference visible wherever the workforce figure appears. */
+export function laborForceLabel(city: SmartCity) {
+  const scope = getLaborForceScope(city);
+  return scope === "province"
+    ? { en: "Labor force (whole province, estimated scope)", th: "กำลังแรงงาน (คาดว่าครอบคลุมทั้งจังหวัด)", zh: "劳动力（推定为全府）" }
+    : { en: "Labor force (area not confirmed)", th: "กำลังแรงงาน (ยังไม่ยืนยันขอบเขตพื้นที่)", zh: "劳动力（统计范围未确认）" };
 }
 
 export function getPopulationDensityPerKm2(

@@ -12,10 +12,11 @@ describe("claims that must stay true on public pages", () => {
     expect(getPopulationDensityPerKm2(allCities.find(c => c.id === "phuket")!).value).toBeGreaterThan(700);
   });
 
-  it("never shows a city more workers than people", () => {
-    for (const city of allCities.filter(c => getLaborForceScope(c) === "city")) {
-      expect(city.metrics.laborForce!, city.id).toBeLessThan(getResolvedPopulationThousand(city).value!);
-    }
+  it("does not infer city workforce coverage from a plausible population ratio", () => {
+    const city = allCities.find(c => c.id === "phuket")!;
+    expect(city.metrics.laborForce!).toBeLessThan(getResolvedPopulationThousand(city).value!);
+    expect(getLaborForceScope(city)).toBeNull();
+    expect(getLaborForceScope(allCities.find(c => c.id === "samyan")!)).toBe("province");
   });
 
   it("shows an unmapped city a picture of its own province, not a regional stand-in", () => {

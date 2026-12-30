@@ -246,7 +246,7 @@ function MoneyballPicksStrip({
             <div className="pick-chips">
               {pick.chips.map((chip, idx) => (
                 <div key={idx} className="pick-chip">
-                  <span className="pick-chip-label">{translate(locale, chip.label)}</span>
+                  <span className="pick-chip-label">{translate(locale, typeof chip.label === "function" ? chip.label(city) : chip.label)}</span>
                   <span className="pick-chip-value">{chip.value(city)}</span>
                 </div>
               ))}

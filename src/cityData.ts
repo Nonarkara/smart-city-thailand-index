@@ -479,14 +479,14 @@ export const certifiedCities: SmartCity[] = [
   ),
 
   city(
-    "tai-yong", "Tai Yong Smart City", "ไทยวังสมาร์ทซิตี้",
+    "tai-yong", "Tai Yong Smart City", "Tai Yong (ชื่อพื้นที่ยังไม่ยืนยัน)",
     "Nakhon Si Thammarat", "นครศรีธรรมราช", "south", "certified", "partial", 3,
     ["environment", "governance", "living"],
     { livability: 52, economy: 42, safety: 65, wellbeing: 52, environment: 64, hospitality: 60, digital: 35 },
     { population: 18, gppPerCapita: 118000, avgMonthlyIncome: 14200, pm25Annual: 15.8, hospitalBedsPer10k: 21, crimeRatePer100k: 148, greenCoverage: 55, gppGrowthRate: 1.8, pm25Trend: "stable", waterQuality: 66, forestCoverage: 38, fdiInflow: 380, industryComposition: "agriculture 35%, services 40%, manufacturing 25%", laborForce: 780, roadFatalityRate: 23 },
-    "Small sub-district smart city. Community-scale digital governance and agriculture tech. Genuine but tiny.",
-    "เมืองอัจฉริยะระดับตำบลเล็ก ปกครองดิจิทัลระดับชุมชนและเทคโนโลยีเกษตร จริงแต่เล็กมาก",
-    ["Community-scale digital governance", "Smart agriculture for local farmers"],
+    "The local identity and boundary of this entry need confirmation. Its research estimates use Nakhon Si Thammarat as the recorded province.",
+    "ยังต้องตรวจสอบชื่อและขอบเขตพื้นที่ รายการนี้ใช้ข้อมูลจังหวัดนครศรีธรรมราชประกอบการประเมิน",
+    ["Research topics: community digital services and agricultural technology"],
   ),
 
   // ─── BATCH 4 (2025) ───
