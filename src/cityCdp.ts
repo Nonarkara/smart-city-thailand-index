@@ -1,3 +1,4 @@
+import { getLaborForceScope } from "./adminBaselines.ts";
 import { getCitedProvincialGpp, investmentMetrics, isInvestmentMetric } from "./investmentMetrics.ts";
 import { getLandPriceNote } from "./provincialLandPriceData.ts";
 import { filterCitySummaries } from "./cityListQuery.ts";
@@ -576,6 +577,15 @@ function formatMetricValue(metricKey: string, value: number | string | undefined
   return { text: `${value}`, unit: "" };
 }
 
+/** Many workforce figures are the whole province's. The export says which, as the city page does. */
+function laborForceLabel(city: SmartCity): LocalizedText {
+  const scope = getLaborForceScope(city);
+  if (scope === "city") return metricLabel("laborForce");
+  return scope === "province"
+    ? localized("Labor force (whole province)", "กำลังแรงงาน (ทั้งจังหวัด)", "劳动力（全府）")
+    : localized("Labor force (area not confirmed)", "กำลังแรงงาน (ยังไม่ยืนยันขอบเขตพื้นที่)", "劳动力（统计范围未确认）");
+}
+
 function latestDate(values: string[]): string {
   const filtered = values.filter(Boolean);
   if (!filtered.length) return DEFAULT_OBSERVED_AT;
@@ -804,7 +814,7 @@ function buildMetricObservations(city: SmartCity): CityMetricObservation[] {
         cityId: city.id,
         provenance: BASELINE_PROVENANCE,
         metricKey,
-        label: metricLabel(metricKey),
+        label: metricKey === "laborForce" ? laborForceLabel(city) : metricLabel(metricKey),
         metricValueNum: typeof value === "number"
           ? value * (metricKey === "population" || metricKey === "laborForce" ? 1000 : 1)
           : null,

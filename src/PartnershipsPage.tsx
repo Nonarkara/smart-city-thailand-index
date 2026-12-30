@@ -1,3 +1,4 @@
+import { PARTNER_COUNTRIES, partners } from "./partnerData";
 import { lazy, Suspense } from "react";
 import type { Locale } from "./types";
 
@@ -451,7 +452,7 @@ export default function PartnershipsPage({ locale, onNavigate }: Props) {
       {/* ─── GLOBE MAP (full partner network) ─── */}
       <section className="section partnerships-section-gap">
         <p className="eyebrow">{t(locale, { en: "Global network", th: "เครือข่ายโลก", zh: "全球网络" })}</p>
-        <h2>{t(locale, { en: "50+ organizations across 15+ countries", th: "องค์กร 50+ แห่งใน 15+ ประเทศ", zh: "50 多个组织，遍布 15 多个国家" })}</h2>
+        <h2>{t(locale, { en: `${partners.length} organizations across ${PARTNER_COUNTRIES.length} countries`, th: `${partners.length} องค์กรใน ${PARTNER_COUNTRIES.length} ประเทศ`, zh: `${partners.length} 个组织，遍布 ${PARTNER_COUNTRIES.length} 个国家` })}</h2>
         <Suspense fallback={<div className="loading" style={{ minHeight: "300px" }}>Loading map…</div>}>
           <GlobeMap locale={locale} />
         </Suspense>

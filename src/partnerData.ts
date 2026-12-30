@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// International Partner Network — 50+ organizations across 15+ countries
+// International Partner Network — the page counts this list; never type the totals
 // Source: depa international cooperation document (2566-2567)
 // ---------------------------------------------------------------------------
 

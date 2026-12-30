@@ -1,4 +1,5 @@
 import { parse } from "csv-parse/sync";
+import { getLaborForceScope } from "./adminBaselines";
 import { allCities } from "./cityData";
 import { escapeCsvField, getCityDetail, getCitySummaries, getCityFactsCsv, getCityFactsRows, getCitySummariesCsv, getPublicCityDetail } from "./cityCdp";
 
@@ -132,5 +133,17 @@ describe("city export units and provenance", () => {
         expect(observation.provenance.locallyVerified).toBe(false);
       });
     }
+  });
+
+  it("never exports a provincial workforce as if it were the city's", () => {
+    let provincial = 0;
+    for (const city of allCities) {
+      const row = getCityDetail(city.id)!.metricBlocks.flatMap(block => block.observations).find(item => item.metricKey === "laborForce");
+      if (!row) continue;
+      const scope = getLaborForceScope(city);
+      expect(row.label.en === "Labor force").toBe(scope === "city");
+      if (scope === "province") { provincial++; expect(row.label.en).toContain("whole province"); }
+    }
+    expect(provincial).toBeGreaterThan(0);
   });
 });
